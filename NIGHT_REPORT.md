@@ -1,3 +1,10 @@
+# Décisions de Raphael — 5 décembre 2026 (suite)
+- **Jalon A validé**, code gelé le 5 décembre 2026.
+- **Rosie saine** : la roue des types suffit, pas de menu de choix.
+- **Arrêtés du Maire** : durée comptée en tours du Maire. Validé.
+- **Palette** : rose #ff80c0, marron #804000, gris #808080 confirmés.
+- Prix des potions, attaque et durées cibles des boss : Raphael les fixera plus tard (pas Claude Code).
+
 # Mise à jour — 5 décembre 2026 (décisions de Raphael)
 - **Écran** : 384×216 (échelle Chrono Trigger, 16:9), agrandi par un entier, pixels nets (`project.godot`). La caméra est donc plus proche.
 - **Silhouettes de remplacement** : persos et PNJ 16×32, ennemis 16 à 64 (`feedback.json`, `tailles_silhouette`).

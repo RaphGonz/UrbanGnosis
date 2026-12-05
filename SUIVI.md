@@ -166,8 +166,8 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 - [x] (CC) Outils de debug : aller à un chapitre, donner des pièces, rendre un perso sain, gagner un combat
 - [x] (CC) Export Windows qui marche
 - [x] (CC) Contenu de test complet en JSON : 1 chapitre, 3 ennemis, 1 boss, 1 secret, 1 recrue, avec des carrés de couleur
-- [ ] (V) **Jalon A :** jouer le chapitre de test en entier. Atteindre les 3 fins avec les outils de debug.
-- [ ] (V) **Le code est gelé.** Écrire la date ici : ____
+- [x] (V) **Jalon A :** jouer le chapitre de test en entier. Atteindre les 3 fins avec les outils de debug.
+- [x] (V) **Le code est gelé.** Écrire la date ici : 5 décembre 2026
 
 ---
 
