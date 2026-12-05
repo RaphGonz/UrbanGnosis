@@ -117,6 +117,9 @@ func _simuler(r: Registre, cas: Dictionary, n: int) -> Dictionary:
 		var c := Combat.new(r, Alea.new(k + 1), Bus.new(), heros, ennemis,
 				{mondes_finis = Progression.mondes_finis(r, cas.etat)})
 		c.demarrer()
+		for h in c.heros:
+			if not c.types_a_choisir(h).is_empty():
+				c.choisir_type(h, IA.choisir_type(c, h))
 		while c.etat == Combat.EN_COURS and c.duree_s < 900.0:
 			c.avancer_jusqu_au_choix(PAS_S, 900.0)
 			if c.etat == Combat.EN_COURS and not c.file_prets.is_empty():

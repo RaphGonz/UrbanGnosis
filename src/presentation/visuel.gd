@@ -6,7 +6,8 @@ extends Node2D
 
 var id := ""
 var couleur := Color.WHITE
-var taille := 16.0
+var taille := 16.0     ## hauteur
+var largeur := 16.0
 var _anim: AnimatedSprite2D = null
 
 
@@ -22,10 +23,16 @@ func _construire() -> void:
 	var d: Dictionary = r.obtenir(id) if r.contient(id) else {}
 	var regles: Dictionary = r.table("feedback.json").get("regles", {})
 	var tailles: Dictionary = regles.get("tailles_silhouette", {})
-	var silhouette := "moyenne"
+	var silhouette := "perso" if id.begins_with("perso.") or id.begins_with("pnj.") else "moyenne"
 	if d.has("archetype"):
 		silhouette = r.obtenir(d.archetype).get("silhouette", silhouette)
-	taille = float(tailles.get(silhouette, 16))
+	var t: Variant = tailles.get(silhouette, 16)
+	if t is Dictionary:
+		largeur = float(t.largeur)
+		taille = float(t.hauteur)
+	else:
+		largeur = float(t)
+		taille = float(t)
 	var element: Variant = d.get("element")
 	if element != null and r.contient(element):
 		couleur = Color.html(r.obtenir(element).get("couleur_rgb", "#ffffff"))
@@ -81,5 +88,6 @@ func regarder(direction: float) -> void:
 
 func _draw() -> void:
 	if _anim == null:
-		draw_rect(Rect2(-taille / 2, -taille, taille, taille), couleur)
-		draw_rect(Rect2(-taille / 2, -taille, taille, taille), couleur.darkened(0.5), false, 1.0)
+		var rect := Rect2(-largeur / 2, -taille, largeur, taille)
+		draw_rect(rect, couleur)
+		draw_rect(rect, couleur.darkened(0.5), false, 1.0)

@@ -206,7 +206,7 @@ Chaque perso a deux états : **normal** et **sain**. Le secret de son chapitre e
 | Barbe-Bleue | Barbe-Bleue ne soigne personne. Un équipier le soigne. | fin boss | **Savoir recevoir** : Les soins qu'il reçoit valent +25 %. |
 | Blanchard | Blanchard est mis KO, puis un équipier le relève. | fin boss | **Se relever** : Une fois par combat, il se relève d'un KO avec 1 PV. |
 | « Le Roux » | Aucune analyse. Le Roux donne le dernier coup au boss, au contact. | fin boss | **Au contact** : Ses attaques de contact font +30 % de dégâts. |
-| Rosie | Rosie garde un seul type jusqu'à la fin du boss. | fin boss | **Tenir une chose** : Elle choisit son type au début du combat. Ses attaques de ce type font +20 %. |
+| Rosie | Rosie garde un seul type jusqu'à la fin du boss. | fin boss | **Tenir une chose** : Elle choisit son type au début du combat, sur une roue autour d'elle, et le garde. Ses attaques de ce type font +20 %. |
 | Olivier | Le joueur débranche tous les câbles cachés de la carte. | fin boss | **Travail fini** : Le statut Accéléré qu'il donne dure 2 tours de plus. |
 | Jaunathan | L'équipe n'agit pas pendant les 3 tours de charge du boss. | fin boss | **Calme** : Immunisé contre Acouphène et contre ses propres dégâts d'explosion. |
 | Brunehilde | Le joueur prend toujours le chemin boueux qui remonte le courant. | fin boss | **Dire non** : Le premier statut négatif reçu dans chaque combat est refusé. |
@@ -300,7 +300,7 @@ Simulation de 1 000 combats par ligne (prototype Python `outils/simuler_combat_p
 - **Boss** : trop faciles. L'équipe perd 41 à 45 % de ses PV (cible : 50 à 70 %). Test avec une attaque de boss à 20 au lieu de 17 : chapitre 3 = 53 %, chapitre 8 = 48 %, chapitre 1 à 2 héros = 74 % de victoires sans soin ni potion.
 - **Contradiction dans les cibles** : 10 à 14 tours par héros donnent environ 70 à 100 s, pas 120 à 180 s. Il faut changer l'une des deux cibles.
 
-> À DÉCIDER — Attaque des boss à 20 ? Cible de durée des boss à 70–110 s ? Les valeurs de `data/` restent celles validées (attaque 17) jusqu'à ta décision.
+> DÉCIDÉ — Pas de valeur globale : chaque boss et chaque ennemi est écrit et réglé un par un dans son JSON.
 
 Variables à régler en premier : attaque des boss, PV des archétypes, croissance des ennemis, prix des potions. Le vrai réglage se fait à J6 avec le simulateur Godot.
 
@@ -375,11 +375,14 @@ Patterns écartés : héritage par type de contenu (`class Slime extends Ennemi`
 
 ## 14. Direction artistique
 
-> À COMPLÉTER
+Pixel art 16 bits, à l'échelle de Chrono Trigger (SNES : écran 256×224, tuiles 16×16, Crono ≈ 15×36 px au repos).
 
-- Quelle taille de sprite (16, 24, 32 px) ?
-- Quelle palette exacte pour chaque couleur NF P 98-332 ?
-- Quel style de tuiles pour la ville : réaliste, caricatural ?
+- **Écran** : 384×216 px (même hauteur de vue que Chrono Trigger, en 16:9). Agrandi par un nombre entier : ×3 en fenêtre (1152×648), ×5 en 1920×1080. Pixels nets.
+- **Tuiles** : 16×16 px, style réaliste.
+- **Persos et PNJ** : environ 16×32 px (case de planche 32×48 pour laisser la place aux poses d'action).
+- **Ennemis** : 16 à 32 px ; boss jusqu'à 64 px et plus.
+- **Palette** : couleurs de base pures. Rouge = (1, 0, 0), bleu = (0, 0, 1), vert = (0, 1, 0), jaune = (1, 1, 0), orange = (1 ; 0,5 ; 0), violet = (0,5 ; 0 ; 1), rose = (1 ; 0,5 ; 0,75), blanc = (1, 1, 1), marron = (0,5 ; 0,25 ; 0), gris = (0,5 ; 0,5 ; 0,5). Dans `data/elements.json`, `couleur_rgb`.
+- **Style** : classique, époque Chrono Trigger. À étudier en détail plus tard.
 
 ## 15. Musique et son
 
@@ -418,7 +421,7 @@ Théories de réserve : maladie de peau, pays lointain, jour de carnaval, gothiq
 > À COMPLÉTER
 
 - Quelle police et quels cadres ?
-- Où placer le téléphone à l'écran ?
+- Téléphone : position à décider. Les SMS de Spam donnent souvent lieu à des dialogues, comme les autres.
 - Quel écran titre et quels menus d'options ?
 
 ## 18. Plateformes et planning

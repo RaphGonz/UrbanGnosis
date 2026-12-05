@@ -86,9 +86,9 @@ Marqueurs : `a_concevoir` = prévu, pas écrit ; `a_regler` = valeur provisoire.
 
 ## Images
 ```
-python outils/pipeline_sprite.py <dossier> perso.red --taille 32 [--palette palette.png] [--ips 8]
+python outils/pipeline_sprite.py <dossier> perso.red --taille 32x48 [--palette palette.png] [--ips 8]
 ```
-`<dossier>` contient un sous-dossier par animation (`repos`, `marche`, `attaque`, `tech`, `degats`, `ko`, `victoire`) avec les images dans l'ordre. Résultat : `sprites/red.png` + entrée dans `data/sprites.json`. Marche pour `perso.*`, `ennemi.*`, `archetype.*` (tous les ennemis de l'archétype), `pnj.*` et `marqueur.coffre`, `marqueur.distributeur`, `marqueur.sauvegarde`, `marqueur.cable`, `marqueur.carrefour`. Sans sprite : carré de couleur.
+`<dossier>` contient un sous-dossier par animation (`repos`, `marche`, `attaque`, `tech`, `degats`, `ko`, `victoire`) avec les images dans l'ordre. Échelle Chrono Trigger (écran 384×216) : persos ≈ 16×32 dans une case `32x48`, ennemis 16 à 32, boss 64, objets `16`, tuiles 16×16. Résultat : `sprites/red.png` + entrée dans `data/sprites.json`. Marche pour `perso.*`, `ennemi.*`, `archetype.*` (tous les ennemis de l'archétype), `pnj.*` et `marqueur.coffre`, `marqueur.distributeur`, `marqueur.sauvegarde`, `marqueur.cable`, `marqueur.carrefour`. Sans sprite : carré de couleur.
 
 ## Musiques et sons
 ```

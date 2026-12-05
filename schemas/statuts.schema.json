@@ -105,7 +105,8 @@
             "bloquer_tags",
             "bloquer_changement_type",
             "ignorer_regles_combat",
-            "immunite"
+            "immunite",
+            "choisir_type_debut"
           ]
         },
         "puissance": {
@@ -206,6 +207,15 @@
             "soi"
           ],
           "description": "soi : l'effet touche le lanceur (ex. coût en PV)."
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^element\\.[a-z0-9_]+$"
+          },
+          "minItems": 1,
+          "description": "choisir_type_debut : types proposés (défaut : tous sauf le neutre)."
         }
       },
       "additionalProperties": false,

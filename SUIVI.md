@@ -60,8 +60,10 @@
 
 Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans le GDD.
 
-- [ ] (V) Attaque des boss : 17 ou 20 ?
-- [ ] (V) Cible de durée des boss : 120–180 s ou 70–110 s ?
+- [x] (V) Attaque des boss : 17 ou 20 ? → réglée boss par boss dans son JSON
+- [x] (V) Cible de durée des boss : 120–180 s ou 70–110 s ? → réglée boss par boss
+- [x] (V) Rosie saine : roue des types autour d'elle au début du combat (règle `choisir_type_debut`)
+- [x] (V) Arrêtés du Maire : durée en tours du Maire. Raphael les définit ; programmés le moment venu
 - [ ] (V) Prix des potions (le jeu doit être difficile)
 - [x] (V) Format des cartes : fichier texte (grille de symboles) ou Tiled (.tmj) ? → scènes Godot (.tscn) peintes dans l'éditeur, avec marqueurs
 
@@ -150,7 +152,7 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 - [x] (CC) Secrets et état sain : dialogues sains, passif actif
 - [x] (CC) Inventaire (9 par objet), billets, distributeur avec stock par chapitre
 - [x] (CC) Sauvegarde versionnée (IDs et valeurs seulement)
-- [ ] (V) Jouer le chapitre de test du carrefour au boss.
+- [x] (V) Jouer le chapitre de test du carrefour au boss.
 
 ### J6 — Fins, menus, audio, outils
 
@@ -171,12 +173,12 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 
 ## J7 — Direction artistique et pipelines
 
-- [ ] (V) Taille des sprites : 16, 24 ou 32 px
-- [ ] (V) Palette exacte de chaque couleur NF P 98-332 (et le gris Neutre)
-- [ ] (V) Style des tuiles de la ville : réaliste ou caricatural
-- [ ] (V) Police et cadres de l'interface
-- [ ] (V) Place du téléphone à l'écran
-- [ ] (V) Fiche de style Suno commune : instruments, tempo, durée des boucles
+- [x] (V) Taille des sprites → pixel art échelle Chrono Trigger : persos ≈ 16×32 (case 32×48), tuiles 16×16, écran 384×216 (GDD §14)
+- [x] (V) Palette → couleurs de base pures, rouge = (1,0,0), bleu = (0,0,1)… (`data/elements.json`)
+- [x] (V) Style des tuiles de la ville → pixel art réaliste
+- [ ] (V) Police et cadres de l'interface (style classique Chrono Trigger, à étudier)
+- [ ] (V) Place du téléphone à l'écran (les SMS donnent souvent des dialogues normaux)
+- [ ] (V) Fiche de style Suno commune : instruments, tempo, durée des boucles (classique, époque Chrono Trigger)
 - [ ] (V) Prompt d'image type pour les poses d'un personnage
 - [ ] (V) Essai du pipeline sprite sur 1 pose de Red
 - [ ] (V) Essai du pipeline musique sur 1 mélodie chantée

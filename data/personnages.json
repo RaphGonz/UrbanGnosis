@@ -315,8 +315,14 @@
       "passif_sain": {
         "id": "passif.rosie_sain",
         "nom": "texte.passif.rosie_sain",
-        "description": "Elle choisit son type au début du combat. Ses attaques de ce type font +20 %.",
+        "description": "Elle choisit son type au début du combat (roue autour d'elle) et le garde. Ses attaques de ce type font +20 %.",
         "effets": [
+          {
+            "type": "choisir_type_debut"
+          },
+          {
+            "type": "bloquer_changement_type"
+          },
           {
             "type": "modifier_stat",
             "stat": "stat.degats_type_choisi",

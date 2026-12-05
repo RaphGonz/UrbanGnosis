@@ -10,7 +10,7 @@
         "element.travaux",
         "element.gaz"
       ],
-      "couleur_rgb": "#d93a2b"
+      "couleur_rgb": "#ff0000"
     },
     {
       "id": "element.eau",
@@ -21,7 +21,7 @@
         "element.foudre",
         "element.chimie"
       ],
-      "couleur_rgb": "#2f6fd6"
+      "couleur_rgb": "#0000ff"
     },
     {
       "id": "element.fibre",
@@ -29,7 +29,7 @@
       "couleur_nfp98332": "vert",
       "icone": "cable_brin_de_fibre",
       "bat": [],
-      "couleur_rgb": "#3aa65b"
+      "couleur_rgb": "#00ff00"
     },
     {
       "id": "element.thermique_froid",
@@ -39,7 +39,7 @@
       "bat": [
         "element.travaux"
       ],
-      "couleur_rgb": "#8a4fc7"
+      "couleur_rgb": "#8000ff"
     },
     {
       "id": "element.thermique_chaud",
@@ -49,7 +49,7 @@
       "bat": [
         "element.travaux"
       ],
-      "couleur_rgb": "#8a4fc7"
+      "couleur_rgb": "#8000ff"
     },
     {
       "id": "element.chimie",
@@ -59,7 +59,7 @@
       "bat": [
         "element.travaux"
       ],
-      "couleur_rgb": "#e8892c"
+      "couleur_rgb": "#ff8000"
     },
     {
       "id": "element.gaz",
@@ -71,7 +71,7 @@
         "element.thermique_froid",
         "element.thermique_chaud"
       ],
-      "couleur_rgb": "#e8c62c"
+      "couleur_rgb": "#ffff00"
     },
     {
       "id": "element.multimodal",
@@ -79,7 +79,7 @@
       "couleur_nfp98332": "rose",
       "icone": "etoile",
       "bat": [],
-      "couleur_rgb": "#e06ab0",
+      "couleur_rgb": "#ff80c0",
       "prend_type_attaque_recue": true
     },
     {
@@ -92,7 +92,7 @@
         "element.eau",
         "element.fibre"
       ],
-      "couleur_rgb": "#eeeeee"
+      "couleur_rgb": "#ffffff"
     },
     {
       "id": "element.boue",
@@ -103,7 +103,7 @@
         "element.eau",
         "element.foudre"
       ],
-      "couleur_rgb": "#7a5230"
+      "couleur_rgb": "#804000"
     },
     {
       "id": "element.neutre",
@@ -111,8 +111,8 @@
       "couleur_nfp98332": "gris",
       "icone": "rond",
       "bat": [],
-      "couleur_rgb": "#9a9a9a"
+      "couleur_rgb": "#808080"
     }
   ],
-  "note_couleur_rgb": "a_regler : palette exacte à décider à J7."
+  "note_couleur_rgb": "Couleurs de base, pures (rouge = 1,0,0 ; bleu = 0,0,1…). Décidé à J7."
 }

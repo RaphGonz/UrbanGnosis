@@ -425,3 +425,19 @@ func test_sauvegarde_aller_retour() -> void:
 	assert_eq(int(lu.inventaire["objet.reveil"]), 2)
 	assert_eq(lu.chapitres_finis, ["chapitre.prologue"])
 	DirAccess.remove_absolute(Sauvegarde.chemin(99))
+
+
+func test_passif_rosie_choisit_et_garde_son_type() -> void:
+	var rosie := Fabrique.heros(r, "perso.rosie", {sain = true})
+	var normale := Fabrique.heros(r, "perso.rosie")
+	var c := _combat([rosie, normale], [Fabrique.ennemi(r, "ennemi.test_commun")])
+	assert_true(c.types_a_choisir(normale).is_empty())
+	var types := c.types_a_choisir(rosie)
+	assert_false(r.balance("regles.element_neutre") in types)
+	assert_true("element.eau" in types)
+	c.choisir_type(rosie, "element.eau")
+	assert_eq(rosie.type_actuel, "element.eau")
+	assert_eq(rosie.type_choisi, "element.eau")
+	c.effets.changer_type(rosie, "element.foudre")
+	assert_eq(rosie.type_actuel, "element.eau", "elle garde son type")
+	assert_true(IA.choisir_type(c, rosie) in types)

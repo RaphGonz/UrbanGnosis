@@ -136,6 +136,23 @@ func _installer() -> void:
 		if not u.id in e.bestiaire:
 			e.bestiaire[u.id] = {faiblesse_connue = false}
 	c.demarrer()
+	_choisir_types()
+
+
+## Règle choisir_type_debut (ex. Rosie saine) : roue des types avant que les jauges partent.
+func _choisir_types() -> void:
+	_joue = true
+	for u in c.heros:
+		var types := c.types_a_choisir(u)
+		if types.is_empty():
+			continue
+		var element := IA.choisir_type(c, u)
+		if not Jeu.combat_auto:
+			element = await RoueTypes.choisir(self, vis[u].position + Vector2(0, -vis[u].taille / 2), types, u.type_actuel)
+		if c == null:
+			return
+		c.choisir_type(u, element)
+	_joue = false
 
 
 func _place(formation: Node2D, prefixe: String, i: int) -> Vector2:
@@ -425,7 +442,7 @@ func _draw() -> void:
 		if u.est_ko() or not vis.has(u):
 			continue
 		var v: Visuel = vis[u]
-		var w := maxf(16.0, v.taille)
+		var w := maxf(16.0, v.largeur)
 		var p := v.position + Vector2(-w / 2, -v.taille - 6)
 		draw_rect(Rect2(p, Vector2(w, 3)), Color(0, 0, 0, 0.7))
 		draw_rect(Rect2(p, Vector2(w * u.pv / maxf(1, u.pv_max()), 3)), Color(0.9, 0.2, 0.2))
@@ -433,7 +450,7 @@ func _draw() -> void:
 		var touchees := c.zone(_menu_pour, _cible_action, _cibles[_cible_index]) if _menu_pour else []
 		for u in touchees:
 			if vis.has(u):
-				draw_arc(vis[u].position + Vector2(0, -vis[u].taille / 2), vis[u].taille * 0.8, 0, TAU, 24, Color(1, 0.9, 0.3, 0.8), 1.5)
+				draw_arc(vis[u].position + Vector2(0, -vis[u].taille / 2), maxf(vis[u].largeur, vis[u].taille) * 0.6, 0, TAU, 24, Color(1, 0.9, 0.3, 0.8), 1.5)
 		var principale: Unite = _cibles[_cible_index]
 		if vis.has(principale):
 			var pos: Vector2 = vis[principale].position + Vector2(0, -vis[principale].taille - 12)

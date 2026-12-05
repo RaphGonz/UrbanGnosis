@@ -1,3 +1,12 @@
+# Mise à jour — 5 décembre 2026 (décisions de Raphael)
+- **Écran** : 384×216 (échelle Chrono Trigger, 16:9), agrandi par un entier, pixels nets (`project.godot`). La caméra est donc plus proche.
+- **Silhouettes de remplacement** : persos et PNJ 16×32, ennemis 16 à 64 (`feedback.json`, `tailles_silhouette`).
+- **Palette** : couleurs de base pures dans `elements.json` (rose = #ff80c0, marron = #804000, gris = #808080 : à changer si tu préfères).
+- **Pipeline sprite** : `--taille 32x48` (cases non carrées).
+- **Rosie saine** : nouvelle règle `choisir_type_debut` (schémas, `CLAUDE.md`). Au début du combat, roue des types autour d'elle ; elle garde ensuite son type (`bloquer_changement_type` dans son passif). Liste des types : `"types"` sur la règle, sinon tous sauf le neutre. Test GUT ajouté.
+- Boss et ennemis : réglés un par un dans leur JSON (plus de valeur globale à décider).
+- `sh outils/lancer_tests.sh` : TOUT EST VERT (GUT 50/50).
+
 # NIGHT_REPORT — 5 décembre 2026 (J3 → J6 : code complet)
 
 ## En bref

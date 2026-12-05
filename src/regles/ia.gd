@@ -122,3 +122,17 @@ static func choisir_heros(c: Combat, u: Unite) -> Commande:
 	var cible: Unite = ennemis[0] if ennemis[0] in possibles else (blesses[0] if not blesses.is_empty() and blesses[0] in possibles else c.alea.choisir(possibles))
 	return Commande.creer(u, Commande.COMPETENCE, meilleure, [cible] if cible else [],
 			c.partenaires(u, meilleure))
+
+
+## Type de départ (règle choisir_type_debut) : celui qui bat le plus d'ennemis vivants.
+static func choisir_type(c: Combat, u: Unite) -> String:
+	var types := c.types_a_choisir(u)
+	var meilleur: String = types[0]
+	var score_max := -1
+	for t in types:
+		var bat: Array = c.r.obtenir(t).get("bat", [])
+		var score := c.vivants(c.ennemis).filter(func(e): return e.type_actuel in bat).size()
+		if score > score_max:
+			meilleur = t
+			score_max = score
+	return meilleur

@@ -40,10 +40,14 @@
       "zoom": 1.0
     },
     "tailles_silhouette": {
-      "petite": 12,
-      "moyenne": 16,
-      "large": 24,
-      "tres_grande": 40
+      "perso": {
+        "largeur": 16,
+        "hauteur": 32
+      },
+      "petite": 16,
+      "moyenne": 24,
+      "large": 32,
+      "tres_grande": 64
     },
     "couleurs_marqueurs": {
       "coffre": "#c8a040",
@@ -54,7 +58,8 @@
       "carrefour": "#ffffff"
     },
     "comparaisons_billets": [],
-    "note_comparaisons_billets": "Liste {billets, texte} : le total de billets est comparé à un objet réel absurde. À écrire."
+    "note_comparaisons_billets": "Liste {billets, texte} : le total de billets est comparé à un objet réel absurde. À écrire.",
+    "note_tailles_silhouette": "Silhouettes de remplacement tant qu'il n'y a pas de sprite. Échelle Chrono Trigger : perso ≈ 16×32 px, tuiles 16×16, écran 384×216."
   },
   "hierarchie_sons": [
     "ko_allie",

@@ -153,6 +153,26 @@ func actions_possibles(u: Unite) -> Array:
 	return sortie
 
 
+## Règle choisir_type_debut : types proposés au début du combat (ordre de elements.json) ; [] sinon.
+func types_a_choisir(u: Unite) -> Array:
+	var regle := u.regles("choisir_type_debut")
+	if regle.is_empty() or u.est_ko():
+		return []
+	if regle[0].has("types"):
+		return regle[0].types.duplicate()
+	var neutre: String = r.balance("regles.element_neutre")
+	return r.table("elements.json").elements.map(func(e): return e.id).filter(func(id): return id != neutre)
+
+
+## Fixe le type au début du combat (passe outre bloquer_changement_type, qui sert ensuite à le garder).
+func choisir_type(u: Unite, element: String) -> void:
+	var ancien := u.type_actuel
+	u.type_actuel = element
+	u.type_choisi = element
+	if ancien != element:
+		bus.emettre("type_change", {cible = u, perso = u.id, ancien = ancien, nouveau = element})
+
+
 ## "" si la tech est utilisable ; sinon "pt", "bloque" ou "partenaires".
 func raison_refus(u: Unite, competence: String) -> String:
 	var d := r.obtenir(competence)
