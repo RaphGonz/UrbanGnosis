@@ -7,7 +7,7 @@ Documents : `GDD.md` (le jeu), `workspace.dsl` (l'architecture), `data/` (la sou
 
 1. **Aucun contenu dans le code.** Aucun nom, aucune tech, aucun chiffre d'équilibrage. Les constantes sont dans `data/balance.json`.
 2. **Définition ≠ état.** La définition vient de `data/`. L'état (PV actuels, inventaire, billets) vit à l'exécution et dans la sauvegarde. La sauvegarde ne stocke que des IDs et des valeurs, avec un numéro de version.
-3. **IDs textuels stables** avec préfixe (`perso.`, `element.`, `statut.`, `competence.`, `objet.`, `ennemi.`, `archetype.`, `groupe.`, `chapitre.`, `passif.`, `fin.`, `stat.`, `texte.`). Jamais d'index. Un ID ne change pas une fois publié.
+3. **IDs textuels stables** avec préfixe (`perso.`, `element.`, `statut.`, `competence.`, `objet.`, `ennemi.`, `archetype.`, `groupe.`, `chapitre.`, `passif.`, `fin.`, `stat.`, `scene.`, `pnj.`, `musique.`, `son.`, `sprite.`, `texte.`). Jamais d'index. Un ID ne change pas une fois publié.
 4. **Effets = liste de primitives** (liste fermée) : `degats`, `soin`, `appliquer_statut`, `retirer_statut`, `modifier_stat`, `ressource`, `changer_type`, `invoquer`, `declencher`. Règles de statut et de passif (liste fermée) : `bloquer_action`, `cible_aleatoire`, `bloquer_tags`, `bloquer_changement_type`, `ignorer_regles_combat`, `immunite`.
 5. **Un seul format de modificateur** (`stat`, `mode` plat | pourcent | multi, `valeur`) et **un seul pipeline** : `base → + plats → × (1 + Σ %) → × multiplicateurs → bornes → arrondi`.
 6. **Formules dans un seul module** (`src/regles/formules.gd`), constantes lues dans `balance.json`. Pas d'interpréteur d'expressions.
@@ -50,6 +50,9 @@ Les nombres JSON arrivent en `float` dans Godot : caster en `int` là où il fau
 - **Tech** : une entrée dans `data/competences.json`. Rang 1–8 : puissance et coût viennent de `balance.json`, sauf surcharge. Doubles et triples : `categorie` + `persos`.
 - **Secret** : conditions sur des compteurs dans `data/chapitres/<chapitre>.json`.
 - **Réplique ou SMS** : `data/dialogues/<perso>.json`, état `normal`, `progres` ou `sain`.
+- **Carte** : `cartes/<chapitre>.txt` (format décrit dans `schemas/carte.schema.json`).
+- **Arrêté municipal** : un statut `portee: "combat"` dans `data/statuts.json`, listé dans `arretes_municipaux` du Maire.
+- **Scène ou PNJ** : `data/scenes.json`. **Son, musique** : `data/audio.json`. **Sprite** : `data/sprites.json`.
 - **Effet visuel spécial** : `vfx/<tech>.json`. Sinon, l'effet par défaut vient du code (couleur = type, forme = zone).
 
 ## Quand toucher au code des règles

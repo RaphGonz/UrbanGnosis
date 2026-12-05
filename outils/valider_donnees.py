@@ -18,7 +18,7 @@ except ImportError:
 RACINE = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
 DATA, SCHEMAS = RACINE / "data", RACINE / "schemas"
 PREFIXES = ["perso", "element", "statut", "competence", "objet", "ennemi", "archetype",
-            "groupe", "chapitre", "passif", "fin", "stat"]
+            "groupe", "chapitre", "passif", "fin", "stat", "scene", "pnj", "musique", "son", "sprite"]
 RE_REF = re.compile(r"^(%s)\.[a-z0-9_]+$" % "|".join(PREFIXES))
 RE_TEXTE = re.compile(r"^texte\.[a-z0-9_.]+$")
 
@@ -74,6 +74,7 @@ textes = fichiers.get("data/textes/fr.json", {})
 
 # --- Références
 textes_utilises = set()
+cartes = {}  # chemin de carte -> chapitre qui la cite
 for nom, d in fichiers.items():
     if nom.startswith("data/textes/"): continue
     for chemin, cle, val in parcourir(d):
@@ -86,8 +87,68 @@ for nom, d in fichiers.items():
                 erreurs.append(f"{nom} : {chemin}.{cle} : texte manquant '{val}' dans textes/fr.json")
         if cle == "dialogues" and val.startswith("dialogues/") and not (DATA / val).exists():
             erreurs.append(f"{nom} : {chemin} : fichier absent data/{val}")
-        if cle == "carte" and not (RACINE / val).exists():
-            alertes.append(f"carte pas encore écrite : {val}")
+        if cle == "carte":
+            if (RACINE / val).exists(): cartes[val] = nom
+            else: alertes.append(f"carte pas encore écrite : {val}")
+
+# --- Cartes texte (format : schemas/carte.schema.json)
+TUILES = set("#. @")
+
+def lire_carte(texte):
+    carte, bloc = {"salles": [], "legende": []}, None
+    for ligne in texte.splitlines():
+        if ligne.startswith(";"): continue
+        if ligne.startswith("= salle "):
+            bloc = {"nom": ligne[8:].strip(), "grille": []}; carte["salles"].append(bloc)
+        elif ligne.strip() == "= legende":
+            bloc = carte["legende"]
+        elif isinstance(bloc, dict) and ligne.strip():
+            bloc["grille"].append(ligne.rstrip())
+        elif isinstance(bloc, list) and ligne.strip():
+            mots = ligne.split()
+            e = {"symbole": mots[0], "type": mots[1] if len(mots) > 1 else ""}
+            if len(mots) > 2: e["cible"] = mots[2]
+            if len(mots) > 3: e["quantite"] = int(mots[3]) if mots[3].isdigit() else mots[3]
+            bloc.append(e)
+        elif ligne.strip():
+            raise ValueError(f"ligne hors bloc : {ligne!r}")
+    return carte
+
+def verifier_carte(chemin, nom):
+    try:
+        c = lire_carte((RACINE / chemin).read_text(encoding="utf-8"))
+    except ValueError as e:
+        erreurs.append(f"{chemin} : {e}"); return
+    v = Draft202012Validator(json.loads((SCHEMAS / "carte.schema.json").read_text(encoding="utf-8")))
+    for e in v.iter_errors(c):
+        erreurs.append(f"{chemin} : {'/'.join(str(p) for p in e.path) or '(racine)'} : {e.message}")
+    symboles = {e["symbole"]: e for e in c["legende"]}
+    salles = {s["nom"] for s in c["salles"]}
+    departs, utilises = 0, set()
+    for s in c["salles"]:
+        if len({len(l) for l in s["grille"]}) > 1:
+            erreurs.append(f"{chemin} : salle {s['nom']} : lignes de longueurs différentes")
+        for l in s["grille"]:
+            for ch in l:
+                departs += ch == "@"
+                if ch in TUILES: continue
+                utilises.add(ch)
+                if ch not in symboles: erreurs.append(f"{chemin} : salle {s['nom']} : symbole '{ch}' absent de la légende")
+    if departs != 1: erreurs.append(f"{chemin} : {departs} départ(s) '@', il en faut 1")
+    for sym, e in symboles.items():
+        if sym not in utilises: alertes.append(f"{chemin} : symbole '{sym}' jamais placé")
+        cible = str(e.get("cible", ""))
+        if e["type"] == "porte" and cible not in salles:
+            erreurs.append(f"{chemin} : porte '{sym}' vers une salle inconnue '{cible}'")
+        if RE_REF.match(cible) and cible not in ids:
+            erreurs.append(f"{chemin} : '{sym}' : référence inconnue '{cible}'")
+    if nom.startswith("data/chapitres/"):
+        for e in c["legende"]:
+            if e["type"] == "combat" and e.get("cible") not in fichiers[nom].get("groupes", []):
+                erreurs.append(f"{chemin} : le groupe '{e.get('cible')}' n'est pas dans les groupes de {nom}")
+
+for chemin, nom in cartes.items():
+    verifier_carte(chemin, nom)
 
 # --- Règles métier simples
 persos = {p["id"]: p for p in fichiers.get("data/personnages.json", {}).get("personnages", [])}

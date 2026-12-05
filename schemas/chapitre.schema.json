@@ -172,6 +172,10 @@
     },
     "theorie_pnj_peau_verte": {
       "type": "string"
+    },
+    "musique": {
+      "type": "string",
+      "pattern": "^musique\\.[a-z0-9_]+$"
     }
   },
   "required": [

@@ -29,6 +29,7 @@ func test_acces_par_id() -> void:
 	assert_has(r.ids("chapitre"), "chapitre.prologue")
 	assert_eq(r.dialogues("perso.red").perso, "perso.red")
 	assert_eq(float(r.balance("degats.k_defense")), 50.0)
+	assert_true(r.contient(r.obtenir("chapitre.prologue").musique))
 
 
 func test_definitions_en_lecture_seule() -> void:

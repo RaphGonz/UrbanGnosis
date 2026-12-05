@@ -62,6 +62,13 @@
           "immunite_apres_tours": {
             "type": "integer",
             "minimum": 0
+          },
+          "portee": {
+            "enum": [
+              "unite",
+              "combat"
+            ],
+            "description": "unite (défaut) : sur une unité. combat : règle de terrain pour tout le combat, ex. un arrêté municipal du Maire."
           }
         }
       }

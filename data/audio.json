@@ -1,0 +1,66 @@
+{
+  "note": "Fichiers produits à J7 et par chapitre.",
+  "musiques": [
+    {
+      "id": "musique.ch1_centrale",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.ch2_fontaine",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.ch3_tranchee",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.ch4_bassin",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.ch5_bureaux",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.finale",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.libre_datacenter",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.libre_detente_gaz",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.libre_egouts",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.prologue",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    }
+  ],
+  "sons": []
+}

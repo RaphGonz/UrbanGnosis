@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scenes.schema.json",
+  "title": "scenes",
+  "description": "Scènes (suites de répliques) et PNJ des cartes.",
+  "type": "object",
+  "required": [
+    "scenes",
+    "pnj"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "chapitre",
+          "lignes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^scene\\.[a-z0-9_]+$"
+          },
+          "chapitre": {
+            "type": "string",
+            "pattern": "^chapitre\\.[a-z0-9_]+$"
+          },
+          "declencheur": {
+            "type": "object",
+            "required": [
+              "evenement"
+            ]
+          },
+          "lignes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "qui",
+                "texte"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "qui": {
+                  "type": "string",
+                  "pattern": "^(perso|pnj|ennemi)\\.[a-z0-9_]+$"
+                },
+                "texte": {
+                  "type": "string",
+                  "pattern": "^texte\\.[a-z0-9_.]+$"
+                }
+              }
+            }
+          },
+          "statut": {
+            "enum": [
+              "a_valider",
+              "a_concevoir",
+              "a_regler"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "pnj": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "chapitre",
+          "repliques"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^pnj\\.[a-z0-9_]+$"
+          },
+          "nom": {
+            "type": "string",
+            "pattern": "^texte\\.[a-z0-9_.]+$"
+          },
+          "chapitre": {
+            "type": "string",
+            "pattern": "^chapitre\\.[a-z0-9_]+$"
+          },
+          "sprite": {
+            "type": "string",
+            "pattern": "^sprite\\.[a-z0-9_]+$"
+          },
+          "repliques": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^texte\\.[a-z0-9_.]+$"
+            },
+            "description": "Dites à tour de rôle à chaque échange."
+          },
+          "statut": {
+            "enum": [
+              "a_valider",
+              "a_concevoir",
+              "a_regler"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

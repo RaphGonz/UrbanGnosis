@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sprites.schema.json",
+  "title": "sprites",
+  "description": "Planches de sprites : une case = une image ; une animation = une ligne de la planche.",
+  "type": "object",
+  "required": [
+    "sprites"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "sprites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "pour",
+          "fichier",
+          "case",
+          "animations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^sprite\\.[a-z0-9_]+$"
+          },
+          "pour": {
+            "type": "string",
+            "pattern": "^(perso|ennemi|archetype|pnj)\\.[a-z0-9_]+$"
+          },
+          "fichier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^sprites/[a-z0-9_/]+\\.png$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "case": {
+            "type": "object",
+            "required": [
+              "largeur",
+              "hauteur"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "largeur": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "hauteur": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "animations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "nom",
+                "ligne",
+                "images",
+                "ips"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "nom": {
+                  "enum": [
+                    "repos",
+                    "marche",
+                    "attaque",
+                    "tech",
+                    "degats",
+                    "ko",
+                    "victoire"
+                  ]
+                },
+                "ligne": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "images": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "ips": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "boucle": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "statut": {
+            "enum": [
+              "a_valider",
+              "a_concevoir",
+              "a_regler"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -75,25 +75,25 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 
 - [x] (CC) Créer le projet Godot 4 et le dépôt Git
 - [x] (CC) Écrire `CLAUDE.md` avec les règles du projet (couches, données, code d'abord, tests obligatoires, 1 commit par tâche)
-- [ ] (CC) Écrire un schéma JSON pour chaque type de contenu :
-  - [ ] personnages (stats, élément, rôle, passif sain)
-  - [ ] techs simples, doubles, triples
-  - [ ] primitives d'effet (liste fermée)
-  - [ ] statuts
-  - [ ] objets et distributeurs
-  - [ ] archétypes d'ennemis, ennemis, comportements d'IA
-  - [ ] boss (phases, faiblesse, attaques préparées)
-  - [ ] arrêtés municipaux du Maire
-  - [ ] chapitres (carte, rencontres, recrue, pièce, boss, musique, secret)
-  - [ ] secrets (compteurs et conditions)
-  - [ ] cartes (salles, portes, déclencheurs, coffres, câbles, embranchements, points de sauvegarde)
-  - [ ] dialogues, scènes, PNJ
-  - [ ] SMS de Spam (déclencheurs et texte)
-  - [ ] répliques de combat (normal, progrès, sain)
-  - [ ] fins
-  - [ ] retours (`feedback.json`)
-  - [ ] sons et musiques (identifiants et fichiers)
-  - [ ] sprites (planches, animations)
+- [x] (CC) Écrire un schéma JSON pour chaque type de contenu :
+  - [x] personnages (stats, élément, rôle, passif sain)
+  - [x] techs simples, doubles, triples
+  - [x] primitives d'effet (liste fermée)
+  - [x] statuts
+  - [x] objets et distributeurs
+  - [x] archétypes d'ennemis, ennemis, comportements d'IA
+  - [x] boss (phases, faiblesse, attaques préparées)
+  - [x] arrêtés municipaux du Maire
+  - [x] chapitres (carte, rencontres, recrue, pièce, boss, musique, secret)
+  - [x] secrets (compteurs et conditions)
+  - [x] cartes (salles, portes, déclencheurs, coffres, câbles, embranchements, points de sauvegarde)
+  - [x] dialogues, scènes, PNJ
+  - [x] SMS de Spam (déclencheurs et texte)
+  - [x] répliques de combat (normal, progrès, sain)
+  - [x] fins
+  - [x] retours (`feedback.json`)
+  - [x] sons et musiques (identifiants et fichiers)
+  - [x] sprites (planches, animations)
 - [x] (CC) Chargeur et registre des données
 - [x] (CC) Validateur Python : schémas et références croisées (un ID inconnu est une erreur)
 - [x] (CC) Rechargement à chaud des données en jeu

@@ -5,7 +5,7 @@ extends RefCounted
 ## (définition ≠ état) : l'état copie ce dont il a besoin.
 
 const PREFIXES := ["perso", "element", "statut", "competence", "objet", "ennemi",
-		"archetype", "groupe", "chapitre", "passif", "fin", "stat"]
+		"archetype", "groupe", "chapitre", "passif", "fin", "stat", "scene", "pnj", "musique", "son", "sprite"]
 const FICHIER_TEXTES := "textes/fr.json"
 const FICHIER_BALANCE := "balance.json"
 const DOSSIER_DIALOGUES := "dialogues/"

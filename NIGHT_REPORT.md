@@ -10,11 +10,22 @@
 - **Bug corrigé** : le premier push avait remplacé le `.gitignore` Godot du dépôt ; règles restaurées.
 
 ## Résultats
-- Validateur : vert (32 fichiers, 95 IDs ; alertes : 10 cartes pas encore écrites).
+- Validateur : vert (alertes : 10 cartes pas encore écrites).
 - Tests : 10/10.
 
-## Pas fait
-- Schémas manquants de la liste J2 : cartes, sons/musiques, sprites, arrêtés municipaux, SMS, scènes/PNJ (à vérifier un par un contre les schémas existants).
+## Schémas complétés (fin de J2)
+- **Boss** (`ennemis.schema.json`) : `ia[].phase`, `ia[].preparee` (annoncée un tour avant), `attaque_chargee` (charge, secret de Jaunathan), `phases_noms`.
+- **Arrêtés municipaux** : un statut avec `portee: "combat"` (règle de terrain), listé dans `arretes_municipaux` du Maire. Aucune nouvelle primitive : `bloquer_tags` etc. suffisent ; le passif de Red (`ignorer_regles_combat`) les ignore.
+- **Cartes** : `carte.schema.json` + format texte `cartes/<chapitre>.txt` (salles en grille, légende typée). Le validateur vérifie : symboles connus, un seul départ, lignes de même longueur, portes vers des salles existantes, références, groupes de combat du chapitre. Testé sur une carte juste et une carte avec 7 fautes.
+- **Scènes et PNJ** : `scenes.schema.json`, `data/scenes.json` (vide).
+- **Sons et musiques** : `audio.schema.json`, `data/audio.json` (les 10 musiques des chapitres, `fichier: null`).
+- **Sprites** : `sprites.schema.json` (planche, case, animations), `data/sprites.json` (vide).
+- SMS (déclencheur + texte) et répliques normal / progrès / sain : déjà couverts par `dialogue.schema.json`.
+- Nouveaux préfixes d'ID : `scene.`, `pnj.`, `musique.`, `son.`, `sprite.` (validateur, registre, `CLAUDE.md`).
+
+## Reste pour toi (V)
+- Lire ce rapport. Lancer le validateur sur un fichier faux pour voir l'erreur.
 
 ## Décisions à prendre
+- Taille de case des sprites et liste des animations (`repos, marche, attaque, tech, degats, ko, victoire`) : à confirmer à J7.
 - Godot lit tous les nombres JSON en `float`. Proposition : les formules castent en `int` ; on ne convertit pas au chargement.

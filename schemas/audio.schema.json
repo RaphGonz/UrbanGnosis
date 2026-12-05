@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "audio.schema.json",
+  "title": "audio",
+  "description": "Identifiants des sons et musiques, et leurs fichiers. fichier null = pas encore produit.",
+  "type": "object",
+  "required": [
+    "musiques",
+    "sons"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "musiques": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "fichier",
+          "boucle"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^musique\\.[a-z0-9_]+$"
+          },
+          "fichier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^audio/musiques/[a-z0-9_/]+\\.(ogg|wav)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "boucle": {
+            "type": "boolean"
+          },
+          "volume_db": {
+            "type": "number",
+            "maximum": 0
+          },
+          "statut": {
+            "enum": [
+              "a_valider",
+              "a_concevoir",
+              "a_regler"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "fichier"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^son\\.[a-z0-9_]+$"
+          },
+          "fichier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^audio/sons/[a-z0-9_/]+\\.(ogg|wav)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "volume_db": {
+            "type": "number",
+            "maximum": 0
+          },
+          "variation_hauteur": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "statut": {
+            "enum": [
+              "a_valider",
+              "a_concevoir",
+              "a_regler"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

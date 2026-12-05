@@ -119,6 +119,15 @@
                 },
                 "si": {
                   "type": "object"
+                },
+                "phase": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Comportement actif seulement dans cette phase. Absent = toutes les phases."
+                },
+                "preparee": {
+                  "type": "boolean",
+                  "description": "Grosse attaque annoncée un tour avant."
                 }
               }
             }
@@ -142,6 +151,66 @@
               "a_valider",
               "a_concevoir",
               "a_regler"
+            ]
+          },
+          "phases_noms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attaque_chargee": {
+            "type": "object",
+            "required": [
+              "tours_charge"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "type": "string",
+                "pattern": "^competence\\.[a-z0-9_]+$"
+              },
+              "tours_charge": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "annoncee": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "arretes_municipaux": {
+            "description": "Liste de statuts de portée combat, ou marqueur tant qu'ils ne sont pas écrits.",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^statut\\.[a-z0-9_]+$"
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "statut"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  },
+                  "statut": {
+                    "enum": [
+                      "a_valider",
+                      "a_concevoir",
+                      "a_regler"
+                    ]
+                  }
+                }
+              }
             ]
           }
         }
