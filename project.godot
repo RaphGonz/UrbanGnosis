@@ -1,0 +1,16 @@
+; Fichier de projet Godot.
+
+config_version=5
+
+[application]
+
+config/name="Urban Gnosis"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+Donnees="*res://src/presentation/autoload/donnees.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")

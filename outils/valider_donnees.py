@@ -8,6 +8,8 @@ Dépendance : pip install jsonschema
 import json, re, sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1252)
+
 try:
     from jsonschema import Draft202012Validator
 except ImportError:
