@@ -1,0 +1,24 @@
+# Fiche du chapitre
+id : prologue
+lieu : Poste source
+element : foudre            # foudre eau fibre thermique_froid thermique_chaud chimie gaz multimodal travaux boue neutre
+ordre : 0
+recrue : red                # perso qui rejoint à la fin
+probleme_ville :
+theorie_pnj_peau_verte :
+piece :                     # nom de la pièce gagnée sur le boss
+points_sauvegarde : 1
+
+## musique
+fichier : audio/musique.prologue.wav
+boucle_debut : 2.5          # secondes ; vide = le morceau entier boucle
+boucle_fin : 94.0
+
+## secret                   # en langage normal, avec des choses qu'on peut compter
+condition : débrancher les 3 câbles sans perdre de combat
+recompense :
+
+## combats                  # un groupe par ligne : ennemis séparés par des virgules
+groupe 1 : commun
+groupe 2 : commun, commun
+groupe 3 : commun, lourd

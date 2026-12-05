@@ -1,0 +1,19 @@
+# Un bloc par ennemi. Archétypes : commun rapide lourd (boss pour le boss).
+
+## commun
+nom affiché :
+archetype : commun
+element : foudre
+faiblesse : eau
+comportement : attaque un héros au hasard ; quand il lui reste peu de PV, se soigne
+techs : attaque             # techs qu'il utilise (blocs dans techs.txt si nouvelles)
+billets : 
+
+## boss
+nom affiché :
+archetype : boss
+element : foudre
+faiblesse : eau
+phase 1 : nom ; comportement
+phase 2 (sous 50 % PV) : nom ; comportement
+attaque chargée : quelle tech ; tours de charge ; annoncée oui/non ; texte d'annonce

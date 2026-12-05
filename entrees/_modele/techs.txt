@@ -1,0 +1,10 @@
+# Un bloc par tech. Puissance et coût viennent du rang (1 à 8), sauf si tu écris un chiffre.
+
+## eclair
+nom affiché :
+qui : red                   # deux ou trois persos = double ou triple ; ennemi = tech d'ennemi
+rang : 1
+cible : un ennemi           # soi, un allié, un allié KO, un ennemi, tous les alliés, tous les ennemis, au hasard
+zone : cible                # cible ligne cercle cone tous
+effet : dégâts de foudre ; 30 % de chances de paralyser 2 tours
+# Statuts existants : poison brulure embourbe gele paralyse acouphene muet fragile protege accelere ignore

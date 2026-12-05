@@ -1,0 +1,20 @@
+# Soit tu peins la carte dans Godot (cartes/<id>.tscn) et tu écris juste : peinte
+# Soit tu dessines un plan : 1 caractère = 1 tuile de 16×16 px. Écran = 24 × 13 tuiles.
+# Légende fixe : # mur   . sol   @ départ   S sauvegarde   B boss   $ distributeur
+# Légende libre (écris ce que chaque lettre veut dire en dessous du plan).
+
+########################
+#@.....#........1......#
+#......D.......#####...#
+#......#...a...#...#...#
+###.####.......#.c.#...#
+#........2.....#...#.B.#
+#.S.....$..............#
+########################
+
+1 = combat groupe 1
+2 = combat groupe 2
+a = pnj electricien
+c = coffre 1
+D = porte vers la salle 2
+# zone de dialogue : entre où et où, quelle scène

@@ -1,0 +1,22 @@
+# Scènes : `qui : texte`, une ligne par réplique. Déclenchées par une zone de la carte (nom = celui de carte.txt).
+## scene ouverture
+red : ...
+spam : ...
+
+# PNJ : répliques dites à tour de rôle
+## pnj electricien
+nom affiché : L'électricien
+- Il a touché un fil de terre. Le vert et jaune, ça déteint.
+- ...
+
+# SMS : type = histoire, objectif, indice_secret ou aide
+## sms spam
+quand : début du chapitre    # ou après un combat, après le boss, après tel événement
+type : objectif
+texte : ...
+
+# Répliques de combat : etat = normal, progres ou sain
+## repliques red
+quand : début de combat      # début de combat, fin de combat, tech lancée, soin reçu, défaite, KO, hub…
+etat : normal
+- ...

@@ -1,0 +1,12 @@
+# Coffres : un par ligne (le nom sert dans carte.txt)
+coffre 1 : potion x2
+coffre 2 : 50 billets
+
+# Distributeur : objets vendus dans ce chapitre (prix : plus tard)
+distributeur : potion
+
+# Nouvel objet : un bloc
+## potion_forte
+nom affiché :
+cible : un allié            # un allié, un allié KO, tous les alliés
+effet : soigne beaucoup
