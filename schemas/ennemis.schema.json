@@ -111,14 +111,44 @@
                   "pattern": "^competence\\.[a-z0-9_]+$"
                 },
                 "cible": {
-                  "type": "string"
+                  "enum": [
+                    "heros_aleatoire",
+                    "heros_pv_min",
+                    "heros_pv_max",
+                    "soi",
+                    "allie_aleatoire",
+                    "allie_pv_min"
+                  ]
                 },
                 "poids": {
                   "type": "integer",
                   "minimum": 1
                 },
                 "si": {
-                  "type": "object"
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "Toutes les conditions doivent être vraies.",
+                  "properties": {
+                    "pv_inf": {
+                      "type": "number",
+                      "description": "PV de l'ennemi < ce % des PV max."
+                    },
+                    "pv_sup_egal": {
+                      "type": "number"
+                    },
+                    "tous_les_n_tours": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cible_sans_statut": {
+                      "type": "string",
+                      "pattern": "^statut\\.[a-z0-9_]+$"
+                    },
+                    "soi_sans_statut": {
+                      "type": "string",
+                      "pattern": "^statut\\.[a-z0-9_]+$"
+                    }
+                  }
                 },
                 "phase": {
                   "type": "integer",
@@ -128,6 +158,10 @@
                 "preparee": {
                   "type": "boolean",
                   "description": "Grosse attaque annoncée un tour avant."
+                },
+                "charge": {
+                  "type": "boolean",
+                  "description": "Action chargée pendant attaque_chargee.tours_charge tours. Elle ne part pas si l'équipe n'agit pas pendant la charge."
                 }
               }
             }
@@ -334,6 +368,17 @@
         },
         "premier_statut_negatif_par_combat": {
           "type": "boolean"
+        },
+        "ennemi": {
+          "type": "string",
+          "pattern": "^ennemi\\.[a-z0-9_]+$"
+        },
+        "sur": {
+          "enum": [
+            "cible",
+            "soi"
+          ],
+          "description": "soi : l'effet touche le lanceur (ex. coût en PV)."
         }
       },
       "additionalProperties": false,

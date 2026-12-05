@@ -69,6 +69,11 @@
               "combat"
             ],
             "description": "unite (défaut) : sur une unité. combat : règle de terrain pour tout le combat, ex. un arrêté municipal du Maire."
+          },
+          "bonus_duree_stat": {
+            "type": "string",
+            "pattern": "^stat\\.[a-z0-9_]+$",
+            "description": "Tours en plus = cette stat du lanceur."
           }
         }
       }
@@ -190,6 +195,17 @@
         },
         "premier_statut_negatif_par_combat": {
           "type": "boolean"
+        },
+        "ennemi": {
+          "type": "string",
+          "pattern": "^ennemi\\.[a-z0-9_]+$"
+        },
+        "sur": {
+          "enum": [
+            "cible",
+            "soi"
+          ],
+          "description": "soi : l'effet touche le lanceur (ex. coût en PV)."
         }
       },
       "additionalProperties": false,

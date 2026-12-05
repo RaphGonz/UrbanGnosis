@@ -307,6 +307,74 @@
         "defaut": "Hypocrisie. Il contrôle tout par des arrêtés.",
         "motivation": "Il interdit le décollage pour cacher ses détournements de fonds."
       }
+    },
+    {
+      "id": "ennemi.test_commun",
+      "nom": "texte.ennemi.test_commun",
+      "archetype": "archetype.commun",
+      "element": "element.travaux",
+      "faiblesse": "element.foudre",
+      "chapitre": "chapitre.test",
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ]
+    },
+    {
+      "id": "ennemi.test_rapide",
+      "nom": "texte.ennemi.test_rapide",
+      "archetype": "archetype.rapide",
+      "element": "element.eau",
+      "faiblesse": "element.foudre",
+      "chapitre": "chapitre.test",
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_pv_min",
+          "poids": 100
+        }
+      ]
+    },
+    {
+      "id": "ennemi.test_lourd",
+      "nom": "texte.ennemi.test_lourd",
+      "archetype": "archetype.lourd",
+      "element": "element.boue",
+      "faiblesse": "element.eau",
+      "chapitre": "chapitre.test",
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ]
+    },
+    {
+      "id": "ennemi.test_boss",
+      "nom": "texte.ennemi.test_boss",
+      "archetype": "archetype.boss",
+      "element": "element.travaux",
+      "faiblesse": "element.thermique_chaud",
+      "chapitre": "chapitre.test",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 70
+        },
+        {
+          "action": "competence.test_boss_onde",
+          "cible": "heros_aleatoire",
+          "poids": 30,
+          "phase": 2,
+          "preparee": true
+        }
+      ]
     }
   ]
 }

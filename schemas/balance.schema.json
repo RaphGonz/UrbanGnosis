@@ -54,16 +54,62 @@
           }
         }
       }
+    },
+    "regles": {
+      "type": "object",
+      "required": [
+        "action_attaque",
+        "element_neutre",
+        "protagoniste",
+        "stats",
+        "statut_ko",
+        "tags"
+      ],
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "statut_ko": {
+          "type": "string",
+          "pattern": "^statut\\.[a-z0-9_]+$"
+        },
+        "action_attaque": {
+          "type": "string",
+          "pattern": "^competence\\.[a-z0-9_]+$"
+        },
+        "element_neutre": {
+          "type": "string",
+          "pattern": "^element\\.[a-z0-9_]+$"
+        },
+        "protagoniste": {
+          "type": "string",
+          "pattern": "^perso\\.[a-z0-9_]+$"
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^stat\\.[a-z0-9_]+$"
+          }
+        },
+        "tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "required": [
-    "version",
-    "degats",
-    "elements",
     "atb",
     "croissance",
+    "defaite",
+    "degats",
+    "elements",
     "rangs_techs",
-    "defaite"
+    "regles",
+    "version"
   ],
   "$defs": {
     "effet": {
@@ -178,6 +224,17 @@
         },
         "premier_statut_negatif_par_combat": {
           "type": "boolean"
+        },
+        "ennemi": {
+          "type": "string",
+          "pattern": "^ennemi\\.[a-z0-9_]+$"
+        },
+        "sur": {
+          "enum": [
+            "cible",
+            "soi"
+          ],
+          "description": "soi : l'effet touche le lanceur (ex. coût en PV)."
         }
       },
       "additionalProperties": false,

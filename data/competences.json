@@ -47,6 +47,146 @@
           "chance": 20
         }
       ]
+    },
+    {
+      "id": "competence.test_red_choc",
+      "nom": "texte.competence.test_red_choc",
+      "categorie": "simple",
+      "rang": 1,
+      "persos": [
+        "perso.red"
+      ],
+      "ciblage": "ennemi",
+      "zone": "cible",
+      "tags": [
+        "test"
+      ],
+      "effets": [
+        {
+          "type": "degats",
+          "stat": "stat.magie",
+          "element": "element.foudre"
+        },
+        {
+          "type": "appliquer_statut",
+          "statut": "statut.paralyse",
+          "chance": 20
+        }
+      ]
+    },
+    {
+      "id": "competence.test_red_arc",
+      "nom": "texte.competence.test_red_arc",
+      "categorie": "simple",
+      "rang": 2,
+      "persos": [
+        "perso.red"
+      ],
+      "ciblage": "ennemi",
+      "zone": "cercle",
+      "tags": [
+        "test"
+      ],
+      "effets": [
+        {
+          "type": "degats",
+          "stat": "stat.magie",
+          "element": "element.foudre"
+        }
+      ]
+    },
+    {
+      "id": "competence.test_violette_givre",
+      "nom": "texte.competence.test_violette_givre",
+      "categorie": "simple",
+      "rang": 1,
+      "persos": [
+        "perso.violette"
+      ],
+      "ciblage": "ennemi",
+      "zone": "ligne",
+      "tags": [
+        "test"
+      ],
+      "effets": [
+        {
+          "type": "degats",
+          "stat": "stat.magie",
+          "element": "element.thermique_froid"
+        },
+        {
+          "type": "appliquer_statut",
+          "statut": "statut.gele",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": "competence.test_violette_soin",
+      "nom": "texte.competence.test_violette_soin",
+      "categorie": "simple",
+      "rang": 2,
+      "persos": [
+        "perso.violette"
+      ],
+      "ciblage": "allie",
+      "zone": "cible",
+      "tags": [
+        "test"
+      ],
+      "effets": [
+        {
+          "type": "soin",
+          "puissance": 3.0,
+          "stat": "stat.magie"
+        }
+      ]
+    },
+    {
+      "id": "competence.test_double",
+      "nom": "texte.competence.test_double",
+      "categorie": "double",
+      "rang": 1,
+      "persos": [
+        "perso.red",
+        "perso.violette"
+      ],
+      "ciblage": "tous_ennemis",
+      "zone": "tous",
+      "tags": [
+        "test"
+      ],
+      "effets": [
+        {
+          "type": "degats",
+          "puissance": 2.0,
+          "stat": "stat.magie",
+          "element": "element.thermique_chaud"
+        }
+      ]
+    },
+    {
+      "id": "competence.test_boss_onde",
+      "nom": "texte.competence.test_boss_onde",
+      "categorie": "ennemi",
+      "rang": 0,
+      "ciblage": "tous_ennemis",
+      "zone": "tous",
+      "tags": [
+        "test",
+        "speciale_ennemi"
+      ],
+      "cout": {
+        "pt": 0
+      },
+      "effets": [
+        {
+          "type": "degats",
+          "puissance": 1.4,
+          "stat": "stat.attaque",
+          "element": "element.eau"
+        }
+      ]
     }
   ]
 }

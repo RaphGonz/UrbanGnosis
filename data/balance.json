@@ -15,7 +15,11 @@
     "bonus_jauge_faiblesse": 25
   },
   "zones": {
-    "multi_par_cible": 0.7
+    "multi_par_cible": 0.7,
+    "rayon_cercle": 48,
+    "largeur_ligne": 24,
+    "angle_cone_deg": 60,
+    "statut": "a_regler"
   },
   "soin": {
     "formule": "puissance x magie, sans defense"
@@ -89,11 +93,13 @@
     "prologue": 1,
     "chapitre_1": 2,
     "a_partir_chapitre_2": 3,
-    "finale": 3
+    "finale": 3,
+    "note": "Taille de l'équipe. Les partenaires choisis au hub = taille - Red - la recrue du chapitre si elle est nouvelle."
   },
   "boss": {
     "pv_selon_taille_equipe": "pv x (heros / 3)",
-    "seuil_phase_2": 0.5
+    "seuil_phase_2": 0.5,
+    "note_phases": "Avec N phases, la phase k commence sous 1 - (k-1)/N des PV max (2 phases : 50 %)."
   },
   "inventaire": {
     "max_par_objet": 9
@@ -140,6 +146,30 @@
         0.5,
         0.7
       ]
+    }
+  },
+  "regles": {
+    "note": "IDs que le moteur utilise pour les règles de base.",
+    "statut_ko": "statut.ko",
+    "action_attaque": "competence.attaque",
+    "element_neutre": "element.neutre",
+    "protagoniste": "perso.red",
+    "stats": {
+      "pv_max": "stat.pv_max",
+      "pt_max": "stat.pt_max",
+      "attaque": "stat.attaque",
+      "magie": "stat.magie",
+      "defense": "stat.defense",
+      "vitesse": "stat.vitesse",
+      "soins_recus": "stat.soins_recus",
+      "degats_contact": "stat.degats_contact",
+      "degats_type_choisi": "stat.degats_type_choisi"
+    },
+    "tags": {
+      "contact": "contact",
+      "analyse": "analyse",
+      "speciale_ennemi": "speciale_ennemi",
+      "test": "test"
     }
   }
 }

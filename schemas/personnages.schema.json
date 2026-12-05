@@ -271,6 +271,17 @@
         },
         "premier_statut_negatif_par_combat": {
           "type": "boolean"
+        },
+        "ennemi": {
+          "type": "string",
+          "pattern": "^ennemi\\.[a-z0-9_]+$"
+        },
+        "sur": {
+          "enum": [
+            "cible",
+            "soi"
+          ],
+          "description": "soi : l'effet touche le lanceur (ex. coût en PV)."
         }
       },
       "additionalProperties": false,

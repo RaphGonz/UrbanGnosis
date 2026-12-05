@@ -94,6 +94,10 @@
               "a_concevoir",
               "a_regler"
             ]
+          },
+          "evenement": {
+            "type": "string",
+            "description": "Événement de feedback.json qui joue ce son."
           }
         },
         "additionalProperties": false

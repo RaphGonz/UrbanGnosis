@@ -1,5 +1,40 @@
 {
   "note": "Scènes et PNJ écrits chapitre par chapitre.",
-  "scenes": [],
-  "pnj": []
+  "scenes": [
+    {
+      "id": "scene.test_intro",
+      "chapitre": "chapitre.test",
+      "lignes": [
+        {
+          "qui": "perso.red",
+          "texte": "texte.scene.test_intro.1"
+        },
+        {
+          "qui": "perso.violette",
+          "texte": "texte.scene.test_intro.2"
+        }
+      ]
+    },
+    {
+      "id": "scene.test_recrue",
+      "chapitre": "chapitre.test",
+      "lignes": [
+        {
+          "qui": "perso.violette",
+          "texte": "texte.scene.test_recrue.1"
+        }
+      ]
+    }
+  ],
+  "pnj": [
+    {
+      "id": "pnj.test_passant",
+      "nom": "texte.pnj.test_passant",
+      "chapitre": "chapitre.test",
+      "repliques": [
+        "texte.pnj.test_passant.1",
+        "texte.pnj.test_passant.2"
+      ]
+    }
+  ]
 }

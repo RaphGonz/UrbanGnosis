@@ -32,6 +32,16 @@
         "meme_combat": 3
       },
       "texte": "texte.sms.aide.defaites"
+    },
+    {
+      "id": "sms.test.debut",
+      "chapitre": "chapitre.test",
+      "type": "objectif",
+      "declencheur": {
+        "evenement": "chapitre_debut",
+        "chapitre": "chapitre.test"
+      },
+      "texte": "texte.sms.test.debut"
     }
   ]
 }

@@ -174,7 +174,8 @@
           "valeur": 1.5
         }
       ],
-      "negatif": false
+      "negatif": false,
+      "bonus_duree_stat": "stat.duree_accelere_donne"
     },
     {
       "id": "statut.ignore",

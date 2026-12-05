@@ -40,9 +40,20 @@
               "a_concevoir",
               "a_regler"
             ]
+          },
+          "couleur_rgb": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "prend_type_attaque_recue": {
+            "type": "boolean",
+            "description": "Le type de l'unité devient celui de la dernière attaque reçue."
           }
         }
       }
+    },
+    "note_couleur_rgb": {
+      "type": "string"
     }
   },
   "required": [
@@ -161,6 +172,17 @@
         },
         "premier_statut_negatif_par_combat": {
           "type": "boolean"
+        },
+        "ennemi": {
+          "type": "string",
+          "pattern": "^ennemi\\.[a-z0-9_]+$"
+        },
+        "sur": {
+          "enum": [
+            "cible",
+            "soi"
+          ],
+          "description": "soi : l'effet touche le lanceur (ex. coût en PV)."
         }
       },
       "additionalProperties": false,

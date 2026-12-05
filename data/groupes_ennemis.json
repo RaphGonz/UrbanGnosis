@@ -25,6 +25,29 @@
       ],
       "enseigne": "potion",
       "soin_apres": true
+    },
+    {
+      "id": "groupe.test_1",
+      "chapitre": "chapitre.test",
+      "ennemis": [
+        "ennemi.test_commun"
+      ]
+    },
+    {
+      "id": "groupe.test_2",
+      "chapitre": "chapitre.test",
+      "ennemis": [
+        "ennemi.test_commun",
+        "ennemi.test_rapide"
+      ]
+    },
+    {
+      "id": "groupe.test_3",
+      "chapitre": "chapitre.test",
+      "ennemis": [
+        "ennemi.test_lourd",
+        "ennemi.test_rapide"
+      ]
     }
   ]
 }

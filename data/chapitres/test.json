@@ -1,0 +1,56 @@
+{
+  "id": "chapitre.test",
+  "ordre": null,
+  "groupe": "test",
+  "enneagramme": 4,
+  "recrue": "perso.violette",
+  "lieu": "texte.lieu.test",
+  "piece": "texte.piece.test",
+  "boss": "ennemi.test_boss",
+  "probleme_ville": "Test.",
+  "interet_maire": null,
+  "theorie_pnj_peau_verte": "Test.",
+  "carte": "cartes/test.tscn",
+  "musique": "musique.test",
+  "points_sauvegarde": 1,
+  "boutique": {
+    "stock": [
+      "objet.petit_soin",
+      "objet.petite_magie",
+      "objet.reveil"
+    ]
+  },
+  "groupes": [
+    "groupe.test_1",
+    "groupe.test_2",
+    "groupe.test_3"
+  ],
+  "secret": {
+    "perso": "perso.violette",
+    "description": "Violette utilise autant d'attaques calorifiques que frigorifiques.",
+    "conditions": [
+      {
+        "compteur": "techs_lancees_element",
+        "operateur": "egal",
+        "perso": "perso.violette",
+        "compteur_b": "techs_lancees_element",
+        "perso_b": "perso.violette",
+        "element": "element.thermique_chaud",
+        "element_b": "element.thermique_froid"
+      }
+    ],
+    "moment_verification": "fin_boss",
+    "progres": [
+      {
+        "evenement": "tech_lancee",
+        "perso": "perso.violette",
+        "quand": "rapproche_egalite"
+      }
+    ],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.violette_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  }
+}

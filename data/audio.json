@@ -60,7 +60,98 @@
       "fichier": null,
       "boucle": true,
       "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.test",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
     }
   ],
-  "sons": []
+  "sons": [
+    {
+      "id": "son.menu_curseur",
+      "evenement": "menu_curseur",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.action_refusee",
+      "evenement": "action_refusee",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.degats_infliges",
+      "evenement": "degats_infliges",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.critique",
+      "evenement": "critique",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.faiblesse_touchee",
+      "evenement": "faiblesse_touchee",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.resistance",
+      "evenement": "resistance",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.statut_applique",
+      "evenement": "statut_applique",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.ko_allie",
+      "evenement": "ko_allie",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.attaque_preparee",
+      "evenement": "attaque_preparee",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.boss_vaincu",
+      "evenement": "boss_vaincu",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.combat_victoire",
+      "evenement": "combat_victoire",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.defaite",
+      "evenement": "defaite",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.sms_recu",
+      "evenement": "sms_recu",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.billets_gagnes",
+      "evenement": "billets_gagnes",
+      "fichier": null,
+      "statut": "a_concevoir"
+    }
+  ]
 }
