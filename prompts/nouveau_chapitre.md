@@ -11,5 +11,5 @@ Construis le chapitre `<chapitre>` à partir de `entrees/<chapitre>/` (format : 
 5. **Audio** : `python outils/pipeline_musique.py <fichier> <id> --debut <s> --fin <s>` avec les valeurs de `chapitre.txt`.
 6. **Carte** : si « peinte », vérifier seulement les cibles des marqueurs. Sinon, copier `cartes/modele.tscn` en `cartes/<chapitre>.tscn`, peindre le plan de `carte.txt`, poser les marqueurs de la légende.
 7. **Ne pas toucher** : code des règles, prix, durées et réglages d'équilibrage (`a_regler` reste `a_regler`).
-8. **Vérifier** : `sh outils/lancer_tests.sh` vert. Lancer `godot --headless -s outils/simuler_combat.gd -- 1000 --chapitre chapitre.<chapitre>` et reporter les chiffres, sans les juger : la méthode d'équilibrage est en cours de refonte (`JOURNAL.md`).
+8. **Vérifier** : `sh outils/lancer_tests.sh` vert. Lancer `godot --headless -s outils/simuler_combat.gd -- 1000 --chapitre chapitre.<chapitre>` et reporter les chiffres tels quels : c'est Raphael qui juge.
 9. **Finir** : un commit. `NIGHT_REPORT.md` : ce qui est fait, ce que j'ai dû deviner (avec le fichier et la ligne de `entrees/`), ce qui manque, les décisions à prendre.

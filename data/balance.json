@@ -118,36 +118,6 @@
     "ennemis_reapparaissent": false,
     "prologue_ennemis_max_par_combat": 2
   },
-  "rythme_cibles": {
-    "normal": {
-      "tours_par_heros": [
-        3,
-        4
-      ],
-      "duree_s": [
-        25,
-        40
-      ],
-      "pv_perdus": [
-        0.15,
-        0.25
-      ]
-    },
-    "boss": {
-      "tours_par_heros": [
-        10,
-        14
-      ],
-      "duree_s": [
-        120,
-        180
-      ],
-      "pv_perdus": [
-        0.5,
-        0.7
-      ]
-    }
-  },
   "regles": {
     "note": "IDs que le moteur utilise pour les règles de base.",
     "statut_ko": "statut.ko",

@@ -1,5 +1,5 @@
 extends SceneTree
-## Simulateur headless : N combats par cas, rapport comparé aux cibles de balance.json (rythme_cibles).
+## Simulateur headless : N combats par cas, rapport brut (aucune cible : Raphael juge).
 ##
 ## godot --headless -s outils/simuler_combat.gd -- 1000
 ## godot --headless -s outils/simuler_combat.gd -- 500 --chapitre chapitre.test --mondes 0
@@ -36,24 +36,12 @@ func _init() -> void:
 		quit(1)
 		return
 	print("Simulation : %d combats par cas\n" % n)
-	print("%-44s %8s %8s %8s %9s  %s" % ["Cas", "Victoire", "Tours/h", "Durée", "PV perdus", "Cibles"])
-	var hors_cible := 0
+	print("%-44s %8s %8s %8s %9s" % ["Cas", "Victoire", "Tours/h", "Durée", "PV perdus"])
 	for cas in _cas(r, filtre, mondes):
 		var res := _simuler(r, cas, n)
-		var cible: Dictionary = r.balance("rythme_cibles." + ("boss" if cas.boss else "normal"))
-		var ok := _dans(res.tours, cible.tours_par_heros) and _dans(res.duree, cible.duree_s) \
-				and _dans(res.pv_perdus, cible.pv_perdus)
-		if not ok:
-			hors_cible += 1
-		print("%-44s %7.1f%% %8.1f %7.0fs %8.0f%%  %s" % [cas.nom.left(44), res.victoire * 100.0, res.tours,
-				res.duree, res.pv_perdus * 100.0, "ok" if ok else "HORS CIBLE"])
-	print("\n%d cas hors cible. Cibles : normal %s, boss %s (balance.json, rythme_cibles)." % [hors_cible,
-			JSON.stringify(r.balance("rythme_cibles.normal")), JSON.stringify(r.balance("rythme_cibles.boss"))])
+		print("%-44s %7.1f%% %8.1f %7.0fs %8.0f%%" % [cas.nom.left(44), res.victoire * 100.0, res.tours,
+				res.duree, res.pv_perdus * 100.0])
 	quit(0)
-
-
-func _dans(v: float, borne: Array) -> bool:
-	return v >= float(borne[0]) and v <= float(borne[1])
 
 
 func _cas(r: Registre, filtre: String, mondes_force: int) -> Array:

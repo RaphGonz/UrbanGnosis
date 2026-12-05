@@ -101,7 +101,7 @@ Coupe la boucle, règle le volume, convertit en OGG, remplit `"fichier"` dans `d
 ```
 godot --headless -s outils/simuler_combat.gd -- 1000 [--chapitre chapitre.ch1_centrale] [--mondes 1]
 ```
-Victoires, tours par héros, durée, PV perdus, comparés à `rythme_cibles` de `balance.json`.
+Victoires, tours par héros, durée, PV perdus. Pas de cible : c'est toi qui juges.
 
 ## Exporter
 Godot → Projet → Exporter → **Windows**, ou :

@@ -77,7 +77,7 @@ Retenus : Type Object, composition d'effets, Command (joueur et IA produisent la
 
 ## Fin d'une tâche de nuit
 
-Terminé seulement si : validateur vert, tests verts, simulation dans les cibles de `balance.json` (`rythme_cibles`) ou écart expliqué. Un commit Git par tâche. Si les tests échouent, reviens au commit précédent. Écris `NIGHT_REPORT.md` : ce qui est fait, ce qui échoue, les décisions à prendre.
+Terminé seulement si : validateur vert, tests verts, simulation lancée et chiffres reportés tels quels dans le rapport, sans les comparer à une cible : Raphael juge. Un commit Git par tâche. Si les tests échouent, reviens au commit précédent. Écris `NIGHT_REPORT.md` : ce qui est fait, ce qui échoue, les décisions à prendre.
 
 ## Ordre de construction
 
