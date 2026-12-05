@@ -37,7 +37,8 @@
       "collision_largeur": 10,
       "collision_hauteur": 6,
       "portee_interaction": 14,
-      "zoom": 1.0
+      "zoom": 1.0,
+      "vitesse_course": 150
     },
     "tailles_silhouette": {
       "perso": {
@@ -59,7 +60,22 @@
     },
     "comparaisons_billets": [],
     "note_comparaisons_billets": "Liste {billets, texte} : le total de billets est comparé à un objet réel absurde. À écrire.",
-    "note_tailles_silhouette": "Silhouettes de remplacement tant qu'il n'y a pas de sprite. Échelle Chrono Trigger : perso ≈ 16×32 px, tuiles 16×16, écran 384×216."
+    "note_tailles_silhouette": "Silhouettes de remplacement tant qu'il n'y a pas de sprite. Échelle Chrono Trigger : perso ≈ 16×32 px, tuiles 16×16, écran 384×216.",
+    "poses": {
+      "carte_repos": "debout",
+      "carte_marche": "marche",
+      "carte_course": "course",
+      "combat_repos": "pret",
+      "combat_attaque": "attaque",
+      "combat_tech": "tech_offensive",
+      "combat_coup": "coup_recu",
+      "combat_ko": "defaite",
+      "combat_victoire": "victoire"
+    },
+    "portraits": {
+      "hauteur": 96,
+      "emotion_defaut": "neutre"
+    }
   },
   "hierarchie_sons": [
     "ko_allie",

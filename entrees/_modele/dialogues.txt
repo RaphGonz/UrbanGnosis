@@ -1,7 +1,11 @@
-# Scènes : `qui : texte`, une ligne par réplique. Déclenchées par une zone de la carte (nom = celui de carte.txt).
+# Scènes : `qui (émotion, pose) : texte`, une ligne par réplique. Émotion et pose facultatives.
+# Émotions (portrait) : neutre joie colere tristesse surprise gene douleur determination
+# Poses (sprite sur la carte) : surprise joie reflexion tristesse oui non dort ko_sol
+# Portrait : le premier qui parle à gauche, le suivant à droite ; écris [droite] ou [gauche] pour forcer.
+# Déclenchées par une zone de la carte (nom = celui de carte.txt).
 ## scene ouverture
-red : ...
-spam : ...
+red (colere) : ...
+spam (joie, oui) [droite] : ...
 
 # PNJ : répliques dites à tour de rôle
 ## pnj electricien

@@ -123,11 +123,12 @@ func _installer() -> void:
 			if depuis != Vector2.INF:
 				v.global_position = depuis
 				create_tween().tween_property(v, "position", u.position, 0.25)
-			v.regarder(1)
+			v.orienter(_centre(ennemis) - u.position)
 		else:
-			v.regarder(-1)
+			v.orienter(_centre(heros) - u.position)
 			v.modulate.a = 0.0
 			create_tween().tween_property(v, "modulate:a", 1.0, 0.2)
+		v.jouer(Visuel.pose("combat_repos"))
 		_ligne(u)
 		if u.est_ko():
 			_montrer_ko(u)
@@ -503,7 +504,11 @@ func _jouer(e: Dictionary) -> void:
 			if acteur:
 				_secouer(acteur, 1.0, ms)
 			_flash(cible)
+			if vis.has(cible):
+				vis[cible].jouer(Visuel.pose("combat_coup"))
 			await _attendre(ms)
+			if vis.has(cible) and not cible.est_ko():
+				vis[cible].jouer(Visuel.pose("combat_repos"))
 		"critique":
 			_camera(3.0, 200.0)
 		"faiblesse_touchee":
@@ -564,6 +569,9 @@ func _jouer(e: Dictionary) -> void:
 			Jeu.etat.billets += int(e.billets)
 			_info.text = "+%d %s%s" % [e.billets, t("texte.ui.billets"), _comparaison(Jeu.etat.billets)]
 			Audio.evenement("billets_gagnes")
+			for u in c.heros:
+				if vis.has(u) and not u.est_ko():
+					vis[u].jouer(Visuel.pose("combat_victoire"))
 			await _attendre(float(rt.get("duree_ms", 1000)))
 		"tour_heros":
 			Audio.evenement("tour_heros")
@@ -581,14 +589,18 @@ func _action(e: Dictionary, acteur: Unite) -> void:
 		_texte(acteur, Interface.nom(e.action), Color(1, 1, 1))
 	var vers: Vector2 = vis[cibles[0]].position if not cibles.is_empty() and vis.has(cibles[0]) else v.position
 	var depart := v.position
-	v.jouer("attaque" if e.action == r.balance("regles.action_attaque") else "tech")
+	v.orienter(vers - depart)
+	if e.action == r.balance("regles.action_attaque"):
+		v.jouer(Visuel.pose("combat_attaque"))
+	else:
+		v.jouer(r.obtenir(e.action).get("pose", Visuel.pose("combat_tech")))
 	var tw := create_tween()
 	tw.tween_property(v, "position", depart + (vers - depart).normalized() * 10.0 + Vector2(0, -4), 0.08 / Options.vitesse_combat)
 	tw.tween_property(v, "position", depart, 0.08 / Options.vitesse_combat)
 	await _attendre(float(_retour("attaque_debut").get("duree_ms", 150)))
 	if e.type == Commande.COMPETENCE:
 		_vfx(acteur, e.action, cibles)
-	v.jouer("repos")
+	v.jouer(Visuel.pose("combat_repos"))
 
 
 func _vfx(acteur: Unite, action: String, cibles: Array) -> void:
@@ -702,7 +714,7 @@ func _ko(u: Unite) -> void:
 		return
 	var v: Visuel = vis[u]
 	_aura(u, false)
-	v.jouer("ko")
+	v.jouer(Visuel.pose("combat_ko"))
 	var tw := create_tween()
 	for i in 3:
 		tw.tween_property(v, "modulate:a", 0.2, 0.05)
@@ -714,7 +726,7 @@ func _montrer_ko(u: Unite) -> void:
 	if u == null or not vis.has(u):
 		return
 	_aura(u, false)
-	vis[u].jouer("ko")
+	vis[u].jouer(Visuel.pose("combat_ko"))
 	vis[u].rotation = deg_to_rad(90)
 	vis[u].modulate = Color(0.5, 0.5, 0.5)
 
@@ -783,3 +795,10 @@ func _dire_replique(perso: String, etat_perso: String, e: Dictionary) -> void:
 		Jeu.etat.occurrences[cle_rep] = 1
 		_texte(u, t(rep.texte), Color(1, 1, 0.85))
 		return
+
+
+func _centre(unites: Array) -> Vector2:
+	var somme := Vector2.ZERO
+	for u in unites:
+		somme += u.position
+	return somme / maxf(1.0, unites.size())

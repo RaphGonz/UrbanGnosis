@@ -54,6 +54,23 @@
                 "texte": {
                   "type": "string",
                   "pattern": "^texte\\.[a-z0-9_.]+$"
+                },
+                "emotion": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+$",
+                  "description": "Portrait (sprites.json, emotions). Défaut : neutre."
+                },
+                "cote": {
+                  "enum": [
+                    "gauche",
+                    "droite"
+                  ],
+                  "description": "Côté du portrait. Défaut : le premier qui parle à gauche, le suivant à droite."
+                },
+                "pose": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+$",
+                  "description": "Pose jouée par le sprite de celui qui parle, s'il est sur la carte."
                 }
               }
             }

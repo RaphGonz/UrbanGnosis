@@ -1,4 +1,117 @@
 {
-  "note": "Taille de sprite à décider (GDD §14).",
-  "sprites": []
+  "note": "Poses : 'directions' = dessinée de face, de côté (regard à gauche) et de dos ; la droite est le côté retourné. Une planche par perso (pipeline_sprite.py). Portraits : une image par émotion (pipeline_portrait.py).",
+  "directions": [
+    "face",
+    "cote",
+    "dos"
+  ],
+  "poses": [
+    {
+      "nom": "debout",
+      "directions": true,
+      "boucle": true
+    },
+    {
+      "nom": "marche",
+      "directions": true,
+      "boucle": true
+    },
+    {
+      "nom": "course",
+      "directions": true,
+      "boucle": true
+    },
+    {
+      "nom": "surprise",
+      "directions": false,
+      "boucle": false
+    },
+    {
+      "nom": "joie",
+      "directions": false,
+      "boucle": true
+    },
+    {
+      "nom": "reflexion",
+      "directions": false,
+      "boucle": true
+    },
+    {
+      "nom": "tristesse",
+      "directions": false,
+      "boucle": true
+    },
+    {
+      "nom": "oui",
+      "directions": false,
+      "boucle": false
+    },
+    {
+      "nom": "non",
+      "directions": false,
+      "boucle": false
+    },
+    {
+      "nom": "dort",
+      "directions": false,
+      "boucle": true
+    },
+    {
+      "nom": "ko_sol",
+      "directions": false,
+      "boucle": true
+    },
+    {
+      "nom": "pret",
+      "directions": true,
+      "boucle": true
+    },
+    {
+      "nom": "attaque",
+      "directions": true,
+      "boucle": false
+    },
+    {
+      "nom": "tech_offensive",
+      "directions": true,
+      "boucle": false
+    },
+    {
+      "nom": "rayon",
+      "directions": true,
+      "boucle": false
+    },
+    {
+      "nom": "effet",
+      "directions": true,
+      "boucle": false
+    },
+    {
+      "nom": "coup_recu",
+      "directions": true,
+      "boucle": false
+    },
+    {
+      "nom": "defaite",
+      "directions": false,
+      "boucle": true
+    },
+    {
+      "nom": "victoire",
+      "directions": false,
+      "boucle": true
+    }
+  ],
+  "emotions": [
+    "neutre",
+    "joie",
+    "colere",
+    "tristesse",
+    "surprise",
+    "gene",
+    "douleur",
+    "determination"
+  ],
+  "sprites": [],
+  "portraits": []
 }

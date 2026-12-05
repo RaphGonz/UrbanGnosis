@@ -8,6 +8,9 @@ var id := ""
 var couleur := Color.WHITE
 var taille := 16.0     ## hauteur
 var largeur := 16.0
+var direction := "face"  ## face, cote ou dos (data/sprites.json, directions)
+var vers_droite := false
+var pose_actuelle := ""
 var _anim: AnimatedSprite2D = null
 
 
@@ -46,7 +49,12 @@ func _construire() -> void:
 		_anim.sprite_frames = _images(sprite)
 		_anim.offset.y = -sprite.case.hauteur / 2.0
 		add_child(_anim)
-		jouer("repos")
+		jouer(Visuel.pose("carte_repos"))
+	add_to_group("visuels")
+
+## Nom de la pose pour un usage du jeu (feedback.json, regles.poses).
+static func pose(usage: String) -> String:
+	return Donnees.registre.table("feedback.json").get("regles", {}).get("poses", {}).get(usage, usage)
 
 
 static func _sprite(r: Registre, pour: String) -> Dictionary:
@@ -76,14 +84,36 @@ static func _images(s: Dictionary) -> SpriteFrames:
 	return f
 
 
-func jouer(animation: String) -> void:
-	if _anim and _anim.sprite_frames.has_animation(animation):
-		_anim.play(animation)
+## Joue une pose (data/sprites.json, poses) dans la direction actuelle.
+## Planche : <pose>_face, <pose>_cote (regard à gauche), <pose>_dos, ou <pose> sans direction.
+## Direction absente : on prend une autre direction dessinée. Droite = côté retourné.
+func jouer(p_pose: String) -> void:
+	pose_actuelle = p_pose
+	if _anim == null:
+		return
+	for nom in [p_pose + "_" + direction, p_pose, p_pose + "_cote", p_pose + "_face", p_pose + "_dos"]:
+		if _anim.sprite_frames.has_animation(nom):
+			_anim.flip_h = vers_droite and nom.ends_with("_cote")
+			if _anim.animation != nom or not _anim.is_playing():
+				_anim.play(nom)
+			return
 
 
-func regarder(direction: float) -> void:
-	if _anim:
-		_anim.flip_h = direction < 0
+## Tourne vers un vecteur (face = vers le bas de l'écran).
+func orienter(v: Vector2) -> void:
+	if v.length() < 0.01:
+		return
+	if absf(v.x) >= absf(v.y):
+		direction = "cote"
+		vers_droite = v.x > 0
+	else:
+		direction = "face" if v.y > 0 else "dos"
+	if pose_actuelle != "":
+		jouer(pose_actuelle)
+
+
+func regarder(x: float) -> void:
+	orienter(Vector2(x, 0))
 
 
 func _draw() -> void:

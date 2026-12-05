@@ -5,7 +5,11 @@
   "description": "Planches de sprites : une case = une image ; une animation = une ligne de la planche.",
   "type": "object",
   "required": [
-    "sprites"
+    "directions",
+    "poses",
+    "emotions",
+    "sprites",
+    "portraits"
   ],
   "properties": {
     "note": {
@@ -73,15 +77,9 @@
               "additionalProperties": false,
               "properties": {
                 "nom": {
-                  "enum": [
-                    "repos",
-                    "marche",
-                    "attaque",
-                    "tech",
-                    "degats",
-                    "ko",
-                    "victoire"
-                  ]
+                  "type": "string",
+                  "pattern": "^[a-z_]+$",
+                  "description": "Pose de 'poses', suivie de _face, _cote ou _dos si la pose a des directions."
                 },
                 "ligne": {
                   "type": "integer",
@@ -110,6 +108,67 @@
           }
         },
         "additionalProperties": false
+      }
+    },
+    "directions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_]+$"
+      }
+    },
+    "poses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nom",
+          "directions"
+        ],
+        "properties": {
+          "nom": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "directions": {
+            "type": "boolean"
+          },
+          "boucle": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "emotions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_]+$"
+      }
+    },
+    "portraits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pour",
+          "emotions"
+        ],
+        "properties": {
+          "pour": {
+            "type": "string",
+            "pattern": "^(perso|pnj|ennemi)\\.[a-z0-9_]+$"
+          },
+          "emotions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^portraits/[a-z0-9_/]+\\.png$"
+            }
+          }
+        }
       }
     }
   }

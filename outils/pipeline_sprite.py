@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Pipeline sprite : images brutes → réduction → palette fixe → grille → planche → data/sprites.json.
 
-Source : un dossier par animation, images dans l'ordre alphabétique.
-    brut/red/repos/01.png 02.png …
-    brut/red/marche/01.png …
-Animations possibles : repos, marche, attaque, tech, degats, ko, victoire.
+Source : un dossier par pose (liste dans data/sprites.json, "poses"), images dans l'ordre alphabétique.
+Pose avec directions : un sous-dossier par direction (face, cote = regard à gauche, dos).
+    brut/red/marche/face/01.png 02.png …
+    brut/red/marche/cote/01.png …
+    brut/red/victoire/01.png …            (pose sans directions)
+La droite n'est pas dessinée : le jeu retourne le côté.
 
 Usage :
     python outils/pipeline_sprite.py brut/red perso.red --taille 32x48 [--palette palette.png] [--ips 8]
@@ -24,8 +26,6 @@ except ImportError:
     sys.exit("Installer Pillow : pip install pillow")
 
 RACINE = Path(__file__).resolve().parent.parent
-ANIMATIONS = ["repos", "marche", "attaque", "tech", "degats", "ko", "victoire"]
-BOUCLE = {"repos": True, "marche": True, "victoire": True}
 
 
 def palette(arg):
@@ -86,15 +86,24 @@ def main():
 
     source = Path(a.source)
     couleurs = palette(a.palette)
+    chemin = RACINE / "data" / "sprites.json"
+    d = json.loads(chemin.read_text(encoding="utf-8"))
+    boucle = {}
     lignes = []
-    for nom in ANIMATIONS:
-        dossier = source / nom
-        if dossier.is_dir():
-            images = sorted(p for p in dossier.iterdir() if p.suffix.lower() in (".png", ".gif", ".jpg", ".webp"))
-            if images:
-                lignes.append((nom, [vers_palette(reduire(Image.open(p), l, h), couleurs) for p in images]))
+    for pose in d["poses"]:
+        dossiers = [(f"{pose['nom']}_{x}", source / pose["nom"] / x) for x in d["directions"]]             if pose["directions"] else [(pose["nom"], source / pose["nom"])]
+        for nom_ligne, dossier in dossiers:
+            if dossier.is_dir():
+                images = sorted(p for p in dossier.iterdir() if p.suffix.lower() in (".png", ".gif", ".jpg", ".webp"))
+                if images:
+                    lignes.append((nom_ligne, [vers_palette(reduire(Image.open(p), l, h), couleurs) for p in images]))
+                    boucle[nom_ligne] = pose.get("boucle", False)
     if not lignes:
-        sys.exit(f"Aucune animation trouvée dans {source} (dossiers attendus : {', '.join(ANIMATIONS)})")
+        sys.exit(f"Aucune pose trouvée dans {source} (dossiers attendus : {', '.join(p['nom'] for p in d['poses'])})")
+    connus = {p["nom"] for p in d["poses"]}
+    for x in source.iterdir():
+        if x.is_dir() and x.name not in connus:
+            print(f"Ignoré : {x.name} (pose inconnue)")
 
     largeur = max(len(imgs) for _, imgs in lignes)
     planche = Image.new("RGBA", (largeur * l, len(lignes) * h), (0, 0, 0, 0))
@@ -106,15 +115,13 @@ def main():
     sortie.parent.mkdir(exist_ok=True)
     planche.save(sortie)
 
-    chemin = RACINE / "data" / "sprites.json"
-    d = json.loads(chemin.read_text(encoding="utf-8"))
     entree = {"id": f"sprite.{nom}", "pour": a.pour, "fichier": f"sprites/{nom}.png",
               "case": {"largeur": l, "hauteur": h},
-              "animations": [{"nom": n, "ligne": i, "images": len(imgs), "ips": a.ips, "boucle": BOUCLE.get(n, False)}
+              "animations": [{"nom": n, "ligne": i, "images": len(imgs), "ips": a.ips, "boucle": boucle[n]}
                              for i, (n, imgs) in enumerate(lignes)]}
     d["sprites"] = [s for s in d["sprites"] if s["id"] != entree["id"]] + [entree]
     chemin.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{sortie.relative_to(RACINE)} : {len(lignes)} animation(s) ; data/sprites.json mis à jour ({entree['id']}).")
+    print(f"{sortie.relative_to(RACINE)} : {len(lignes)} animation(s) ({', '.join(n for n, _ in lignes)}) ; data/sprites.json mis à jour ({entree['id']}).")
 
 
 if __name__ == "__main__":

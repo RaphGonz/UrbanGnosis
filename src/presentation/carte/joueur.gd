@@ -55,20 +55,25 @@ func placer_equipe(equipe: Array) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	var repos := Visuel.pose("carte_repos")
+	var pose_marche := Visuel.pose("carte_marche")
+	var pose_course := Visuel.pose("carte_course")
 	if not _peut_bouger():
 		velocity = Vector2.ZERO
-		if visuel:
-			visuel.jouer("repos")
+		for v in [visuel] + suiveurs:  # garde une pose de scène, arrête seulement la marche
+			if v and v.pose_actuelle in [pose_marche, pose_course]:
+				v.jouer(repos)
 		return
 	var dir := Input.get_vector("gauche", "droite", "haut", "bas")
 	var regles: Dictionary = Jeu.regles_presentation().get("carte", {})
-	velocity = dir * float(regles.get("vitesse_marche", 90))
+	var court := Input.is_action_pressed("annuler")  # maintenir Annuler pour courir
+	var pose_mouvement := pose_course if court else pose_marche
+	velocity = dir * float(regles.get("vitesse_course" if court else "vitesse_marche", 90))
 	var avant := global_position
 	move_and_slide()
 	if visuel:
-		visuel.jouer("marche" if velocity.length() > 0.1 else "repos")
-		if absf(dir.x) > 0.1:
-			visuel.regarder(dir.x)
+		visuel.orienter(dir)
+		visuel.jouer(pose_mouvement if velocity.length() > 0.1 else repos)
 	if global_position.distance_to(avant) > 0.1:
 		_historique.push_front(global_position)
 		var ecart := int(regles.get("ecart_suiveurs", 14))
@@ -77,12 +82,12 @@ func _physics_process(_delta: float) -> void:
 		for i in suiveurs.size():
 			var k := mini((i + 1) * ecart, _historique.size() - 1)
 			var cible := _historique[k]
-			suiveurs[i].regarder(cible.x - suiveurs[i].global_position.x)
+			suiveurs[i].orienter(cible - suiveurs[i].global_position)
 			suiveurs[i].global_position = cible
-			suiveurs[i].jouer("marche")
+			suiveurs[i].jouer(pose_mouvement)
 	else:
 		for s in suiveurs:
-			s.jouer("repos")
+			s.jouer(repos)
 
 
 func _peut_bouger() -> bool:

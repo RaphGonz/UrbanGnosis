@@ -6,6 +6,7 @@ signal suite
 
 var _dialogue := PanelContainer.new()
 var _qui := Label.new()
+var _portraits := {gauche = TextureRect.new(), droite = TextureRect.new()}
 var _texte := Label.new()
 var _telephone := PanelContainer.new()
 var _sms := Label.new()
@@ -41,6 +42,17 @@ func _ready() -> void:
 	_dialogue.add_child(v)
 	_dialogue.visible = false
 	add_child(_dialogue)
+	for cote in _portraits:  # au-dessus de la boîte de dialogue ; dessinés regard vers la droite
+		var p: TextureRect = _portraits[cote]
+		p.set_anchors_preset(Control.PRESET_BOTTOM_LEFT if cote == "gauche" else Control.PRESET_BOTTOM_RIGHT)
+		p.grow_horizontal = Control.GROW_DIRECTION_END if cote == "gauche" else Control.GROW_DIRECTION_BEGIN
+		p.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		p.offset_bottom = -70
+		p.offset_left = 8 if cote == "gauche" else 0
+		p.offset_right = 0 if cote == "gauche" else -8
+		p.flip_h = cote == "droite"
+		p.visible = false
+		add_child(p)
 
 	_telephone.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_telephone.offset_left = -170
@@ -69,16 +81,56 @@ func nom(id: String) -> String:
 
 # --- Dialogues
 
-## lignes : [{qui, texte}] ; passables ligne par ligne.
+## lignes : [{qui, texte, emotion?, cote?, pose?}] ; passables ligne par ligne.
+## Portrait : le premier qui parle à gauche, le suivant à droite (sauf "cote") ; l'autre reste, assombri.
 func dire(lignes: Array) -> void:
 	occupe = true
 	_dialogue.visible = true
+	var cotes := {}
+	var dernier := "droite"
 	for l in lignes:
-		_qui.text = nom(l.get("qui", "")) if l.get("qui", "") != "" else ""
+		var qui: String = l.get("qui", "")
+		_qui.text = nom(qui) if qui != "" else ""
 		_texte.text = t(l.texte)
+		var cote: String = l.get("cote", cotes.get(qui, "gauche" if dernier == "droite" else "droite"))
+		cotes[qui] = cote
+		dernier = cote
+		_montrer_portrait(cote, qui, l.get("emotion", ""))
+		if l.has("pose"):
+			for v in get_tree().get_nodes_in_group("visuels"):
+				if v.id == qui:
+					v.jouer(l.pose)
 		await suite
 	_dialogue.visible = false
+	for p in _portraits.values():
+		p.visible = false
 	occupe = false
+
+func _montrer_portrait(cote: String, qui: String, emotion: String) -> void:
+	var r := Donnees.registre
+	var regles: Dictionary = r.table("feedback.json").get("regles", {}).get("portraits", {})
+	var tex: Texture2D = null
+	var table: Variant = r.table("sprites.json")
+	for p in (table.get("portraits", []) if table != null else []):
+		if p.pour == qui:
+			var f: String = p.emotions.get(emotion, p.emotions.get(regles.get("emotion_defaut", ""), ""))
+			if f != "" and ResourceLoader.exists("res://" + f):
+				tex = load("res://" + f)
+	var portrait: TextureRect = _portraits[cote]
+	portrait.texture = tex
+	portrait.visible = tex != null
+	if tex:
+		var h := float(regles.get("hauteur", 96))
+		portrait.size = Vector2(tex.get_width() * h / tex.get_height(), h)
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		portrait.offset_top = -70 - h
+		if cote == "gauche":
+			portrait.offset_right = portrait.offset_left + portrait.size.x
+		else:
+			portrait.offset_left = portrait.offset_right - portrait.size.x
+	for c in _portraits:
+		_portraits[c].modulate = Color.WHITE if c == cote else Color(0.5, 0.5, 0.5)
 
 
 func _unhandled_input(ev: InputEvent) -> void:

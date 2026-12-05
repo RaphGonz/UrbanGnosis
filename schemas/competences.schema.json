@@ -97,6 +97,11 @@
           },
           "vfx": {
             "type": "string"
+          },
+          "pose": {
+            "type": "string",
+            "pattern": "^[a-z_]+$",
+            "description": "Pose du lanceur (sprites.json, poses), ex. tech_offensive, rayon, effet. Défaut : feedback.json regles.poses.combat_tech."
           }
         },
         "allOf": [

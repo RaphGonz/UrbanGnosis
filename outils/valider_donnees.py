@@ -178,6 +178,34 @@ for nom, d in fichiers.items():
         if s["si_reussi"]["passif"] != attendu:
             erreurs.append(f"{nom} : le passif du secret ne correspond pas à passif_sain de {s['perso']}")
 
+# --- Poses et portraits (data/sprites.json)
+sp = fichiers.get("data/sprites.json", {})
+poses = {p["nom"]: p for p in sp.get("poses", [])}
+emotions = set(sp.get("emotions", []))
+def pose_connue(n):
+    return n in poses or any(n == f"{p}_{d}" for p in poses if poses[p]["directions"] for d in sp.get("directions", []))
+for s in sp.get("sprites", []):
+    for a in s["animations"]:
+        if not pose_connue(a["nom"]):
+            erreurs.append(f"data/sprites.json : {s['id']} : pose inconnue '{a['nom']}'")
+    if s.get("fichier") and not (RACINE / s["fichier"]).exists():
+        erreurs.append(f"data/sprites.json : {s['id']} : fichier absent {s['fichier']}")
+for p in sp.get("portraits", []):
+    for e, f in p["emotions"].items():
+        if e not in emotions: erreurs.append(f"data/sprites.json : portrait {p['pour']} : émotion inconnue '{e}'")
+        if not (RACINE / f).exists(): erreurs.append(f"data/sprites.json : portrait {p['pour']} : fichier absent {f}")
+for n in fichiers.get("data/feedback.json", {}).get("regles", {}).get("poses", {}).values():
+    if n not in poses: erreurs.append(f"data/feedback.json : regles.poses : pose inconnue '{n}'")
+for c in fichiers.get("data/competences.json", {}).get("competences", []):
+    if c.get("pose") and c["pose"] not in poses:
+        erreurs.append(f"data/competences.json : {c['id']} : pose inconnue '{c['pose']}'")
+for sc in fichiers.get("data/scenes.json", {}).get("scenes", []):
+    for i, l in enumerate(sc["lignes"]):
+        if l.get("emotion") and l["emotion"] not in emotions:
+            erreurs.append(f"data/scenes.json : {sc['id']} ligne {i + 1} : émotion inconnue '{l['emotion']}'")
+        if l.get("pose") and l["pose"] not in poses:
+            erreurs.append(f"data/scenes.json : {sc['id']} ligne {i + 1} : pose inconnue '{l['pose']}'")
+
 for t in sorted(set(textes) - textes_utilises - {k for k in textes if k.startswith("texte.ui.")}):
     alertes.append(f"texte jamais utilisé : {t}")
 

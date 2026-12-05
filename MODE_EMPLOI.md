@@ -18,6 +18,7 @@ Données, scripts, tests du moteur, puis une partie jouée toute seule (hub → 
 - **F6** sur une carte ouverte : joue cette carte directement (partie neuve, chapitre de la carte commencé).
 - **F1** en jeu (versions de développement) : menu debug — aller à un chapitre, finir un chapitre, rendre un perso sain, gagner le combat, +100 billets, recruter tout le monde, voir la fin, combat auto.
 - Touches : flèches/ZQSD, Entrée/Espace/E = valider, Retour arrière/X = annuler, Échap/Tab = menu, V = vitesse ×2. Manette : croix, A, B, Start, Y. Changer les touches : Menu → Options → Touches.
+- Sur la carte : **maintenir Annuler** = courir (`feedback.json`, `regles.carte.vitesse_course`).
 - En combat : **maintenir Annuler 1 s** = fuir (pas contre un boss).
 
 ## Faire une carte de chapitre
@@ -87,8 +88,11 @@ Marqueurs : `a_concevoir` = prévu, pas écrit ; `a_regler` = valeur provisoire.
 ## Images
 ```
 python outils/pipeline_sprite.py <dossier> perso.red --taille 32x48 [--palette palette.png] [--ips 8]
+python outils/pipeline_portrait.py <dossier> perso.red [--hauteur 96]
 ```
-`<dossier>` contient un sous-dossier par animation (`repos`, `marche`, `attaque`, `tech`, `degats`, `ko`, `victoire`) avec les images dans l'ordre. Échelle Chrono Trigger (écran 384×216) : persos ≈ 16×32 dans une case `32x48`, ennemis 16 à 32, boss 64, objets `16`, tuiles 16×16. Résultat : `sprites/red.png` + entrée dans `data/sprites.json`. Marche pour `perso.*`, `ennemi.*`, `archetype.*` (tous les ennemis de l'archétype), `pnj.*` et `marqueur.coffre`, `marqueur.distributeur`, `marqueur.sauvegarde`, `marqueur.cable`, `marqueur.carrefour`. Sans sprite : carré de couleur.
+**Sprites** : `<dossier>` contient un sous-dossier par pose (liste : `data/sprites.json`, `poses`). Pose avec directions : sous-dossiers `face`, `cote` (regard à gauche), `dos` ; la droite est le côté retourné. Détail et tableau des poses : `entrees/_modele/LISEZMOI.md`. Échelle Chrono Trigger (écran 384×216) : persos ≈ 16×32 dans une case `32x48`, ennemis 16 à 32, boss 64, objets `16`, tuiles 16×16. Résultat : `sprites/<nom>.png` + entrée dans `data/sprites.json`. Marche pour `perso.*`, `ennemi.*`, `archetype.*`, `pnj.*` et `marqueur.*`. Sans sprite : carré de couleur.
+Quelle pose pour quel moment du jeu : `data/feedback.json`, `regles.poses`. Une tech peut choisir sa pose (`"pose": "rayon"` dans `competences.json`).
+**Portraits** : `<dossier>/<emotion>.png` (liste : `data/sprites.json`, `emotions`), regard vers la droite. Dans une scène : `"emotion": "colere"`, et en option `"cote": "droite"`, `"pose": "surprise"` (`data/scenes.json`). Taille à l'écran : `feedback.json`, `regles.portraits.hauteur`.
 
 ## Musiques et sons
 ```
