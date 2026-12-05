@@ -1,0 +1,2597 @@
+{
+ "note": "Tâches écrites à la main, par étape. Les listes de sprites, portraits, musiques et sons sont ajoutées par outils/suivi/serveur.py à partir de data/.",
+ "generation": {
+  "communs_dans": "prologue",
+  "poses_ennemi": [
+   "pret",
+   "attaque",
+   "coup_recu",
+   "defaite"
+  ],
+  "poses_boss": [
+   "pret",
+   "attaque",
+   "tech_offensive",
+   "coup_recu",
+   "defaite"
+  ]
+ },
+ "etapes": [
+  {
+   "id": "commun",
+   "titre": "Commun : direction artistique et décisions",
+   "resume": "À régler une fois pour tout le jeu, avant ou pendant le prologue. Ce qui sert partout se dépose dans entrees/commun/.",
+   "sections": [
+    {
+     "titre": "Direction artistique",
+     "taches": [
+      {
+       "id": "commun.a_faire.taille_des_sprites_pixel_art_echelle_chrono_trigge",
+       "qui": "toi",
+       "texte": "Taille des sprites → pixel art échelle Chrono Trigger : persos ≈ 16×32 (case 32×48), tuiles 16×16, écran 384×216 (GDD §14)"
+      },
+      {
+       "id": "commun.a_faire.palette_couleurs_de_base_pures_rouge_1_0_0_bleu_0_",
+       "qui": "toi",
+       "texte": "Palette → couleurs de base pures, rouge = (1,0,0), bleu = (0,0,1)… (`data/elements.json`)"
+      },
+      {
+       "id": "commun.a_faire.style_des_tuiles_de_la_ville_pixel_art_realiste",
+       "qui": "toi",
+       "texte": "Style des tuiles de la ville → pixel art réaliste"
+      },
+      {
+       "id": "commun.a_faire.police_et_cadres_de_l_interface_style_classique_ch",
+       "qui": "toi",
+       "texte": "Police et cadres de l'interface (style classique Chrono Trigger, à étudier)"
+      },
+      {
+       "id": "commun.a_faire.place_du_telephone_a_l_ecran_les_sms_donnent_souve",
+       "qui": "toi",
+       "texte": "Place du téléphone à l'écran (les SMS donnent souvent des dialogues normaux)"
+      },
+      {
+       "id": "commun.a_faire.fiche_de_style_suno_commune_instruments_tempo_dure",
+       "qui": "toi",
+       "texte": "Fiche de style Suno commune : instruments, tempo, durée des boucles (classique, époque Chrono Trigger)"
+      },
+      {
+       "id": "commun.a_faire.prompt_d_image_type_pour_les_poses_d_un_personnage",
+       "qui": "toi",
+       "texte": "Prompt d'image type pour les poses d'un personnage"
+      },
+      {
+       "id": "commun.a_faire.essai_du_pipeline_sprite_sur_1_pose_de_red",
+       "qui": "toi",
+       "texte": "Essai du pipeline sprite sur 1 pose de Red"
+      },
+      {
+       "id": "commun.a_faire.essai_du_pipeline_musique_sur_1_melodie_chantee",
+       "qui": "toi",
+       "texte": "Essai du pipeline musique sur 1 mélodie chantée"
+      },
+      {
+       "id": "commun.a_faire.ecrire_prompts_nouveau_chapitre_md_la_tache_type_d",
+       "qui": "claude",
+       "texte": "Écrire `prompts/nouveau_chapitre.md` : la tâche type de Claude Code pour un chapitre"
+      },
+      {
+       "id": "commun.a_faire.ecrire_les_fiches_dans_gdd_urban_gnosis_md_section",
+       "qui": "toi",
+       "texte": "Écrire les fiches dans `GDD-urban-gnosis.md` (sections 14, 15, 17)"
+      }
+     ]
+    },
+    {
+     "titre": "Décisions en attente",
+     "taches": [
+      {
+       "id": "commun.decisions.prix_potions",
+       "qui": "toi",
+       "texte": "Prix des potions (le jeu doit être difficile)",
+       "ou": "data/objets.json (prix) — ou dis-le à Claude"
+      },
+      {
+       "id": "commun.decisions.boss",
+       "qui": "toi",
+       "texte": "Attaque des boss et durée d'un combat de boss (tu juges avec le simulateur)"
+      },
+      {
+       "id": "commun.decisions.violette_teintes",
+       "qui": "toi",
+       "texte": "Violette : 2 planches de sprites (froid, chaud) ou une seule recolorée par le jeu ?"
+      },
+      {
+       "id": "commun.decisions.ennemis_carte",
+       "qui": "toi",
+       "texte": "Ennemis visibles sur la carte : pose « pret » de côté suffit, ou une pose « debout » en plus ?"
+      }
+     ]
+    },
+    {
+     "titre": "Pour Claude",
+     "taches": [
+      {
+       "id": "commun.claude.gdd_rythme",
+       "qui": "claude",
+       "texte": "GDD §5.3 « Cibles de rythme » : réécrire (plus de cibles, Raphael juge)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prologue",
+   "titre": "Prologue : Poste source",
+   "resume": "Red seul (tutoriel). Pièce : batterie de démarrage. Boss : la batterie elle-même (PV 110, Att 11, Déf 8, à régler). Pas de recrue, pas de secret.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "prologue.ecriture.scene_d_ouverture_red_au_travail_premier_sms_de_sp",
+       "qui": "toi",
+       "texte": "Scène d'ouverture : Red au travail, premier SMS de Spam avant 30 s",
+       "ou": "entrees/prologue/dialogues.txt"
+      },
+      {
+       "id": "prologue.ecriture.dialogues_des_pnj_du_poste_source",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ du Poste source",
+       "ou": "entrees/prologue/dialogues.txt"
+      },
+      {
+       "id": "prologue.ecriture.theorie_du_pnj_il_a_touche_un_fil_de_terre_le_vert",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « Il a touché un fil de terre. Le vert et jaune, ça déteint. »",
+       "ou": "entrees/prologue/dialogues.txt"
+      },
+      {
+       "id": "prologue.ecriture.sms_de_spam_du_prologue_histoire_objectif_aide_pou",
+       "qui": "toi",
+       "texte": "SMS de Spam du prologue (histoire, objectif, aide pour le tutoriel)",
+       "ou": "entrees/prologue/dialogues.txt"
+      },
+      {
+       "id": "prologue.ecriture.repliques_de_combat_de_red_normal_progres",
+       "qui": "toi",
+       "texte": "Répliques de combat de Red (normal, progrès)",
+       "ou": "entrees/prologue/dialogues.txt"
+      },
+      {
+       "id": "prologue.ecriture.scene_de_la_batterie_red_apprend_qu_il_est_un_prin",
+       "qui": "toi",
+       "texte": "Scène de la batterie : Red apprend qu'il est un prince",
+       "ou": "entrees/prologue/dialogues.txt"
+      },
+      {
+       "id": "prologue.ecriture.textes_du_tutoriel_attaque_tech_potion",
+       "qui": "toi",
+       "texte": "Textes du tutoriel (attaque, tech, potion)",
+       "ou": "entrees/prologue/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "prologue.donnees.carte_du_poste_source_3_salles",
+       "qui": "claude",
+       "texte": "Carte du Poste source (3 salles)"
+      },
+      {
+       "id": "prologue.donnees.combat_1_attaque_1_ennemi_combat_2_tech_1_ennemi_c",
+       "qui": "claude",
+       "texte": "Combat 1 : attaque (1 ennemi) ; combat 2 : tech (1 ennemi) ; combat 3 : potion (2 ennemis) ; puis point de soin"
+      },
+      {
+       "id": "prologue.donnees.boss_la_batterie_json_ia_2_phases",
+       "qui": "claude",
+       "texte": "Boss : la batterie (JSON, IA, 2 phases)"
+      },
+      {
+       "id": "prologue.donnees.8_techs_simples_de_red_foudre",
+       "qui": "claude",
+       "texte": "8 techs simples de Red (Foudre)"
+      },
+      {
+       "id": "prologue.donnees.distributeur_et_coffres_du_prologue",
+       "qui": "claude",
+       "texte": "Distributeur et coffres du prologue"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "prologue.graphismes.dessin_final_de_red_face_dos",
+       "qui": "toi",
+       "texte": "Dessin final de Red (face, dos)",
+       "ou": "entrees/prologue/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "prologue.graphismes.tuiles_du_poste_source",
+       "qui": "toi",
+       "texte": "Tuiles du Poste source",
+       "ou": "entrees/prologue/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "prologue.graphismes.decors_et_objets_du_poste_source_transformateurs_i",
+       "qui": "toi",
+       "texte": "Décors et objets du Poste source (transformateurs, isolateurs, pancarte « Danger de mort »)",
+       "ou": "entrees/prologue/images/deco/<nom>.png"
+      },
+      {
+       "id": "prologue.graphismes.icone_de_la_piece_batterie_de_demarrage",
+       "qui": "toi",
+       "texte": "Icône de la pièce : batterie de démarrage",
+       "ou": "entrees/prologue/images/icones/piece.png"
+      },
+      {
+       "id": "prologue.graphismes.interface_finale_cadres_jauges_telephone_icones_de",
+       "qui": "toi",
+       "texte": "Interface finale : cadres, jauges, téléphone, icônes des 11 éléments",
+       "ou": "entrees/commun/images/interface/ (cadre.png, jauge_atb.png, telephone.png, element_<id>.png)"
+      },
+      {
+       "id": "prologue.graphismes.1_ou_2_pnj",
+       "qui": "toi",
+       "texte": "1 ou 2 PNJ",
+       "ou": "entrees/prologue/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "prologue.audio.musique_combat_normal",
+       "qui": "toi",
+       "texte": "Musique : combat normal",
+       "ou": "entrees/prologue/audio/musique.combat_normal.wav"
+      },
+      {
+       "id": "prologue.audio.musique_boss",
+       "qui": "toi",
+       "texte": "Musique : boss",
+       "ou": "entrees/prologue/audio/musique.boss.wav"
+      },
+      {
+       "id": "prologue.audio.musique_victoire",
+       "qui": "toi",
+       "texte": "Musique : victoire",
+       "ou": "entrees/prologue/audio/musique.victoire.wav"
+      },
+      {
+       "id": "prologue.audio.musique_theme_du_poste_source",
+       "qui": "toi",
+       "texte": "Musique : thème du Poste source",
+       "ou": "entrees/prologue/audio/musique.prologue.wav"
+      },
+      {
+       "id": "prologue.audio.bruit_de_l_element_foudre",
+       "qui": "toi",
+       "texte": "Bruit de l'élément Foudre",
+       "ou": "entrees/prologue/audio/son.element_foudre.wav"
+      },
+      {
+       "id": "prologue.audio.ambiance_du_poste_source_bourdonnement",
+       "qui": "toi",
+       "texte": "Ambiance du Poste source (bourdonnement)",
+       "ou": "entrees/prologue/audio/son.ambiance_prologue.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "prologue.integration_et_test.integrer_tous_les_sprites_tuiles_sons_et_musiques",
+       "qui": "claude",
+       "texte": "Intégrer tous les sprites, tuiles, sons et musiques"
+      },
+      {
+       "id": "prologue.integration_et_test.simulation_des_combats_du_prologue_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation des combats du prologue et réglage"
+      },
+      {
+       "id": "prologue.integration_et_test.jouer_le_prologue_en_entier_ecrire_la_liste_des_de",
+       "qui": "toi",
+       "texte": "Jouer le prologue en entier. Écrire la liste des défauts."
+      },
+      {
+       "id": "prologue.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "prologue.integration_et_test.valide_le_prologue_est_fini_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** le prologue est fini à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1_centrale",
+   "titre": "Chapitre 1 : Centrale chaud / froid",
+   "resume": "Recrue : **Violette** (4, Thermique). Équipe : Red + Violette (2 héros). Pièce : régulateur thermique. Boss : le régulateur (alterne froid et chaud). Secret : autant d'attaques calorifiques que frigorifiques.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "ch1_centrale.ecriture.dialogues_des_pnj_moitie_de_la_ville_gelee_moitie_",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ (moitié de la ville gelée, moitié brûlante)",
+       "ou": "entrees/ch1_centrale/dialogues.txt"
+      },
+      {
+       "id": "ch1_centrale.ecriture.theorie_du_pnj_c_est_une_engelure_ou_un_coup_de_ch",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « C'est une engelure. Ou un coup de chaud. Dans ce quartier, on ne sait jamais. »",
+       "ou": "entrees/ch1_centrale/dialogues.txt"
+      },
+      {
+       "id": "ch1_centrale.ecriture.sms_de_spam_du_chapitre_dont_l_indice_ironique_du_",
+       "qui": "toi",
+       "texte": "SMS de Spam du chapitre (dont l'indice ironique du secret)",
+       "ou": "entrees/ch1_centrale/dialogues.txt"
+      },
+      {
+       "id": "ch1_centrale.ecriture.scene_de_recrutement_de_violette",
+       "qui": "toi",
+       "texte": "Scène de recrutement de Violette",
+       "ou": "entrees/ch1_centrale/dialogues.txt"
+      },
+      {
+       "id": "ch1_centrale.ecriture.repliques_de_violette_normal_progres_sain",
+       "qui": "toi",
+       "texte": "Répliques de Violette : normal, progrès, sain",
+       "ou": "entrees/ch1_centrale/dialogues.txt"
+      },
+      {
+       "id": "ch1_centrale.ecriture.dialogues_du_boss_et_du_maire_prix_du_chauffage",
+       "qui": "toi",
+       "texte": "Dialogues du boss et du Maire (prix du chauffage)",
+       "ou": "entrees/ch1_centrale/dialogues.txt"
+      },
+      {
+       "id": "ch1_centrale.ecriture.dialogues_de_violette_en_etat_sain",
+       "qui": "toi",
+       "texte": "Dialogues de Violette en état sain",
+       "ou": "entrees/ch1_centrale/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "ch1_centrale.donnees.carte_3_a_5_salles_5_a_6_combats_2_ennemis_par_gro",
+       "qui": "claude",
+       "texte": "Carte (3 à 5 salles), 5 à 6 combats (2 ennemis par groupe), 2 points de sauvegarde"
+      },
+      {
+       "id": "ch1_centrale.donnees.3_ennemis_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (JSON + IA)"
+      },
+      {
+       "id": "ch1_centrale.donnees.boss_le_regulateur_2_phases_faiblesse_claire_salle",
+       "qui": "claude",
+       "texte": "Boss : le régulateur (2 phases, faiblesse claire, salle chaud / froid)"
+      },
+      {
+       "id": "ch1_centrale.donnees.personnage_violette_stats_2_modes_passif_sang_froi",
+       "qui": "claude",
+       "texte": "Personnage Violette (stats, 2 modes, passif « Sang-froid »)"
+      },
+      {
+       "id": "ch1_centrale.donnees.8_techs_simples_de_violette",
+       "qui": "claude",
+       "texte": "8 techs simples de Violette"
+      },
+      {
+       "id": "ch1_centrale.donnees.double_red_violette",
+       "qui": "claude",
+       "texte": "Double : Red + Violette"
+      },
+      {
+       "id": "ch1_centrale.donnees.secret_compteurs_techs_chaud_techs_froid",
+       "qui": "claude",
+       "texte": "Secret : compteurs techs Chaud / techs Froid"
+      },
+      {
+       "id": "ch1_centrale.donnees.distributeur_stock_et_coffres",
+       "qui": "claude",
+       "texte": "Distributeur (stock) et coffres"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "ch1_centrale.graphismes.dessin_final_de_violette_face_dos",
+       "qui": "toi",
+       "texte": "Dessin final de Violette (face, dos)",
+       "ou": "entrees/ch1_centrale/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "ch1_centrale.graphismes.tuiles_de_la_centrale_cote_gele_cote_brulant",
+       "qui": "toi",
+       "texte": "Tuiles de la centrale (côté gelé, côté brûlant)",
+       "ou": "entrees/ch1_centrale/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "ch1_centrale.graphismes.decors_et_objets_chaudiere_tuyaux_calorifuges_grou",
+       "qui": "toi",
+       "texte": "Décors et objets (chaudière, tuyaux calorifugés, groupe froid)",
+       "ou": "entrees/ch1_centrale/images/deco/<nom>.png"
+      },
+      {
+       "id": "ch1_centrale.graphismes.3_ennemis",
+       "qui": "toi",
+       "texte": "3 ennemis",
+       "ou": "entrees/ch1_centrale/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "ch1_centrale.graphismes.icone_de_la_piece_regulateur_thermique",
+       "qui": "toi",
+       "texte": "Icône de la pièce : régulateur thermique",
+       "ou": "entrees/ch1_centrale/images/icones/piece.png"
+      },
+      {
+       "id": "ch1_centrale.graphismes.pnj_du_chapitre",
+       "qui": "toi",
+       "texte": "PNJ du chapitre",
+       "ou": "entrees/ch1_centrale/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "ch1_centrale.audio.musique_theme_de_la_centrale",
+       "qui": "toi",
+       "texte": "Musique : thème de la centrale",
+       "ou": "entrees/ch1_centrale/audio/musique.ch1_centrale.wav"
+      },
+      {
+       "id": "ch1_centrale.audio.motif_de_violette_5_a_10_s_recrutement",
+       "qui": "toi",
+       "texte": "Motif de Violette (5 à 10 s, recrutement)",
+       "ou": "entrees/ch1_centrale/audio/musique.motif_violette.wav"
+      },
+      {
+       "id": "ch1_centrale.audio.bruits_des_elements_thermique_froid_et_thermique_c",
+       "qui": "toi",
+       "texte": "Bruits des éléments Thermique froid et Thermique chaud",
+       "ou": "entrees/ch1_centrale/audio/son.element_thermique_froid.wav + entrees/ch1_centrale/audio/son.element_thermique_chaud.wav"
+      },
+      {
+       "id": "ch1_centrale.audio.ambiance_de_la_centrale_vapeur_ventilation",
+       "qui": "toi",
+       "texte": "Ambiance de la centrale (vapeur, ventilation)",
+       "ou": "entrees/ch1_centrale/audio/son.ambiance_ch1_centrale.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "ch1_centrale.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "ch1_centrale.integration_et_test.simulation_des_combats_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation des combats et réglage"
+      },
+      {
+       "id": "ch1_centrale.integration_et_test.jouer_le_chapitre_en_entier_sans_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le chapitre en entier sans le secret"
+      },
+      {
+       "id": "ch1_centrale.integration_et_test.jouer_le_boss_avec_le_secret_violette_devient_sain",
+       "qui": "toi",
+       "texte": "Jouer le boss avec le secret. Violette devient saine."
+      },
+      {
+       "id": "ch1_centrale.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "ch1_centrale.integration_et_test.valide_le_chapitre_1_est_fini_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** le chapitre 1 est fini à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2_fontaine",
+   "titre": "Chapitre 2 : Fontaine / Château d'eau",
+   "resume": "Recrue : **Barbe-Bleue** (2, Eau). Équipe : Red + 1 recrue + Barbe-Bleue. Pièce : réservoir de refroidissement. Boss : l'homme-poisson. Secret : Barbe-Bleue ne soigne personne, un équipier le soigne.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "ch2_fontaine.ecriture.dialogues_des_pnj_place_inondee",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ (place inondée)",
+       "ou": "entrees/ch2_fontaine/dialogues.txt"
+      },
+      {
+       "id": "ch2_fontaine.ecriture.theorie_du_pnj_il_boit_l_eau_de_la_fontaine_regard",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « Il boit l'eau de la fontaine. Regardez les statues : elles sont vertes aussi. »",
+       "ou": "entrees/ch2_fontaine/dialogues.txt"
+      },
+      {
+       "id": "ch2_fontaine.ecriture.sms_de_spam_du_chapitre_dont_l_indice_du_secret",
+       "qui": "toi",
+       "texte": "SMS de Spam du chapitre (dont l'indice du secret)",
+       "ou": "entrees/ch2_fontaine/dialogues.txt"
+      },
+      {
+       "id": "ch2_fontaine.ecriture.scene_de_recrutement_de_barbe_bleue",
+       "qui": "toi",
+       "texte": "Scène de recrutement de Barbe-Bleue",
+       "ou": "entrees/ch2_fontaine/dialogues.txt"
+      },
+      {
+       "id": "ch2_fontaine.ecriture.repliques_de_barbe_bleue_normal_progres_sain",
+       "qui": "toi",
+       "texte": "Répliques de Barbe-Bleue : normal, progrès, sain",
+       "ou": "entrees/ch2_fontaine/dialogues.txt"
+      },
+      {
+       "id": "ch2_fontaine.ecriture.dialogues_du_boss_et_du_maire_ami_des_assurances",
+       "qui": "toi",
+       "texte": "Dialogues du boss et du Maire (ami des assurances)",
+       "ou": "entrees/ch2_fontaine/dialogues.txt"
+      },
+      {
+       "id": "ch2_fontaine.ecriture.dialogues_de_barbe_bleue_en_etat_sain",
+       "qui": "toi",
+       "texte": "Dialogues de Barbe-Bleue en état sain",
+       "ou": "entrees/ch2_fontaine/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "ch2_fontaine.donnees.carte_5_a_6_combats_2_points_de_sauvegarde",
+       "qui": "claude",
+       "texte": "Carte, 5 à 6 combats, 2 points de sauvegarde"
+      },
+      {
+       "id": "ch2_fontaine.donnees.3_ennemis_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (JSON + IA)"
+      },
+      {
+       "id": "ch2_fontaine.donnees.boss_l_homme_poisson",
+       "qui": "claude",
+       "texte": "Boss : l'homme-poisson"
+      },
+      {
+       "id": "ch2_fontaine.donnees.personnage_barbe_bleue_passif_savoir_recevoir",
+       "qui": "claude",
+       "texte": "Personnage Barbe-Bleue (passif « Savoir recevoir »)"
+      },
+      {
+       "id": "ch2_fontaine.donnees.8_techs_simples_de_barbe_bleue",
+       "qui": "claude",
+       "texte": "8 techs simples de Barbe-Bleue"
+      },
+      {
+       "id": "ch2_fontaine.donnees.double_red_barbe_bleue",
+       "qui": "claude",
+       "texte": "Double : Red + Barbe-Bleue"
+      },
+      {
+       "id": "ch2_fontaine.donnees.double_violette_barbe_bleue",
+       "qui": "claude",
+       "texte": "Double : Violette + Barbe-Bleue"
+      },
+      {
+       "id": "ch2_fontaine.donnees.triple_red_violette_barbe_bleue",
+       "qui": "claude",
+       "texte": "Triple : Red + Violette + Barbe-Bleue"
+      },
+      {
+       "id": "ch2_fontaine.donnees.secret_soins_lances_par_barbe_bleue_0_soins_recus_",
+       "qui": "claude",
+       "texte": "Secret : soins lancés par Barbe-Bleue = 0, soins reçus ≥ 1"
+      },
+      {
+       "id": "ch2_fontaine.donnees.distributeur_et_coffres",
+       "qui": "claude",
+       "texte": "Distributeur et coffres"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "ch2_fontaine.graphismes.dessin_final_de_barbe_bleue",
+       "qui": "toi",
+       "texte": "Dessin final de Barbe-Bleue",
+       "ou": "entrees/ch2_fontaine/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "ch2_fontaine.graphismes.tuiles_de_la_place_inondee_et_du_chateau_d_eau",
+       "qui": "toi",
+       "texte": "Tuiles de la place inondée et du château d'eau",
+       "ou": "entrees/ch2_fontaine/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "ch2_fontaine.graphismes.decors_et_objets_fontaine_wallace_pompe_vannes",
+       "qui": "toi",
+       "texte": "Décors et objets (fontaine Wallace, pompe, vannes)",
+       "ou": "entrees/ch2_fontaine/images/deco/<nom>.png"
+      },
+      {
+       "id": "ch2_fontaine.graphismes.3_ennemis",
+       "qui": "toi",
+       "texte": "3 ennemis",
+       "ou": "entrees/ch2_fontaine/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "ch2_fontaine.graphismes.icone_de_la_piece_reservoir",
+       "qui": "toi",
+       "texte": "Icône de la pièce : réservoir",
+       "ou": "entrees/ch2_fontaine/images/icones/piece.png"
+      },
+      {
+       "id": "ch2_fontaine.graphismes.pnj_du_chapitre",
+       "qui": "toi",
+       "texte": "PNJ du chapitre",
+       "ou": "entrees/ch2_fontaine/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "ch2_fontaine.audio.musique_theme_de_la_fontaine",
+       "qui": "toi",
+       "texte": "Musique : thème de la fontaine",
+       "ou": "entrees/ch2_fontaine/audio/musique.ch2_fontaine.wav"
+      },
+      {
+       "id": "ch2_fontaine.audio.motif_de_barbe_bleue",
+       "qui": "toi",
+       "texte": "Motif de Barbe-Bleue",
+       "ou": "entrees/ch2_fontaine/audio/musique.motif_barbe.wav"
+      },
+      {
+       "id": "ch2_fontaine.audio.bruit_de_l_element_eau",
+       "qui": "toi",
+       "texte": "Bruit de l'élément Eau",
+       "ou": "entrees/ch2_fontaine/audio/son.element_eau.wav"
+      },
+      {
+       "id": "ch2_fontaine.audio.ambiance_eau_qui_coule_eclaboussures",
+       "qui": "toi",
+       "texte": "Ambiance (eau qui coule, éclaboussures)",
+       "ou": "entrees/ch2_fontaine/audio/son.ambiance_ch2_fontaine.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "ch2_fontaine.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "ch2_fontaine.integration_et_test.simulation_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation et réglage"
+      },
+      {
+       "id": "ch2_fontaine.integration_et_test.jouer_le_chapitre_sans_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le chapitre sans le secret"
+      },
+      {
+       "id": "ch2_fontaine.integration_et_test.jouer_le_boss_avec_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le boss avec le secret"
+      },
+      {
+       "id": "ch2_fontaine.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "ch2_fontaine.integration_et_test.valide_le_chapitre_2_est_fini_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** le chapitre 2 est fini à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3_tranchee",
+   "titre": "Chapitre 3 : Tranchée ouverte",
+   "resume": "Recrue : **Blanchard** (8, Travaux). Pièce : plaque de coque. Boss : la troupe de maçons. Secret : Blanchard est mis KO, puis un équipier le relève.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "ch3_tranchee.ecriture.dialogues_des_pnj_chantier_ouvert_depuis_1926",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ (chantier ouvert depuis 1926)",
+       "ou": "entrees/ch3_tranchee/dialogues.txt"
+      },
+      {
+       "id": "ch3_tranchee.ecriture.theorie_du_pnj_il_a_dormi_sur_un_trace_de_chantier",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « Il a dormi sur un tracé de chantier. La peinture de marquage, ça ne part pas. »",
+       "ou": "entrees/ch3_tranchee/dialogues.txt"
+      },
+      {
+       "id": "ch3_tranchee.ecriture.sms_de_spam_du_chapitre",
+       "qui": "toi",
+       "texte": "SMS de Spam du chapitre",
+       "ou": "entrees/ch3_tranchee/dialogues.txt"
+      },
+      {
+       "id": "ch3_tranchee.ecriture.scene_de_recrutement_de_blanchard",
+       "qui": "toi",
+       "texte": "Scène de recrutement de Blanchard",
+       "ou": "entrees/ch3_tranchee/dialogues.txt"
+      },
+      {
+       "id": "ch3_tranchee.ecriture.repliques_de_blanchard_normal_progres_sain",
+       "qui": "toi",
+       "texte": "Répliques de Blanchard : normal, progrès, sain",
+       "ou": "entrees/ch3_tranchee/dialogues.txt"
+      },
+      {
+       "id": "ch3_tranchee.ecriture.dialogues_du_boss_et_du_maire_marche_public",
+       "qui": "toi",
+       "texte": "Dialogues du boss et du Maire (marché public)",
+       "ou": "entrees/ch3_tranchee/dialogues.txt"
+      },
+      {
+       "id": "ch3_tranchee.ecriture.dialogues_de_blanchard_en_etat_sain",
+       "qui": "toi",
+       "texte": "Dialogues de Blanchard en état sain",
+       "ou": "entrees/ch3_tranchee/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "ch3_tranchee.donnees.carte_5_a_6_combats_2_points_de_sauvegarde",
+       "qui": "claude",
+       "texte": "Carte, 5 à 6 combats, 2 points de sauvegarde"
+      },
+      {
+       "id": "ch3_tranchee.donnees.3_ennemis_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (JSON + IA)"
+      },
+      {
+       "id": "ch3_tranchee.donnees.boss_la_troupe_de_macons_boss_de_groupe",
+       "qui": "claude",
+       "texte": "Boss : la troupe de maçons (boss de groupe)"
+      },
+      {
+       "id": "ch3_tranchee.donnees.personnage_blanchard_passif_se_relever",
+       "qui": "claude",
+       "texte": "Personnage Blanchard (passif « Se relever »)"
+      },
+      {
+       "id": "ch3_tranchee.donnees.8_techs_simples_de_blanchard",
+       "qui": "claude",
+       "texte": "8 techs simples de Blanchard"
+      },
+      {
+       "id": "ch3_tranchee.donnees.double_red_blanchard",
+       "qui": "claude",
+       "texte": "Double : Red + Blanchard"
+      },
+      {
+       "id": "ch3_tranchee.donnees.double_violette_blanchard",
+       "qui": "claude",
+       "texte": "Double : Violette + Blanchard"
+      },
+      {
+       "id": "ch3_tranchee.donnees.double_barbe_bleue_blanchard",
+       "qui": "claude",
+       "texte": "Double : Barbe-Bleue + Blanchard"
+      },
+      {
+       "id": "ch3_tranchee.donnees.triple_red_violette_blanchard",
+       "qui": "claude",
+       "texte": "Triple : Red + Violette + Blanchard"
+      },
+      {
+       "id": "ch3_tranchee.donnees.triple_red_barbe_bleue_blanchard",
+       "qui": "claude",
+       "texte": "Triple : Red + Barbe-Bleue + Blanchard"
+      },
+      {
+       "id": "ch3_tranchee.donnees.secret_ko_de_blanchard_1_reanimations_de_blanchard",
+       "qui": "claude",
+       "texte": "Secret : KO de Blanchard ≥ 1, réanimations de Blanchard ≥ 1"
+      },
+      {
+       "id": "ch3_tranchee.donnees.distributeur_et_coffres",
+       "qui": "claude",
+       "texte": "Distributeur et coffres"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "ch3_tranchee.graphismes.dessin_final_de_blanchard",
+       "qui": "toi",
+       "texte": "Dessin final de Blanchard",
+       "ou": "entrees/ch3_tranchee/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "ch3_tranchee.graphismes.tuiles_de_la_tranchee_et_de_la_rue_en_travaux",
+       "qui": "toi",
+       "texte": "Tuiles de la tranchée et de la rue en travaux",
+       "ou": "entrees/ch3_tranchee/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "ch3_tranchee.graphismes.decors_et_objets_barrieres_heras_cones_mini_pelle_",
+       "qui": "toi",
+       "texte": "Décors et objets (barrières Heras, cônes, mini-pelle, grillage avertisseur)",
+       "ou": "entrees/ch3_tranchee/images/deco/<nom>.png"
+      },
+      {
+       "id": "ch3_tranchee.graphismes.3_ennemis",
+       "qui": "toi",
+       "texte": "3 ennemis",
+       "ou": "entrees/ch3_tranchee/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "ch3_tranchee.graphismes.icone_de_la_piece_plaque_de_coque",
+       "qui": "toi",
+       "texte": "Icône de la pièce : plaque de coque",
+       "ou": "entrees/ch3_tranchee/images/icones/piece.png"
+      },
+      {
+       "id": "ch3_tranchee.graphismes.pnj_du_chapitre",
+       "qui": "toi",
+       "texte": "PNJ du chapitre",
+       "ou": "entrees/ch3_tranchee/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "ch3_tranchee.audio.musique_theme_de_la_tranchee",
+       "qui": "toi",
+       "texte": "Musique : thème de la tranchée",
+       "ou": "entrees/ch3_tranchee/audio/musique.ch3_tranchee.wav"
+      },
+      {
+       "id": "ch3_tranchee.audio.motif_de_blanchard",
+       "qui": "toi",
+       "texte": "Motif de Blanchard",
+       "ou": "entrees/ch3_tranchee/audio/musique.motif_blanchard.wav"
+      },
+      {
+       "id": "ch3_tranchee.audio.bruit_de_l_element_travaux",
+       "qui": "toi",
+       "texte": "Bruit de l'élément Travaux",
+       "ou": "entrees/ch3_tranchee/audio/son.element_travaux.wav"
+      },
+      {
+       "id": "ch3_tranchee.audio.ambiance_marteau_piqueur_moteur",
+       "qui": "toi",
+       "texte": "Ambiance (marteau-piqueur, moteur)",
+       "ou": "entrees/ch3_tranchee/audio/son.ambiance_ch3_tranchee.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "ch3_tranchee.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "ch3_tranchee.integration_et_test.simulation_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation et réglage"
+      },
+      {
+       "id": "ch3_tranchee.integration_et_test.jouer_le_chapitre_sans_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le chapitre sans le secret"
+      },
+      {
+       "id": "ch3_tranchee.integration_et_test.jouer_le_boss_avec_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le boss avec le secret"
+      },
+      {
+       "id": "ch3_tranchee.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "ch3_tranchee.integration_et_test.valide_le_chapitre_3_est_fini_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** le chapitre 3 est fini à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4_bassin",
+   "titre": "Chapitre 4 : Bassin chimique",
+   "resume": "Recrue : **« Le Roux »** (5, Chimie). Pièce : réacteur. Boss : le patron de l'usine. Secret : aucune analyse ; Le Roux donne le dernier coup au contact ; le boss ne meurt pas du poison.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "ch4_bassin.ecriture.dialogues_des_pnj_le_detachant",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ (le « détachant »)",
+       "ou": "entrees/ch4_bassin/dialogues.txt"
+      },
+      {
+       "id": "ch4_bassin.ecriture.theorie_du_pnj_il_utilise_notre_detachant_aucun_li",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « Il utilise notre détachant. Aucun lien avec l'usine. »",
+       "ou": "entrees/ch4_bassin/dialogues.txt"
+      },
+      {
+       "id": "ch4_bassin.ecriture.sms_de_spam_du_chapitre",
+       "qui": "toi",
+       "texte": "SMS de Spam du chapitre",
+       "ou": "entrees/ch4_bassin/dialogues.txt"
+      },
+      {
+       "id": "ch4_bassin.ecriture.scene_de_recrutement_de_le_roux",
+       "qui": "toi",
+       "texte": "Scène de recrutement de Le Roux",
+       "ou": "entrees/ch4_bassin/dialogues.txt"
+      },
+      {
+       "id": "ch4_bassin.ecriture.repliques_de_le_roux_normal_progres_sain",
+       "qui": "toi",
+       "texte": "Répliques de Le Roux : normal, progrès, sain",
+       "ou": "entrees/ch4_bassin/dialogues.txt"
+      },
+      {
+       "id": "ch4_bassin.ecriture.dialogues_du_boss_et_du_maire_les_habitants_sont_c",
+       "qui": "toi",
+       "texte": "Dialogues du boss et du Maire (« Les habitants sont contents et fiers de cette usine ! »)",
+       "ou": "entrees/ch4_bassin/dialogues.txt"
+      },
+      {
+       "id": "ch4_bassin.ecriture.dialogues_de_le_roux_en_etat_sain_il_dit_son_vrai_",
+       "qui": "toi",
+       "texte": "Dialogues de Le Roux en état sain (il dit son vrai prénom)",
+       "ou": "entrees/ch4_bassin/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "ch4_bassin.donnees.carte_5_a_6_combats_2_points_de_sauvegarde",
+       "qui": "claude",
+       "texte": "Carte, 5 à 6 combats, 2 points de sauvegarde"
+      },
+      {
+       "id": "ch4_bassin.donnees.3_ennemis_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (JSON + IA)"
+      },
+      {
+       "id": "ch4_bassin.donnees.boss_le_patron_de_l_usine",
+       "qui": "claude",
+       "texte": "Boss : le patron de l'usine"
+      },
+      {
+       "id": "ch4_bassin.donnees.personnage_le_roux_passif_au_contact",
+       "qui": "claude",
+       "texte": "Personnage Le Roux (passif « Au contact »)"
+      },
+      {
+       "id": "ch4_bassin.donnees.8_techs_simples_de_le_roux_dont_analyse",
+       "qui": "claude",
+       "texte": "8 techs simples de Le Roux (dont Analyse)"
+      },
+      {
+       "id": "ch4_bassin.donnees.double_red_le_roux",
+       "qui": "claude",
+       "texte": "Double : Red + Le Roux"
+      },
+      {
+       "id": "ch4_bassin.donnees.double_violette_le_roux",
+       "qui": "claude",
+       "texte": "Double : Violette + Le Roux"
+      },
+      {
+       "id": "ch4_bassin.donnees.double_barbe_bleue_le_roux",
+       "qui": "claude",
+       "texte": "Double : Barbe-Bleue + Le Roux"
+      },
+      {
+       "id": "ch4_bassin.donnees.double_blanchard_le_roux",
+       "qui": "claude",
+       "texte": "Double : Blanchard + Le Roux"
+      },
+      {
+       "id": "ch4_bassin.donnees.triple_red_violette_le_roux",
+       "qui": "claude",
+       "texte": "Triple : Red + Violette + Le Roux"
+      },
+      {
+       "id": "ch4_bassin.donnees.triple_red_barbe_bleue_le_roux",
+       "qui": "claude",
+       "texte": "Triple : Red + Barbe-Bleue + Le Roux"
+      },
+      {
+       "id": "ch4_bassin.donnees.triple_red_blanchard_le_roux",
+       "qui": "claude",
+       "texte": "Triple : Red + Blanchard + Le Roux"
+      },
+      {
+       "id": "ch4_bassin.donnees.secret_analyses_0_dernier_coup_le_roux_au_contact_",
+       "qui": "claude",
+       "texte": "Secret : analyses = 0, dernier coup = Le Roux au contact, pas par le poison"
+      },
+      {
+       "id": "ch4_bassin.donnees.distributeur_et_coffres",
+       "qui": "claude",
+       "texte": "Distributeur et coffres"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "ch4_bassin.graphismes.dessin_final_de_le_roux",
+       "qui": "toi",
+       "texte": "Dessin final de Le Roux",
+       "ou": "entrees/ch4_bassin/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "ch4_bassin.graphismes.tuiles_de_l_usine_et_du_bassin",
+       "qui": "toi",
+       "texte": "Tuiles de l'usine et du bassin",
+       "ou": "entrees/ch4_bassin/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "ch4_bassin.graphismes.decors_et_objets_cuves_pictogrammes_douche_de_secu",
+       "qui": "toi",
+       "texte": "Décors et objets (cuves, pictogrammes, douche de sécurité)",
+       "ou": "entrees/ch4_bassin/images/deco/<nom>.png"
+      },
+      {
+       "id": "ch4_bassin.graphismes.3_ennemis",
+       "qui": "toi",
+       "texte": "3 ennemis",
+       "ou": "entrees/ch4_bassin/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "ch4_bassin.graphismes.icone_de_la_piece_reacteur",
+       "qui": "toi",
+       "texte": "Icône de la pièce : réacteur",
+       "ou": "entrees/ch4_bassin/images/icones/piece.png"
+      },
+      {
+       "id": "ch4_bassin.graphismes.pnj_du_chapitre",
+       "qui": "toi",
+       "texte": "PNJ du chapitre",
+       "ou": "entrees/ch4_bassin/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "ch4_bassin.audio.musique_theme_du_bassin_chimique",
+       "qui": "toi",
+       "texte": "Musique : thème du bassin chimique",
+       "ou": "entrees/ch4_bassin/audio/musique.ch4_bassin.wav"
+      },
+      {
+       "id": "ch4_bassin.audio.motif_de_le_roux",
+       "qui": "toi",
+       "texte": "Motif de Le Roux",
+       "ou": "entrees/ch4_bassin/audio/musique.motif_le.wav"
+      },
+      {
+       "id": "ch4_bassin.audio.bruit_de_l_element_chimie",
+       "qui": "toi",
+       "texte": "Bruit de l'élément Chimie",
+       "ou": "entrees/ch4_bassin/audio/son.element_chimie.wav"
+      },
+      {
+       "id": "ch4_bassin.audio.ambiance_bulles_machines",
+       "qui": "toi",
+       "texte": "Ambiance (bulles, machines)",
+       "ou": "entrees/ch4_bassin/audio/son.ambiance_ch4_bassin.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "ch4_bassin.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "ch4_bassin.integration_et_test.simulation_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation et réglage"
+      },
+      {
+       "id": "ch4_bassin.integration_et_test.jouer_le_chapitre_sans_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le chapitre sans le secret"
+      },
+      {
+       "id": "ch4_bassin.integration_et_test.jouer_le_boss_avec_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le boss avec le secret"
+      },
+      {
+       "id": "ch4_bassin.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "ch4_bassin.integration_et_test.valide_le_chapitre_4_est_fini_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** le chapitre 4 est fini à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5_bureaux",
+   "titre": "Chapitre 5 : Bureaux d'étude",
+   "resume": "Recrue : **Rosie** (7, Multimodal). Pièce : ordinateur de navigation. Boss : l'agent IA des bureaux. Secret : Rosie garde un seul type jusqu'à la fin du boss, avec un stock limité de potions d'ignorance.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "ch5_bureaux.ecriture.dialogues_des_pnj_plans_qui_se_contredisent",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ (plans qui se contredisent)",
+       "ou": "entrees/ch5_bureaux/dialogues.txt"
+      },
+      {
+       "id": "ch5_bureaux.ecriture.theorie_du_pnj_erreur_d_impression_il_est_sorti_sa",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « Erreur d'impression. Il est sorti sans cartouche magenta. »",
+       "ou": "entrees/ch5_bureaux/dialogues.txt"
+      },
+      {
+       "id": "ch5_bureaux.ecriture.sms_de_spam_du_chapitre",
+       "qui": "toi",
+       "texte": "SMS de Spam du chapitre",
+       "ou": "entrees/ch5_bureaux/dialogues.txt"
+      },
+      {
+       "id": "ch5_bureaux.ecriture.scene_de_recrutement_de_rosie",
+       "qui": "toi",
+       "texte": "Scène de recrutement de Rosie",
+       "ou": "entrees/ch5_bureaux/dialogues.txt"
+      },
+      {
+       "id": "ch5_bureaux.ecriture.repliques_de_rosie_normal_progres_sain",
+       "qui": "toi",
+       "texte": "Répliques de Rosie : normal, progrès, sain",
+       "ou": "entrees/ch5_bureaux/dialogues.txt"
+      },
+      {
+       "id": "ch5_bureaux.ecriture.dialogues_du_boss_et_du_maire_comptes_caches",
+       "qui": "toi",
+       "texte": "Dialogues du boss et du Maire (comptes cachés)",
+       "ou": "entrees/ch5_bureaux/dialogues.txt"
+      },
+      {
+       "id": "ch5_bureaux.ecriture.dialogues_de_rosie_en_etat_sain",
+       "qui": "toi",
+       "texte": "Dialogues de Rosie en état sain",
+       "ou": "entrees/ch5_bureaux/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "ch5_bureaux.donnees.carte_5_a_6_combats_2_points_de_sauvegarde",
+       "qui": "claude",
+       "texte": "Carte, 5 à 6 combats, 2 points de sauvegarde"
+      },
+      {
+       "id": "ch5_bureaux.donnees.3_ennemis_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (JSON + IA)"
+      },
+      {
+       "id": "ch5_bureaux.donnees.boss_l_agent_ia",
+       "qui": "claude",
+       "texte": "Boss : l'agent IA"
+      },
+      {
+       "id": "ch5_bureaux.donnees.personnage_rosie_type_changeant_passif_tenir_une_c",
+       "qui": "claude",
+       "texte": "Personnage Rosie (type changeant, passif « Tenir une chose »)"
+      },
+      {
+       "id": "ch5_bureaux.donnees.8_techs_simples_de_rosie_1_par_autre_element",
+       "qui": "claude",
+       "texte": "8 techs simples de Rosie (1 par autre élément)"
+      },
+      {
+       "id": "ch5_bureaux.donnees.double_red_rosie",
+       "qui": "claude",
+       "texte": "Double : Red + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.double_violette_rosie",
+       "qui": "claude",
+       "texte": "Double : Violette + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.double_barbe_bleue_rosie",
+       "qui": "claude",
+       "texte": "Double : Barbe-Bleue + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.double_blanchard_rosie",
+       "qui": "claude",
+       "texte": "Double : Blanchard + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.double_le_roux_rosie",
+       "qui": "claude",
+       "texte": "Double : Le Roux + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.triple_red_violette_rosie",
+       "qui": "claude",
+       "texte": "Triple : Red + Violette + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.triple_red_barbe_bleue_rosie",
+       "qui": "claude",
+       "texte": "Triple : Red + Barbe-Bleue + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.triple_red_blanchard_rosie",
+       "qui": "claude",
+       "texte": "Triple : Red + Blanchard + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.triple_red_le_roux_rosie",
+       "qui": "claude",
+       "texte": "Triple : Red + Le Roux + Rosie"
+      },
+      {
+       "id": "ch5_bureaux.donnees.secret_changements_de_type_de_rosie_0_stock_de_pot",
+       "qui": "claude",
+       "texte": "Secret : changements de type de Rosie = 0 ; stock de potions d'ignorance dans la carte"
+      },
+      {
+       "id": "ch5_bureaux.donnees.distributeur_et_coffres",
+       "qui": "claude",
+       "texte": "Distributeur et coffres"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "ch5_bureaux.graphismes.dessin_final_de_rosie",
+       "qui": "toi",
+       "texte": "Dessin final de Rosie",
+       "ou": "entrees/ch5_bureaux/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "ch5_bureaux.graphismes.tuiles_des_bureaux_open_space_annees_80",
+       "qui": "toi",
+       "texte": "Tuiles des bureaux (open space années 80)",
+       "ou": "entrees/ch5_bureaux/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "ch5_bureaux.graphismes.decors_et_objets_tables_a_dessin_traceurs_plans",
+       "qui": "toi",
+       "texte": "Décors et objets (tables à dessin, traceurs, plans)",
+       "ou": "entrees/ch5_bureaux/images/deco/<nom>.png"
+      },
+      {
+       "id": "ch5_bureaux.graphismes.3_ennemis",
+       "qui": "toi",
+       "texte": "3 ennemis",
+       "ou": "entrees/ch5_bureaux/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "ch5_bureaux.graphismes.icone_de_la_piece_ordinateur_de_navigation",
+       "qui": "toi",
+       "texte": "Icône de la pièce : ordinateur de navigation",
+       "ou": "entrees/ch5_bureaux/images/icones/piece.png"
+      },
+      {
+       "id": "ch5_bureaux.graphismes.pnj_du_chapitre",
+       "qui": "toi",
+       "texte": "PNJ du chapitre",
+       "ou": "entrees/ch5_bureaux/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "ch5_bureaux.audio.musique_theme_des_bureaux",
+       "qui": "toi",
+       "texte": "Musique : thème des bureaux",
+       "ou": "entrees/ch5_bureaux/audio/musique.ch5_bureaux.wav"
+      },
+      {
+       "id": "ch5_bureaux.audio.motif_de_rosie",
+       "qui": "toi",
+       "texte": "Motif de Rosie",
+       "ou": "entrees/ch5_bureaux/audio/musique.motif_rosie.wav"
+      },
+      {
+       "id": "ch5_bureaux.audio.bruit_de_l_element_multimodal",
+       "qui": "toi",
+       "texte": "Bruit de l'élément Multimodal",
+       "ou": "entrees/ch5_bureaux/audio/son.element_multimodal.wav"
+      },
+      {
+       "id": "ch5_bureaux.audio.ambiance_imprimantes_telephones",
+       "qui": "toi",
+       "texte": "Ambiance (imprimantes, téléphones)",
+       "ou": "entrees/ch5_bureaux/audio/son.ambiance_ch5_bureaux.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "ch5_bureaux.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "ch5_bureaux.integration_et_test.simulation_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation et réglage"
+      },
+      {
+       "id": "ch5_bureaux.integration_et_test.jouer_le_chapitre_sans_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le chapitre sans le secret"
+      },
+      {
+       "id": "ch5_bureaux.integration_et_test.jouer_le_boss_avec_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le boss avec le secret"
+      },
+      {
+       "id": "ch5_bureaux.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "ch5_bureaux.integration_et_test.valide_le_chapitre_5_est_fini_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** le chapitre 5 est fini à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "libre_datacenter",
+   "titre": "Monde libre : Datacenter",
+   "resume": "Recrue : **Olivier** (3, Fibre). Pièce : antenne. Boss : l'antenne (accro aux écrans). Secret : le joueur débranche tous les câbles cachés de la carte.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "libre_datacenter.ecriture.dialogues_des_pnj_internet_tres_rapide",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ (internet très rapide)",
+       "ou": "entrees/libre_datacenter/dialogues.txt"
+      },
+      {
+       "id": "libre_datacenter.ecriture.theorie_du_pnj_c_est_un_filtre_ma_niece_a_le_meme_",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « C'est un filtre. Ma nièce a le même sur ses photos. »",
+       "ou": "entrees/libre_datacenter/dialogues.txt"
+      },
+      {
+       "id": "libre_datacenter.ecriture.sms_de_spam_du_monde_l_antenne_envoie_ses_sms_ils_",
+       "qui": "toi",
+       "texte": "SMS de Spam du monde (l'antenne envoie ses SMS : ils arrivent en désordre)",
+       "ou": "entrees/libre_datacenter/dialogues.txt"
+      },
+      {
+       "id": "libre_datacenter.ecriture.scene_de_recrutement_d_olivier",
+       "qui": "toi",
+       "texte": "Scène de recrutement d'Olivier",
+       "ou": "entrees/libre_datacenter/dialogues.txt"
+      },
+      {
+       "id": "libre_datacenter.ecriture.repliques_d_olivier_normal_progres_sain",
+       "qui": "toi",
+       "texte": "Répliques d'Olivier : normal, progrès, sain",
+       "ou": "entrees/libre_datacenter/dialogues.txt"
+      },
+      {
+       "id": "libre_datacenter.ecriture.dialogues_du_boss_et_du_maire_c_est_lui_qui_regard",
+       "qui": "toi",
+       "texte": "Dialogues du boss et du Maire (c'est lui qui regarde tout)",
+       "ou": "entrees/libre_datacenter/dialogues.txt"
+      },
+      {
+       "id": "libre_datacenter.ecriture.dialogues_d_olivier_en_etat_sain",
+       "qui": "toi",
+       "texte": "Dialogues d'Olivier en état sain",
+       "ou": "entrees/libre_datacenter/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "libre_datacenter.donnees.carte_5_a_6_combats_2_points_de_sauvegarde_cables_",
+       "qui": "claude",
+       "texte": "Carte, 5 à 6 combats, 2 points de sauvegarde, câbles cachés"
+      },
+      {
+       "id": "libre_datacenter.donnees.3_ennemis_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (JSON + IA)"
+      },
+      {
+       "id": "libre_datacenter.donnees.boss_l_antenne",
+       "qui": "claude",
+       "texte": "Boss : l'antenne"
+      },
+      {
+       "id": "libre_datacenter.donnees.personnage_olivier_passif_travail_fini",
+       "qui": "claude",
+       "texte": "Personnage Olivier (passif « Travail fini »)"
+      },
+      {
+       "id": "libre_datacenter.donnees.8_techs_simples_d_olivier",
+       "qui": "claude",
+       "texte": "8 techs simples d'Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.double_red_olivier",
+       "qui": "claude",
+       "texte": "Double : Red + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.double_violette_olivier",
+       "qui": "claude",
+       "texte": "Double : Violette + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.double_barbe_bleue_olivier",
+       "qui": "claude",
+       "texte": "Double : Barbe-Bleue + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.double_blanchard_olivier",
+       "qui": "claude",
+       "texte": "Double : Blanchard + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.double_le_roux_olivier",
+       "qui": "claude",
+       "texte": "Double : Le Roux + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.double_rosie_olivier",
+       "qui": "claude",
+       "texte": "Double : Rosie + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.triple_red_violette_olivier",
+       "qui": "claude",
+       "texte": "Triple : Red + Violette + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.triple_red_barbe_bleue_olivier",
+       "qui": "claude",
+       "texte": "Triple : Red + Barbe-Bleue + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.triple_red_blanchard_olivier",
+       "qui": "claude",
+       "texte": "Triple : Red + Blanchard + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.triple_red_le_roux_olivier",
+       "qui": "claude",
+       "texte": "Triple : Red + Le Roux + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.triple_red_rosie_olivier",
+       "qui": "claude",
+       "texte": "Triple : Red + Rosie + Olivier"
+      },
+      {
+       "id": "libre_datacenter.donnees.secret_cables_debranches_total_de_la_carte",
+       "qui": "claude",
+       "texte": "Secret : câbles débranchés = total de la carte"
+      },
+      {
+       "id": "libre_datacenter.donnees.distributeur_et_coffres",
+       "qui": "claude",
+       "texte": "Distributeur et coffres"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "libre_datacenter.graphismes.dessin_final_d_olivier",
+       "qui": "toi",
+       "texte": "Dessin final d'Olivier",
+       "ou": "entrees/libre_datacenter/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "libre_datacenter.graphismes.portrait_d_olivier",
+       "qui": "toi",
+       "texte": "Portrait d'Olivier",
+       "ou": "entrees/libre_datacenter/images/portraits/perso.olivier/<emotion>.png"
+      },
+      {
+       "id": "libre_datacenter.graphismes.tuiles_du_datacenter",
+       "qui": "toi",
+       "texte": "Tuiles du datacenter",
+       "ou": "entrees/libre_datacenter/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "libre_datacenter.graphismes.decors_et_objets_baies_cables_pylone",
+       "qui": "toi",
+       "texte": "Décors et objets (baies, câbles, pylône)",
+       "ou": "entrees/libre_datacenter/images/deco/<nom>.png"
+      },
+      {
+       "id": "libre_datacenter.graphismes.3_ennemis",
+       "qui": "toi",
+       "texte": "3 ennemis",
+       "ou": "entrees/libre_datacenter/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "libre_datacenter.graphismes.icone_de_la_piece_antenne",
+       "qui": "toi",
+       "texte": "Icône de la pièce : antenne",
+       "ou": "entrees/libre_datacenter/images/icones/piece.png"
+      },
+      {
+       "id": "libre_datacenter.graphismes.pnj_du_monde",
+       "qui": "toi",
+       "texte": "PNJ du monde",
+       "ou": "entrees/libre_datacenter/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "libre_datacenter.audio.musique_theme_du_datacenter",
+       "qui": "toi",
+       "texte": "Musique : thème du datacenter",
+       "ou": "entrees/libre_datacenter/audio/musique.libre_datacenter.wav"
+      },
+      {
+       "id": "libre_datacenter.audio.motif_d_olivier",
+       "qui": "toi",
+       "texte": "Motif d'Olivier",
+       "ou": "entrees/libre_datacenter/audio/musique.motif_olivier.wav"
+      },
+      {
+       "id": "libre_datacenter.audio.bruit_de_l_element_fibre",
+       "qui": "toi",
+       "texte": "Bruit de l'élément Fibre",
+       "ou": "entrees/libre_datacenter/audio/son.element_fibre.wav"
+      },
+      {
+       "id": "libre_datacenter.audio.ambiance_ventilateurs_bips",
+       "qui": "toi",
+       "texte": "Ambiance (ventilateurs, bips)",
+       "ou": "entrees/libre_datacenter/audio/son.ambiance_libre_datacenter.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "libre_datacenter.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "libre_datacenter.integration_et_test.simulation_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation et réglage"
+      },
+      {
+       "id": "libre_datacenter.integration_et_test.jouer_le_monde_sans_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le monde sans le secret"
+      },
+      {
+       "id": "libre_datacenter.integration_et_test.jouer_le_monde_avec_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le monde avec le secret"
+      },
+      {
+       "id": "libre_datacenter.integration_et_test.verifier_que_la_finale_s_ouvre_a_6_mondes_finis",
+       "qui": "toi",
+       "texte": "Vérifier que la finale s'ouvre à 6 mondes finis"
+      },
+      {
+       "id": "libre_datacenter.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "libre_datacenter.integration_et_test.valide_le_datacenter_est_fini_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** le Datacenter est fini à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "libre_detente_gaz",
+   "titre": "Monde libre : Poste de détente gaz",
+   "resume": "Recrue : **Jaunathan** (6, Gaz). Pièce : propulseur. Boss : le terroriste (« Le propulseur m'a parlé »). Secret : l'équipe n'agit pas pendant les 3 tours de charge du boss.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "libre_detente_gaz.ecriture.dialogues_des_pnj_quartier_evacue_depuis_100_ans",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ (quartier évacué depuis 100 ans)",
+       "ou": "entrees/libre_detente_gaz/dialogues.txt"
+      },
+      {
+       "id": "libre_detente_gaz.ecriture.theorie_du_pnj_c_est_la_nausee_avec_l_odeur_du_gaz",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « C'est la nausée. Avec l'odeur du gaz, tout le monde est un peu vert ici. »",
+       "ou": "entrees/libre_detente_gaz/dialogues.txt"
+      },
+      {
+       "id": "libre_detente_gaz.ecriture.sms_de_spam_du_monde",
+       "qui": "toi",
+       "texte": "SMS de Spam du monde",
+       "ou": "entrees/libre_detente_gaz/dialogues.txt"
+      },
+      {
+       "id": "libre_detente_gaz.ecriture.scene_de_recrutement_de_jaunathan",
+       "qui": "toi",
+       "texte": "Scène de recrutement de Jaunathan",
+       "ou": "entrees/libre_detente_gaz/dialogues.txt"
+      },
+      {
+       "id": "libre_detente_gaz.ecriture.repliques_de_jaunathan_normal_progres_sain",
+       "qui": "toi",
+       "texte": "Répliques de Jaunathan : normal, progrès, sain",
+       "ou": "entrees/libre_detente_gaz/dialogues.txt"
+      },
+      {
+       "id": "libre_detente_gaz.ecriture.dialogues_du_boss_et_du_maire_pas_de_vagues",
+       "qui": "toi",
+       "texte": "Dialogues du boss et du Maire (pas de vagues)",
+       "ou": "entrees/libre_detente_gaz/dialogues.txt"
+      },
+      {
+       "id": "libre_detente_gaz.ecriture.dialogues_de_jaunathan_en_etat_sain",
+       "qui": "toi",
+       "texte": "Dialogues de Jaunathan en état sain",
+       "ou": "entrees/libre_detente_gaz/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "libre_detente_gaz.donnees.carte_5_a_6_combats_2_points_de_sauvegarde",
+       "qui": "claude",
+       "texte": "Carte, 5 à 6 combats, 2 points de sauvegarde"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.3_ennemis_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (JSON + IA)"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.boss_le_terroriste_charge_de_3_tours",
+       "qui": "claude",
+       "texte": "Boss : le terroriste (charge de 3 tours)"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.personnage_jaunathan_techs_explosives_a_10_des_pv_",
+       "qui": "claude",
+       "texte": "Personnage Jaunathan (techs explosives à 10 % des PV, passif « Calme »)"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.8_techs_simples_de_jaunathan",
+       "qui": "claude",
+       "texte": "8 techs simples de Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.double_red_jaunathan",
+       "qui": "claude",
+       "texte": "Double : Red + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.double_violette_jaunathan",
+       "qui": "claude",
+       "texte": "Double : Violette + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.double_barbe_bleue_jaunathan",
+       "qui": "claude",
+       "texte": "Double : Barbe-Bleue + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.double_blanchard_jaunathan",
+       "qui": "claude",
+       "texte": "Double : Blanchard + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.double_le_roux_jaunathan",
+       "qui": "claude",
+       "texte": "Double : Le Roux + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.double_rosie_jaunathan",
+       "qui": "claude",
+       "texte": "Double : Rosie + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.double_olivier_jaunathan",
+       "qui": "claude",
+       "texte": "Double : Olivier + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.triple_red_violette_jaunathan",
+       "qui": "claude",
+       "texte": "Triple : Red + Violette + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.triple_red_barbe_bleue_jaunathan",
+       "qui": "claude",
+       "texte": "Triple : Red + Barbe-Bleue + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.triple_red_blanchard_jaunathan",
+       "qui": "claude",
+       "texte": "Triple : Red + Blanchard + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.triple_red_le_roux_jaunathan",
+       "qui": "claude",
+       "texte": "Triple : Red + Le Roux + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.triple_red_rosie_jaunathan",
+       "qui": "claude",
+       "texte": "Triple : Red + Rosie + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.triple_red_olivier_jaunathan",
+       "qui": "claude",
+       "texte": "Triple : Red + Olivier + Jaunathan"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.secret_actions_pendant_la_charge_0",
+       "qui": "claude",
+       "texte": "Secret : actions pendant la charge = 0"
+      },
+      {
+       "id": "libre_detente_gaz.donnees.distributeur_et_coffres",
+       "qui": "claude",
+       "texte": "Distributeur et coffres"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "libre_detente_gaz.graphismes.dessin_final_de_jaunathan",
+       "qui": "toi",
+       "texte": "Dessin final de Jaunathan",
+       "ou": "entrees/libre_detente_gaz/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "libre_detente_gaz.graphismes.tuiles_du_poste_de_detente_et_du_quartier_evacue",
+       "qui": "toi",
+       "texte": "Tuiles du poste de détente et du quartier évacué",
+       "ou": "entrees/libre_detente_gaz/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "libre_detente_gaz.graphismes.decors_et_objets_tuyaux_jaunes_vannes_panneaux_ate",
+       "qui": "toi",
+       "texte": "Décors et objets (tuyaux jaunes, vannes, panneaux ATEX)",
+       "ou": "entrees/libre_detente_gaz/images/deco/<nom>.png"
+      },
+      {
+       "id": "libre_detente_gaz.graphismes.3_ennemis",
+       "qui": "toi",
+       "texte": "3 ennemis",
+       "ou": "entrees/libre_detente_gaz/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "libre_detente_gaz.graphismes.icone_de_la_piece_propulseur",
+       "qui": "toi",
+       "texte": "Icône de la pièce : propulseur",
+       "ou": "entrees/libre_detente_gaz/images/icones/piece.png"
+      },
+      {
+       "id": "libre_detente_gaz.graphismes.pnj_du_monde",
+       "qui": "toi",
+       "texte": "PNJ du monde",
+       "ou": "entrees/libre_detente_gaz/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "libre_detente_gaz.audio.musique_theme_du_poste_de_detente",
+       "qui": "toi",
+       "texte": "Musique : thème du poste de détente",
+       "ou": "entrees/libre_detente_gaz/audio/musique.libre_detente_gaz.wav"
+      },
+      {
+       "id": "libre_detente_gaz.audio.motif_de_jaunathan",
+       "qui": "toi",
+       "texte": "Motif de Jaunathan",
+       "ou": "entrees/libre_detente_gaz/audio/musique.motif_jaunathan.wav"
+      },
+      {
+       "id": "libre_detente_gaz.audio.bruit_de_l_element_gaz",
+       "qui": "toi",
+       "texte": "Bruit de l'élément Gaz",
+       "ou": "entrees/libre_detente_gaz/audio/son.element_gaz.wav"
+      },
+      {
+       "id": "libre_detente_gaz.audio.ambiance_sifflement_de_gaz_silence_du_quartier_vid",
+       "qui": "toi",
+       "texte": "Ambiance (sifflement de gaz, silence du quartier vide)",
+       "ou": "entrees/libre_detente_gaz/audio/son.ambiance_libre_detente_gaz.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "libre_detente_gaz.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "libre_detente_gaz.integration_et_test.simulation_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation et réglage"
+      },
+      {
+       "id": "libre_detente_gaz.integration_et_test.jouer_le_monde_sans_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le monde sans le secret"
+      },
+      {
+       "id": "libre_detente_gaz.integration_et_test.jouer_le_boss_avec_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le boss avec le secret"
+      },
+      {
+       "id": "libre_detente_gaz.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "libre_detente_gaz.integration_et_test.valide_le_poste_de_detente_gaz_est_fini_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** le Poste de détente gaz est fini à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "libre_egouts",
+   "titre": "Monde libre : Égouts / Grand Collecteur",
+   "resume": "Recrue : **Brunehilde** (9, Boue). Pièce : train d'atterrissage. Boss : l'armée de rats. Secret : le joueur prend toujours le chemin boueux qui remonte le courant.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "libre_egouts.ecriture.dialogues_des_pnj_l_odeur",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ (l'odeur)",
+       "ou": "entrees/libre_egouts/dialogues.txt"
+      },
+      {
+       "id": "libre_egouts.ecriture.theorie_du_pnj_il_est_tres_propre_en_fait_c_est_no",
+       "qui": "toi",
+       "texte": "Théorie du PNJ : « Il est très propre, en fait. C'est nous qui sommes marron. »",
+       "ou": "entrees/libre_egouts/dialogues.txt"
+      },
+      {
+       "id": "libre_egouts.ecriture.sms_de_spam_du_monde",
+       "qui": "toi",
+       "texte": "SMS de Spam du monde",
+       "ou": "entrees/libre_egouts/dialogues.txt"
+      },
+      {
+       "id": "libre_egouts.ecriture.scene_de_recrutement_de_brunehilde",
+       "qui": "toi",
+       "texte": "Scène de recrutement de Brunehilde",
+       "ou": "entrees/libre_egouts/dialogues.txt"
+      },
+      {
+       "id": "libre_egouts.ecriture.repliques_de_brunehilde_normal_progres_sain",
+       "qui": "toi",
+       "texte": "Répliques de Brunehilde : normal, progrès, sain",
+       "ou": "entrees/libre_egouts/dialogues.txt"
+      },
+      {
+       "id": "libre_egouts.ecriture.dialogues_du_boss_et_du_maire_rats_de_compagnie",
+       "qui": "toi",
+       "texte": "Dialogues du boss et du Maire (rats de compagnie)",
+       "ou": "entrees/libre_egouts/dialogues.txt"
+      },
+      {
+       "id": "libre_egouts.ecriture.dialogues_de_brunehilde_en_etat_sain",
+       "qui": "toi",
+       "texte": "Dialogues de Brunehilde en état sain",
+       "ou": "entrees/libre_egouts/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "libre_egouts.donnees.carte_avec_embranchements_chemin_facile_chemin_bou",
+       "qui": "claude",
+       "texte": "Carte avec embranchements (chemin facile / chemin boueux), 5 à 6 combats, 2 points de sauvegarde"
+      },
+      {
+       "id": "libre_egouts.donnees.3_ennemis_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (JSON + IA)"
+      },
+      {
+       "id": "libre_egouts.donnees.boss_l_armee_de_rats_boss_de_groupe",
+       "qui": "claude",
+       "texte": "Boss : l'armée de rats (boss de groupe)"
+      },
+      {
+       "id": "libre_egouts.donnees.personnage_brunehilde_passif_dire_non",
+       "qui": "claude",
+       "texte": "Personnage Brunehilde (passif « Dire non »)"
+      },
+      {
+       "id": "libre_egouts.donnees.8_techs_simples_de_brunehilde",
+       "qui": "claude",
+       "texte": "8 techs simples de Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.double_red_brunehilde",
+       "qui": "claude",
+       "texte": "Double : Red + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.double_violette_brunehilde",
+       "qui": "claude",
+       "texte": "Double : Violette + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.double_barbe_bleue_brunehilde",
+       "qui": "claude",
+       "texte": "Double : Barbe-Bleue + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.double_blanchard_brunehilde",
+       "qui": "claude",
+       "texte": "Double : Blanchard + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.double_le_roux_brunehilde",
+       "qui": "claude",
+       "texte": "Double : Le Roux + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.double_rosie_brunehilde",
+       "qui": "claude",
+       "texte": "Double : Rosie + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.double_olivier_brunehilde",
+       "qui": "claude",
+       "texte": "Double : Olivier + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.double_jaunathan_brunehilde",
+       "qui": "claude",
+       "texte": "Double : Jaunathan + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.triple_red_violette_brunehilde",
+       "qui": "claude",
+       "texte": "Triple : Red + Violette + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.triple_red_barbe_bleue_brunehilde",
+       "qui": "claude",
+       "texte": "Triple : Red + Barbe-Bleue + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.triple_red_blanchard_brunehilde",
+       "qui": "claude",
+       "texte": "Triple : Red + Blanchard + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.triple_red_le_roux_brunehilde",
+       "qui": "claude",
+       "texte": "Triple : Red + Le Roux + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.triple_red_rosie_brunehilde",
+       "qui": "claude",
+       "texte": "Triple : Red + Rosie + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.triple_red_olivier_brunehilde",
+       "qui": "claude",
+       "texte": "Triple : Red + Olivier + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.triple_red_jaunathan_brunehilde",
+       "qui": "claude",
+       "texte": "Triple : Red + Jaunathan + Brunehilde"
+      },
+      {
+       "id": "libre_egouts.donnees.secret_chemins_faciles_pris_0",
+       "qui": "claude",
+       "texte": "Secret : chemins faciles pris = 0"
+      },
+      {
+       "id": "libre_egouts.donnees.distributeur_et_coffres",
+       "qui": "claude",
+       "texte": "Distributeur et coffres"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "libre_egouts.graphismes.dessin_final_de_brunehilde",
+       "qui": "toi",
+       "texte": "Dessin final de Brunehilde",
+       "ou": "entrees/libre_egouts/images/concept/<perso>_face.png, _dos.png"
+      },
+      {
+       "id": "libre_egouts.graphismes.tuiles_des_egouts_galerie_propre_chemin_boueux",
+       "qui": "toi",
+       "texte": "Tuiles des égouts (galerie propre, chemin boueux)",
+       "ou": "entrees/libre_egouts/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "libre_egouts.graphismes.decors_et_objets_bouchon_de_graisse_echelons_wagon",
+       "qui": "toi",
+       "texte": "Décors et objets (bouchon de graisse, échelons, wagon-vanne)",
+       "ou": "entrees/libre_egouts/images/deco/<nom>.png"
+      },
+      {
+       "id": "libre_egouts.graphismes.3_ennemis",
+       "qui": "toi",
+       "texte": "3 ennemis",
+       "ou": "entrees/libre_egouts/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "libre_egouts.graphismes.icone_de_la_piece_train_d_atterrissage",
+       "qui": "toi",
+       "texte": "Icône de la pièce : train d'atterrissage",
+       "ou": "entrees/libre_egouts/images/icones/piece.png"
+      },
+      {
+       "id": "libre_egouts.graphismes.pnj_du_monde",
+       "qui": "toi",
+       "texte": "PNJ du monde",
+       "ou": "entrees/libre_egouts/images/sprites/pnj.<nom>/debout/face/01.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "libre_egouts.audio.musique_theme_des_egouts",
+       "qui": "toi",
+       "texte": "Musique : thème des égouts",
+       "ou": "entrees/libre_egouts/audio/musique.libre_egouts.wav"
+      },
+      {
+       "id": "libre_egouts.audio.motif_de_brunehilde",
+       "qui": "toi",
+       "texte": "Motif de Brunehilde",
+       "ou": "entrees/libre_egouts/audio/musique.motif_brunehilde.wav"
+      },
+      {
+       "id": "libre_egouts.audio.bruit_de_l_element_boue",
+       "qui": "toi",
+       "texte": "Bruit de l'élément Boue",
+       "ou": "entrees/libre_egouts/audio/son.element_boue.wav"
+      },
+      {
+       "id": "libre_egouts.audio.ambiance_gouttes_courant_couinements",
+       "qui": "toi",
+       "texte": "Ambiance (gouttes, courant, couinements)",
+       "ou": "entrees/libre_egouts/audio/son.ambiance_libre_egouts.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "libre_egouts.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "libre_egouts.integration_et_test.simulation_et_reglage",
+       "qui": "claude",
+       "texte": "Simulation et réglage"
+      },
+      {
+       "id": "libre_egouts.integration_et_test.jouer_le_monde_sans_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le monde sans le secret"
+      },
+      {
+       "id": "libre_egouts.integration_et_test.jouer_le_monde_avec_le_secret",
+       "qui": "toi",
+       "texte": "Jouer le monde avec le secret"
+      },
+      {
+       "id": "libre_egouts.integration_et_test.verifier_le_compte_final_72_techs_simples_36_doubl",
+       "qui": "toi",
+       "texte": "Vérifier le compte final : 72 techs simples, 36 doubles, 28 triples"
+      },
+      {
+       "id": "libre_egouts.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "libre_egouts.integration_et_test.valide_les_egouts_sont_finis_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** les Égouts sont finis à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finale",
+   "titre": "Finale : Hôtel de Ville",
+   "resume": "Équipe : Red + 2 recrues. Boss : le Maire en 3 phases (le Maire et ses sbires, le mécha-Maire, l'IA derrière le Maire). Red devient sain au début de la finale si les 8 autres le sont.",
+   "sections": [
+    {
+     "titre": "Écriture",
+     "taches": [
+      {
+       "id": "finale.ecriture.dialogues_des_pnj_de_l_hotel_de_ville",
+       "qui": "toi",
+       "texte": "Dialogues des PNJ de l'Hôtel de Ville",
+       "ou": "entrees/finale/dialogues.txt"
+      },
+      {
+       "id": "finale.ecriture.sms_de_spam_de_la_finale_dont_la_derniere_consigne",
+       "qui": "toi",
+       "texte": "SMS de Spam de la finale (dont la dernière consigne)",
+       "ou": "entrees/finale/dialogues.txt"
+      },
+      {
+       "id": "finale.ecriture.scene_de_revelation_le_decollage_detruit_la_terre_",
+       "qui": "toi",
+       "texte": "Scène de révélation : le décollage détruit la Terre (choisir le moment)",
+       "ou": "entrees/finale/dialogues.txt"
+      },
+      {
+       "id": "finale.ecriture.dialogues_du_maire_phase_par_phase",
+       "qui": "toi",
+       "texte": "Dialogues du Maire, phase par phase",
+       "ou": "entrees/finale/dialogues.txt"
+      },
+      {
+       "id": "finale.ecriture.liste_des_arretes_municipaux_et_leur_texte",
+       "qui": "toi",
+       "texte": "Liste des arrêtés municipaux et leur texte",
+       "ou": "entrees/finale/dialogues.txt"
+      },
+      {
+       "id": "finale.ecriture.repliques_de_red_en_etat_sain",
+       "qui": "toi",
+       "texte": "Répliques de Red en état sain",
+       "ou": "entrees/finale/dialogues.txt"
+      },
+      {
+       "id": "finale.ecriture.scene_de_desobeissance_de_red_fin_3",
+       "qui": "toi",
+       "texte": "Scène de désobéissance de Red (fin 3)",
+       "ou": "entrees/finale/dialogues.txt"
+      },
+      {
+       "id": "finale.ecriture.textes_des_3_fins",
+       "qui": "toi",
+       "texte": "Textes des 3 fins",
+       "ou": "entrees/finale/dialogues.txt"
+      },
+      {
+       "id": "finale.ecriture.credits",
+       "qui": "toi",
+       "texte": "Crédits",
+       "ou": "entrees/finale/dialogues.txt"
+      }
+     ]
+    },
+    {
+     "titre": "Données",
+     "taches": [
+      {
+       "id": "finale.donnees.carte_de_l_hotel_de_ville",
+       "qui": "claude",
+       "texte": "Carte de l'Hôtel de Ville"
+      },
+      {
+       "id": "finale.donnees.3_ennemis_agents_municipaux_json_ia",
+       "qui": "claude",
+       "texte": "3 ennemis (agents municipaux, JSON + IA)"
+      },
+      {
+       "id": "finale.donnees.le_maire_3_phases_sbires_arretes_municipaux",
+       "qui": "claude",
+       "texte": "Le Maire : 3 phases, sbires, arrêtés municipaux",
+       "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png"
+      },
+      {
+       "id": "finale.donnees.secret_de_red_8_persos_sains_au_debut_de_la_finale",
+       "qui": "claude",
+       "texte": "Secret de Red : 8 persos sains au début de la finale"
+      },
+      {
+       "id": "finale.donnees.scenes_des_3_fins_et_assemblage_du_vaisseau_selon_",
+       "qui": "claude",
+       "texte": "Scènes des 3 fins et assemblage du vaisseau selon les pièces"
+      }
+     ]
+    },
+    {
+     "titre": "Graphismes",
+     "taches": [
+      {
+       "id": "finale.graphismes.tuiles_de_l_hotel_de_ville",
+       "qui": "toi",
+       "texte": "Tuiles de l'Hôtel de Ville",
+       "ou": "entrees/finale/images/tuiles/sol.png + murs.png"
+      },
+      {
+       "id": "finale.graphismes.decors_salle_du_conseil_escalier_d_honneur_mariann",
+       "qui": "toi",
+       "texte": "Décors (salle du conseil, escalier d'honneur, Marianne)",
+       "ou": "entrees/finale/images/deco/<nom>.png"
+      },
+      {
+       "id": "finale.graphismes.3_ennemis_agents_municipaux",
+       "qui": "toi",
+       "texte": "3 ennemis (agents municipaux)",
+       "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
+       "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
+      },
+      {
+       "id": "finale.graphismes.le_maire_ses_sbires",
+       "qui": "toi",
+       "texte": "Le Maire, ses sbires",
+       "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png"
+      },
+      {
+       "id": "finale.graphismes.le_mecha_maire",
+       "qui": "toi",
+       "texte": "Le mécha-Maire",
+       "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png"
+      },
+      {
+       "id": "finale.graphismes.l_ia_derriere_le_maire",
+       "qui": "toi",
+       "texte": "L'IA derrière le Maire",
+       "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png"
+      },
+      {
+       "id": "finale.graphismes.le_vaisseau_assemble_et_ses_versions_incompletes",
+       "qui": "toi",
+       "texte": "Le vaisseau assemblé (et ses versions incomplètes)",
+       "ou": "entrees/finale/images/fins/vaisseau_<nombre_de_pieces>.png"
+      },
+      {
+       "id": "finale.graphismes.images_fixes_des_3_fins_3_a_4_par_fin",
+       "qui": "toi",
+       "texte": "Images fixes des 3 fins (3 à 4 par fin)",
+       "ou": "entrees/finale/images/fins/fin<N>_<numero>.png"
+      },
+      {
+       "id": "finale.graphismes.portrait_du_maire",
+       "qui": "toi",
+       "texte": "Portrait du Maire",
+       "ou": "entrees/finale/images/portraits/ennemi.maire/<emotion>.png"
+      },
+      {
+       "id": "finale.graphismes.portrait_ou_icone_de_spam",
+       "qui": "toi",
+       "texte": "Portrait ou icône de Spam",
+       "ou": "entrees/commun/images/portraits/perso.spam/<emotion>.png"
+      }
+     ]
+    },
+    {
+     "titre": "Audio",
+     "taches": [
+      {
+       "id": "finale.audio.musique_theme_de_l_hotel_de_ville",
+       "qui": "toi",
+       "texte": "Musique : thème de l'Hôtel de Ville",
+       "ou": "entrees/finale/audio/musique.finale.wav"
+      },
+      {
+       "id": "finale.audio.musique_combat_du_maire",
+       "qui": "toi",
+       "texte": "Musique : combat du Maire",
+       "ou": "entrees/finale/audio/musique.combat_du_maire.wav"
+      },
+      {
+       "id": "finale.audio.musique_fin_triste_fins_1_et_2",
+       "qui": "toi",
+       "texte": "Musique : fin triste (fins 1 et 2)",
+       "ou": "entrees/finale/audio/musique.fin_triste_fins_1_et_2.wav"
+      },
+      {
+       "id": "finale.audio.musique_fin_heureuse_fin_3",
+       "qui": "toi",
+       "texte": "Musique : fin heureuse (fin 3)",
+       "ou": "entrees/finale/audio/musique.fin_heureuse_fin_3.wav"
+      },
+      {
+       "id": "finale.audio.musique_credits",
+       "qui": "toi",
+       "texte": "Musique : crédits",
+       "ou": "entrees/finale/audio/musique.credits.wav"
+      },
+      {
+       "id": "finale.audio.bruits_des_arretes_municipaux_et_du_mecha_maire",
+       "qui": "toi",
+       "texte": "Bruits des arrêtés municipaux et du mécha-Maire",
+       "ou": "entrees/finale/audio/son.<nom>.wav"
+      }
+     ]
+    },
+    {
+     "titre": "Intégration et test",
+     "taches": [
+      {
+       "id": "finale.integration_et_test.integration_complete",
+       "qui": "claude",
+       "texte": "Intégration complète"
+      },
+      {
+       "id": "finale.integration_et_test.simulation_du_maire_avec_plusieurs_equipes",
+       "qui": "claude",
+       "texte": "Simulation du Maire avec plusieurs équipes"
+      },
+      {
+       "id": "finale.integration_et_test.gagner_contre_le_maire_avec_2_equipes_differentes",
+       "qui": "toi",
+       "texte": "Gagner contre le Maire avec 2 équipes différentes"
+      },
+      {
+       "id": "finale.integration_et_test.atteindre_la_fin_1",
+       "qui": "toi",
+       "texte": "Atteindre la fin 1"
+      },
+      {
+       "id": "finale.integration_et_test.atteindre_la_fin_2",
+       "qui": "toi",
+       "texte": "Atteindre la fin 2"
+      },
+      {
+       "id": "finale.integration_et_test.atteindre_la_fin_3",
+       "qui": "toi",
+       "texte": "Atteindre la fin 3"
+      },
+      {
+       "id": "finale.integration_et_test.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "finale.integration_et_test.valide_la_finale_est_finie_a_100",
+       "qui": "toi",
+       "texte": "**Validé :** la finale est finie à 100 %"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "titre": "Équilibrage, test, build",
+   "resume": "",
+   "sections": [
+    {
+     "titre": "Équilibrage",
+     "taches": [
+      {
+       "id": "fin.equilibrage.simulation_de_tous_les_combats_du_jeu_rapport_comp",
+       "qui": "claude",
+       "texte": "Simulation de tous les combats du jeu, rapport complet"
+      },
+      {
+       "id": "fin.equilibrage.reglage_aucun_combat_impossible_aucun_combat_trop_",
+       "qui": "claude",
+       "texte": "Réglage : aucun combat impossible, aucun combat trop facile"
+      },
+      {
+       "id": "fin.equilibrage.jouer_la_premiere_moitie_du_jeu_ecrire_la_liste_de",
+       "qui": "toi",
+       "texte": "Jouer la première moitié du jeu. Écrire la liste des défauts."
+      },
+      {
+       "id": "fin.equilibrage.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      }
+     ]
+    },
+    {
+     "titre": "Test complet",
+     "taches": [
+      {
+       "id": "fin.test_complet.jouer_la_deuxieme_moitie_avec_un_autre_ordre_de_mo",
+       "qui": "toi",
+       "texte": "Jouer la deuxième moitié, avec un autre ordre de mondes libres et une autre équipe"
+      },
+      {
+       "id": "fin.test_complet.tester_la_sauvegarde_a_chaque_chapitre",
+       "qui": "toi",
+       "texte": "Tester la sauvegarde à chaque chapitre"
+      },
+      {
+       "id": "fin.test_complet.tester_la_manette_et_les_options",
+       "qui": "toi",
+       "texte": "Tester la manette et les options"
+      },
+      {
+       "id": "fin.test_complet.corriger_les_defauts",
+       "qui": "claude",
+       "texte": "Corriger les défauts"
+      },
+      {
+       "id": "fin.test_complet.la_liste_des_defauts_bloquants_est_vide",
+       "qui": "toi",
+       "texte": "La liste des défauts bloquants est vide"
+      }
+     ]
+    },
+    {
+     "titre": "Build",
+     "taches": [
+      {
+       "id": "fin.build.build_windows_final",
+       "qui": "claude",
+       "texte": "Build Windows final"
+      },
+      {
+       "id": "fin.build.etiquette_de_version_1_0_dans_git",
+       "qui": "claude",
+       "texte": "Étiquette de version 1.0 dans Git"
+      },
+      {
+       "id": "fin.build.tester_le_build_sur_un_pc_propre",
+       "qui": "toi",
+       "texte": "Tester le build sur un PC propre"
+      },
+      {
+       "id": "fin.build.captures_d_ecran_et_courte_description_du_jeu",
+       "qui": "toi",
+       "texte": "Captures d'écran et courte description du jeu"
+      },
+      {
+       "id": "fin.build.jalon_final_le_jeu_est_fini",
+       "qui": "toi",
+       "texte": "**Jalon final :** le jeu est fini"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

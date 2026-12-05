@@ -1,3 +1,5 @@
+> **Remplacé par la fiche interactive : double-clic sur `SUIVI.bat`.** Ce fichier reste comme archive (les tâches ont été copiées dans `suivi/plan.json`).
+
 # Urban Gnosis — Suivi du projet
 
 *Version 2 — 5 décembre 2026. Ce fichier remplace le planning du 24 novembre.*

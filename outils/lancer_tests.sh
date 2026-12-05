@@ -3,6 +3,7 @@
 # Code 1 si une étape échoue (y compris une erreur de script, que GUT seul laisse passer).
 cd "$(dirname "$0")/.."
 python outils/valider_donnees.py || exit 1
+python outils/suivi/serveur.py --verifier || exit 1
 godot --headless --import >/dev/null 2>&1
 journal=$(mktemp)
 code=0

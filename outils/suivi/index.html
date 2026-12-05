@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Urban Gnosis — Suivi</title>
+<style>
+:root{--fond:#16161d;--carte:#1f1f29;--ligne:#2e2e3b;--texte:#e8e6df;--doux:#9a98a6;--vert:#5fbf6f;--orange:#e7a83c;--gris:#3a3a48;--accent:#ff80c0;--bleu:#6fa8ff}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--fond);color:var(--texte);display:grid;grid-template-columns:280px 1fr;height:100vh}
+nav{background:#111117;border-right:1px solid var(--ligne);overflow:auto;padding:14px 10px}
+nav h1{font-size:17px;margin:4px 8px 2px;color:var(--accent);letter-spacing:.5px}
+nav .global{margin:0 8px 14px;color:var(--doux);font-size:13px}
+nav a{display:block;padding:8px 10px;border-radius:8px;color:var(--texte);text-decoration:none;margin-bottom:2px}
+nav a:hover{background:var(--carte)}
+nav a.actif{background:var(--carte);outline:1px solid var(--ligne)}
+nav a small{display:block;color:var(--doux);font-size:12px}
+.barre{height:5px;background:var(--gris);border-radius:3px;overflow:hidden;margin-top:5px}
+.barre i{display:block;height:100%;background:var(--vert)}
+main{overflow:auto;padding:26px 34px 80px}
+h2{margin:0 0 6px;font-size:24px}
+.resume{color:var(--doux);max-width:900px;margin:0 0 14px}
+.outils{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px;align-items:center}
+button{background:var(--carte);color:var(--texte);border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--doux)}
+button.on{background:var(--accent);color:#16161d;border-color:var(--accent)}
+section{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+section h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;cursor:pointer;user-select:none}
+section h3 span{color:var(--doux);font-weight:400;font-size:13px}
+section.ferme > :not(h3){display:none}
+.t{display:grid;grid-template-columns:26px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--ligne);align-items:start}
+.t:first-of-type{border-top:0}
+.t input{width:18px;height:18px;margin-top:2px;accent-color:var(--vert)}
+.t.fini .txt{color:var(--doux);text-decoration:line-through}
+.ou{display:inline-block;margin-top:3px;font:12px Consolas,monospace;color:var(--bleu);background:#16161d;padding:2px 6px;border-radius:5px;cursor:copy;word-break:break-all}
+.note{color:var(--doux);font-size:13px;margin-top:3px}
+.qui{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.qui.toi{background:#3b2a35;color:var(--accent)}
+.qui.claude{background:#243049;color:var(--bleu)}
+.pastille{width:14px;height:14px;border-radius:50%;margin:3px 0 0 2px;background:var(--gris)}
+.pastille.livre{background:var(--orange)} .pastille.integre,.pastille.fait{background:var(--vert)}
+table{border-collapse:separate;border-spacing:4px}
+th{font-weight:500;color:var(--doux);font-size:12px;text-align:center;padding:0 4px}
+th.pose{text-align:right;color:var(--texte);font-size:13px}
+td.c{min-width:74px;height:26px;border-radius:6px;background:var(--gris);cursor:copy;text-align:center;font-size:11px;color:#16161d}
+td.c.livre{background:var(--orange)} td.c.integre{background:var(--vert)}
+td.c:hover{outline:2px solid var(--texte)}
+td.vide{background:transparent}
+.legende{display:flex;gap:14px;color:var(--doux);font-size:12px;margin-top:6px;flex-wrap:wrap}
+.legende b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--accent);color:#16161d;padding:8px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none}
+#toast.vu{opacity:1}
+.guide h3{margin:22px 0 8px;color:var(--accent)} .guide{max-width:950px}
+.guide pre{background:#111117;border:1px solid var(--ligne);border-radius:8px;padding:12px;overflow:auto;font-size:13px}
+.guide td,.guide th{border-bottom:1px solid var(--ligne);padding:5px 10px;text-align:left;font-size:14px}
+.guide code{color:var(--bleu)}
+.prochain{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<nav>
+  <h1>URBAN GNOSIS</h1>
+  <div class="global" id="global"></div>
+  <a href="#guide" id="lien-guide">📖 Mode d'emploi<small>Où ranger, comment nommer, quelles tailles</small></a>
+  <a href="#" id="lien-prochain">➜ Ma prochaine tâche<small>La première chose qui reste pour toi</small></a>
+  <div id="liste"></div>
+</nav>
+<main id="page"></main>
+<div id="toast"></div>
+
+<template id="guide">
+<div class="guide">
+<h2>Mode d'emploi</h2>
+<p class="resume">Avance une étape à la fois, dans l'ordre de la colonne de gauche. Les cases se mettent à jour toutes seules quand tu déposes un fichier au bon endroit (reviens sur la page, elle se rafraîchit).</p>
+
+<h3>Pour chaque chapitre</h3>
+<ol>
+<li><b>Copie le modèle</b> : <code>entrees/_modele/</code> → <code>entrees/&lt;étape&gt;/</code> (le nom de l'étape est dans l'adresse de la page, ex. <code>ch1_centrale</code>).</li>
+<li><b>Écris</b> les fichiers texte (<code>chapitre.txt</code>, <code>ennemis.txt</code>, <code>techs.txt</code>, <code>dialogues.txt</code>…). Chaque fichier contient un exemple.</li>
+<li><b>Dessine et compose</b> : dépose chaque image et chaque son au chemin indiqué dans la fiche. Clique un chemin pour le copier.</li>
+<li><b>Donne la main à Claude</b> : bouton « Copier la consigne pour Claude » en haut de l'étape, colle-la dans Claude Code. Il range tout dans le jeu, teste, et liste ce qu'il a dû deviner dans <code>NIGHT_REPORT.md</code>.</li>
+<li><b>Joue</b>, note les défauts, coche la case « Validé ».</li>
+</ol>
+
+<h3>Les couleurs</h3>
+<div class="legende"><span><b style="background:var(--gris)"></b>à faire</span><span><b style="background:var(--orange)"></b>livré : le fichier est dans <code>entrees/</code>, Claude doit l'intégrer</span><span><b style="background:var(--vert)"></b>dans le jeu</span></div>
+<p>Les cases à cocher (textes, décisions, tests) sont enregistrées dans <code>suivi/coches.json</code> : Claude les voit aussi.</p>
+
+<h3>Où ranger</h3>
+<pre>entrees/
+  commun/                          tout ce qui sert dans tout le jeu
+    audio/son.menu_curseur.wav     bruits communs, musiques titre et hub
+    images/interface/              cadres, jauge, téléphone, icônes des éléments
+    images/portraits/perso.spam/
+  prologue/                        une étape = un dossier
+    chapitre.txt ennemis.txt techs.txt objets.txt dialogues.txt carte.txt
+    images/
+      sprites/perso.red/marche/cote/01.png 02.png …
+      sprites/perso.red/victoire/01.png          (pose sans direction)
+      sprites/ennemi.prologue_commun/attaque/cote/01.png
+      sprites/pnj.electricien/debout/face/01.png
+      portraits/perso.red/colere.png
+      tuiles/sol.png  tuiles/murs.png             (tout ce qui est dans murs.png bloque)
+      deco/transformateur.png
+      icones/piece.png
+      concept/red_face.png                         (dessins de référence, pas dans le jeu)
+    audio/
+      musique.prologue.wav
+      son.ambiance_prologue.wav
+      son.element_foudre.wav</pre>
+
+<h3>Comment nommer</h3>
+<ul>
+<li>Minuscules, sans accent, sans espace : <code>chef_equipe</code>, pas « Chef d'équipe ». Le nom devient l'identifiant dans le jeu et ne change plus.</li>
+<li>Préfixe selon ce que c'est : <code>perso.</code> (héros), <code>ennemi.</code>, <code>pnj.</code> (passants), <code>musique.</code>, <code>son.</code>.</li>
+<li>Images d'une animation numérotées dans l'ordre : <code>01.png 02.png 03.png</code>.</li>
+<li>Un nom inconnu n'est pas perdu : le pipeline le signale et Claude le note dans le rapport.</li>
+</ul>
+
+<h3>Tailles (écran du jeu : 384 × 216, pixel art)</h3>
+<table>
+<tr><th>Quoi</th><th>Taille</th><th>Remarque</th></tr>
+<tr><td>Perso, PNJ</td><td>≈ 16 × 32 dans une case 32 × 48</td><td>pieds en bas de la case</td></tr>
+<tr><td>Ennemi</td><td>16 à 32</td><td>dessiné de côté seulement, regard vers la gauche</td></tr>
+<tr><td>Boss</td><td>jusqu'à 64</td><td></td></tr>
+<tr><td>Tuile</td><td>16 × 16</td><td>planche en grille, sans espace</td></tr>
+<tr><td>Objet, icône</td><td>16 × 16</td><td></td></tr>
+<tr><td>Portrait</td><td>96 px de haut</td><td>regard vers la droite, fond transparent</td></tr>
+</table>
+<p>PNG avec fond transparent. Une image plus grande est réduite par le pipeline sans flou, mais c'est plus propre si tu la fais déjà à la bonne taille.</p>
+
+<h3>Sprites des persos</h3>
+<p>Trois directions dessinées : <code>face</code>, <code>cote</code> (regard vers la <b>gauche</b>), <code>dos</code>. La droite = le côté retourné par le jeu : ne la dessine pas. Les poses de scène n'ont qu'une direction (de face) : pas de sous-dossier.</p>
+<div id="tableau-poses"></div>
+<p>Une pose qui manque : le jeu garde la pose d'avant. Une direction qui manque : il en prend une autre. Tu peux donc livrer petit à petit, en commençant par <code>debout</code>, <code>marche</code> et <code>pret</code>.</p>
+
+<h3>Portraits</h3>
+<p>Une image fixe par émotion : <span id="liste-emotions"></span>. Dans <code>dialogues.txt</code> : <code>red (colere) : texte</code>.</p>
+
+<h3>Musiques et bruits</h3>
+<ul>
+<li>Format <code>.wav</code> (ou <code>.ogg</code>), nommé par son identifiant : <code>musique.prologue.wav</code>.</li>
+<li>Musique en boucle : note le début et la fin de la boucle (en secondes) dans <code>chapitre.txt</code>, section <code>musique</code>.</li>
+<li>Bruits courts (moins d'une seconde pour l'interface) : le pipeline règle le volume.</li>
+</ul>
+
+<h3>Effets visuels</h3>
+<p>Chaque tech a un effet par défaut : la couleur de son type et la forme de sa zone (cible, ligne, cercle, cône, tous). Si ça te va, coche la case. Sinon, écris l'effet voulu dans <code>techs.txt</code> (ligne <code>effet visuel :</code>) et Claude le fabrique.</p>
+</div>
+</template>
+
+<script>
+let donnees = null, filtre = localStorage.getItem("filtre") || "tout"
+const $ = s => document.querySelector(s)
+const fait = e => e === "fait" || e === "livre" || e === "integre"
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+const joli = s => s.replace(/_/g, " ").replace(/^./, c => c.toUpperCase())
+const DIRS = {face: "face", cote: "côté", dos: "dos"}
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("vu"); setTimeout(() => t.classList.remove("vu"), 1400) }
+function copier(txt) { navigator.clipboard.writeText(txt).then(() => toast("Copié : " + txt)) }
+
+function elements(etape) {  // [{qui, etat, id}] pour les comptes
+  const r = []
+  for (const s of etape.sections)
+    if (s.type === "grille") s.lignes.forEach(l => l.cellules.forEach(c => r.push({qui: "toi", etat: c.etat})))
+    else s.taches.forEach(t => r.push({qui: t.qui, etat: t.etat, id: t.id}))
+  return r
+}
+function pourcent(liste) { return liste.length ? Math.round(100 * liste.filter(x => fait(x.etat)).length / liste.length) : 100 }
+
+async function charger() {
+  donnees = await (await fetch("/api/suivi")).json()
+  menu(); afficher()
+}
+
+function menu() {
+  const tous = donnees.etapes.flatMap(elements)
+  $("#global").textContent = `Ta part : ${pourcent(tous.filter(x => x.qui === "toi"))} % · Tout : ${pourcent(tous)} %`
+  $("#liste").innerHTML = donnees.etapes.map(e => {
+    const el = elements(e), p = pourcent(el.filter(x => x.qui === "toi"))
+    return `<a href="#${e.id}" data-id="${e.id}">${e.titre}<small>ta part ${p} % · tout ${pourcent(el)} %</small><div class="barre"><i style="width:${p}%"></i></div></a>`
+  }).join("")
+}
+
+function afficher() {
+  const id = location.hash.slice(1) || donnees.etapes[0].id
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("actif", a.dataset.id === id || (id === "guide" && a.id === "lien-guide")))
+  if (id === "guide") return guide()
+  const e = donnees.etapes.find(x => x.id === id) || donnees.etapes[0]
+  const garde = t => filtre === "tout" || (filtre === "toi" && t.qui === "toi") || (filtre === "claude" && t.qui === "claude") || (filtre === "reste" && !fait(t.etat))
+  let h = `<h2>${e.titre}</h2><p class="resume">${e.resume || ""}</p><div class="outils">`
+  for (const [k, l] of [["tout", "Tout"], ["toi", "Ma part"], ["claude", "Part de Claude"], ["reste", "Reste à faire"]])
+    h += `<button class="${filtre === k ? "on" : ""}" data-filtre="${k}">${l}</button>`
+  h += `<span style="flex:1"></span><button id="consigne">Copier la consigne pour Claude</button></div>`
+  for (const s of e.sections) {
+    if (s.type === "grille") {
+      if (filtre === "claude") continue
+      const cells = s.lignes.flatMap(l => l.cellules)
+      if (filtre === "reste" && cells.every(c => fait(c.etat))) continue
+      h += `<section><h3>${s.titre}<span>${cells.filter(c => fait(c.etat)).length} / ${cells.length}</span></h3><table><tr><th></th>`
+      const cols = s.colonnes
+      h += cols.map(c => `<th>${DIRS[c] || joli(c)}</th>`).join("") + "</tr>"
+      for (const l of s.lignes) {
+        h += `<tr><th class="pose">${l.pose === "portrait" ? "" : joli(l.pose)}</th>`
+        if (l.cellules.length === 1 && !cols.includes(l.cellules[0].dir)) h += cellule(l.cellules[0], cols.length, "une seule vue")
+        else for (const c of cols) { const x = l.cellules.find(y => y.dir === c); h += x ? cellule(x, 1) : `<td class="vide"></td>` }
+        h += "</tr>"
+      }
+      h += `</table><div class="legende"><span><b style="background:var(--gris)"></b>à faire</span><span><b style="background:var(--orange)"></b>livré</span><span><b style="background:var(--vert)"></b>dans le jeu</span><span>clic = copier le chemin</span></div></section>`
+    } else {
+      const ts = s.taches.filter(garde)
+      if (!ts.length) continue
+      h += `<section><h3>${s.titre}<span>${s.taches.filter(t => fait(t.etat)).length} / ${s.taches.length}</span></h3>`
+      for (const t of ts) {
+        const auto = ["livre", "integre"].includes(t.etat) || t.id.includes(".audio.")
+        h += `<div class="t ${fait(t.etat) ? "fini" : ""}" id="t-${t.id}">` +
+          (auto ? `<div class="pastille ${t.etat}" title="${t.etat === "livre" ? "livré" : t.etat === "integre" ? "dans le jeu" : "à faire"}"></div>`
+                : `<input type="checkbox" data-id="${t.id}" ${fait(t.etat) ? "checked" : ""}>`) +
+          `<div><div class="txt">${esc(t.texte)}</div>${t.ou ? `<span class="ou" data-copie="${esc(t.ou)}">${esc(t.ou)}</span>` : ""}${t.note ? `<div class="note">${esc(t.note)}</div>` : ""}</div>` +
+          `<span class="qui ${t.qui}">${t.qui === "toi" ? "toi" : "Claude"}</span></div>`
+      }
+      h += "</section>"
+    }
+  }
+  $("#page").innerHTML = h
+  $("#page").scrollTop = 0
+}
+function cellule(c, span, vide = "") {
+  const etat = c.etat === "livre" ? "livré" : c.etat === "integre" ? "✓" : vide
+  return `<td class="c ${c.etat}" colspan="${span}" data-copie="${esc(c.chemin)}" title="${esc(c.chemin)}">${etat}</td>`
+}
+
+function guide() {
+  $("#page").innerHTML = $("#guide").innerHTML
+  const r = donnees.reference
+  $("#tableau-poses").innerHTML = "<table><tr><th>Pose</th><th>Directions</th><th>Dossier</th></tr>" + r.poses.map(p =>
+    `<tr><td>${joli(p.nom)}</td><td>${p.directions ? r.directions.map(d => DIRS[d]).join(", ") : "une seule (face)"}</td><td><code>${p.nom}/${p.directions ? "&lt;face|cote|dos&gt;/" : ""}01.png</code></td></tr>`).join("") + "</table>"
+  $("#liste-emotions").innerHTML = r.emotions.map(e => `<code>${e}</code>`).join(", ")
+}
+
+document.addEventListener("click", async ev => {
+  const x = ev.target.closest("[data-copie]"); if (x) return copier(x.dataset.copie)
+  const f = ev.target.closest("[data-filtre]"); if (f) { filtre = f.dataset.filtre; localStorage.setItem("filtre", filtre); return afficher() }
+  const h3 = ev.target.closest("section h3"); if (h3) return h3.parentElement.classList.toggle("ferme")
+  if (ev.target.id === "consigne") {
+    const id = location.hash.slice(1) || donnees.etapes[0].id
+    const txt = (await (await fetch("/api/consigne")).text()).replaceAll("<chapitre>", id)
+    return navigator.clipboard.writeText(txt).then(() => toast("Consigne copiée : colle-la dans Claude Code"))
+  }
+  if (ev.target.id === "lien-prochain" || ev.target.closest("#lien-prochain")) {
+    ev.preventDefault(); filtre = "reste"
+    for (const e of donnees.etapes) {
+      const reste = elements(e).filter(x => x.qui === "toi" && !fait(x.etat))
+      if (reste.length) { location.hash = e.id; afficher(); return }
+    }
+    toast("Tout est fait !")
+  }
+})
+document.addEventListener("change", async ev => {
+  if (!ev.target.matches("input[type=checkbox]")) return
+  await fetch("/api/coche", {method: "POST", body: JSON.stringify({id: ev.target.dataset.id, fait: ev.target.checked})})
+  charger()
+})
+window.addEventListener("hashchange", afficher)
+window.addEventListener("focus", charger)
+charger()
+</script>
+</body>
+</html>

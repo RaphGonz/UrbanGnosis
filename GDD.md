@@ -155,11 +155,8 @@ Un tour = un tour de la cible (sa jauge pleine).
 
 Muet sur un ennemi : bloque ses attaques spéciales (celles qu'il prépare).
 
-### 5.3 Cibles de rythme
-| Combat | Tours par héros | Durée réelle (×1) | PV perdus par l'équipe |
-|---|---|---|---|
-| normal | 3–4 | 25–40 s | 15 %–25 % |
-| boss | 10–14 | 120–180 s | 50 %–70 % |
+### 5.3 Rythme
+Pas de cible chiffrée. Le simulateur (joueur intelligent) donne victoires, tours par héros, durée et PV perdus ; Raphael juge si c'est correct. Principe : jouer au hasard doit faire perdre.
 
 ## 6. Personnages
 

@@ -41,6 +41,7 @@ godot --headless -s addons/gut/gut_cmdln.gd -gexit      # tests du moteur
 godot --headless -s outils/simuler_combat.gd -- 1000    # simulation (--chapitre <id>, --mondes <n>)
 godot --headless res://tests/fumee/test_fumee.tscn      # jeu complet sans écran : hub → chapitre de test → boss → hub
 godot res://tests/fumee/captures.tscn -- <dossier>      # captures d'écran (fenêtre)
+python outils/suivi/serveur.py --verifier             # fiche de suivi (SUIVI.bat) : suivi/plan.json + coches.json
 godot --headless --export-release "Windows" build/UrbanGnosis.exe
 ```
 Scripts qui utilisent les autoloads (Jeu, Interface…) : les lancer comme scène (`godot --headless res://….tscn`), pas avec `-s`.
