@@ -41,9 +41,12 @@ section.ferme > :not(h3){display:none}
 table{border-collapse:separate;border-spacing:4px}
 th{font-weight:500;color:var(--doux);font-size:12px;text-align:center;padding:0 4px}
 th.pose{text-align:right;color:var(--texte);font-size:13px}
-td.c{min-width:74px;height:26px;border-radius:6px;background:var(--gris);cursor:copy;text-align:center;font-size:11px;color:#16161d}
-td.c.livre{background:var(--orange)} td.c.integre{background:var(--vert)}
+td.c{min-width:84px;height:30px;border-radius:6px;background:var(--gris);text-align:center;font-size:11px;color:#16161d;white-space:nowrap}
+td.c.livre{background:var(--orange)} td.c.integre,td.c.fait{background:var(--vert)}
 td.c:hover{outline:2px solid var(--texte)}
+td.c label{cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+td.c input{width:16px;height:16px;accent-color:#16161d;cursor:pointer}
+td.c .cp{cursor:copy;margin-left:4px;opacity:.55} td.c .cp:hover{opacity:1}
 td.vide{background:transparent}
 .legende{display:flex;gap:14px;color:var(--doux);font-size:12px;margin-top:6px;flex-wrap:wrap}
 .legende b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -83,7 +86,7 @@ td.vide{background:transparent}
 
 <h3>Les couleurs</h3>
 <div class="legende"><span><b style="background:var(--gris)"></b>à faire</span><span><b style="background:var(--orange)"></b>livré : le fichier est dans <code>entrees/</code>, Claude doit l'intégrer</span><span><b style="background:var(--vert)"></b>dans le jeu</span></div>
-<p>Les cases à cocher (textes, décisions, tests) sont enregistrées dans <code>suivi/coches.json</code> : Claude les voit aussi.</p>
+<p><b>Tout se coche</b> : chaque tâche, chaque sprite (pose × direction), chaque portrait, chaque musique, chaque bruit. Quand tu déposes le fichier au bon endroit, la case se coche toute seule (orange). Les coches sont enregistrées dans <code>suivi/coches.json</code> : Claude les voit aussi.</p>
 
 <h3>Où ranger</h3>
 <pre>entrees/
@@ -206,16 +209,13 @@ function afficher() {
         else for (const c of cols) { const x = l.cellules.find(y => y.dir === c); h += x ? cellule(x, 1) : `<td class="vide"></td>` }
         h += "</tr>"
       }
-      h += `</table><div class="legende"><span><b style="background:var(--gris)"></b>à faire</span><span><b style="background:var(--orange)"></b>livré</span><span><b style="background:var(--vert)"></b>dans le jeu</span><span>clic = copier le chemin</span></div></section>`
+      h += `</table><div class="legende"><span><b style="background:var(--gris)"></b>à faire</span><span><b style="background:var(--vert)"></b>coché</span><span><b style="background:var(--orange)"></b>fichier déposé (coché tout seul)</span><span>📋 = copier le chemin du dossier</span></div></section>`
     } else {
       const ts = s.taches.filter(garde)
       if (!ts.length) continue
       h += `<section><h3>${s.titre}<span>${s.taches.filter(t => fait(t.etat)).length} / ${s.taches.length}</span></h3>`
       for (const t of ts) {
-        const auto = ["livre", "integre"].includes(t.etat) || t.id.includes(".audio.")
-        h += `<div class="t ${fait(t.etat) ? "fini" : ""}" id="t-${t.id}">` +
-          (auto ? `<div class="pastille ${t.etat}" title="${t.etat === "livre" ? "livré" : t.etat === "integre" ? "dans le jeu" : "à faire"}"></div>`
-                : `<input type="checkbox" data-id="${t.id}" ${fait(t.etat) ? "checked" : ""}>`) +
+        h += `<div class="t ${fait(t.etat) ? "fini" : ""}" id="t-${t.id}">` + caseacocher(t) +
           `<div><div class="txt">${esc(t.texte)}</div>${t.ou ? `<span class="ou" data-copie="${esc(t.ou)}">${esc(t.ou)}</span>` : ""}${t.note ? `<div class="note">${esc(t.note)}</div>` : ""}</div>` +
           `<span class="qui ${t.qui}">${t.qui === "toi" ? "toi" : "Claude"}</span></div>`
       }
@@ -225,9 +225,15 @@ function afficher() {
   $("#page").innerHTML = h
   $("#page").scrollTop = 0
 }
+// Tout se coche à la main. Un fichier détecté (livré, dans le jeu) coche la case tout seul : elle est alors verrouillée.
+function caseacocher(t) {
+  const auto = t.etat === "livre" || t.etat === "integre"
+  const info = t.etat === "livre" ? "fichier déposé dans entrees/" : t.etat === "integre" ? "dans le jeu" : ""
+  return `<input type="checkbox" data-id="${esc(t.id)}" ${fait(t.etat) ? "checked" : ""} ${auto ? "disabled" : ""} title="${info}">`
+}
 function cellule(c, span, vide = "") {
-  const etat = c.etat === "livre" ? "livré" : c.etat === "integre" ? "✓" : vide
-  return `<td class="c ${c.etat}" colspan="${span}" data-copie="${esc(c.chemin)}" title="${esc(c.chemin)}">${etat}</td>`
+  const mot = c.etat === "livre" ? "déposé" : c.etat === "integre" ? "en jeu" : vide
+  return `<td class="c ${c.etat}" colspan="${span}" title="${esc(c.chemin)}"><label>${caseacocher(c)}${mot}</label><span class="cp" data-copie="${esc(c.chemin)}">📋</span></td>`
 }
 
 function guide() {

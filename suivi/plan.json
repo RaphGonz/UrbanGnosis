@@ -265,12 +265,6 @@
        "ou": "entrees/prologue/audio/musique.victoire.wav"
       },
       {
-       "id": "prologue.audio.musique_theme_du_poste_source",
-       "qui": "toi",
-       "texte": "Musique : thème du Poste source",
-       "ou": "entrees/prologue/audio/musique.prologue.wav"
-      },
-      {
        "id": "prologue.audio.bruit_de_l_element_foudre",
        "qui": "toi",
        "texte": "Bruit de l'élément Foudre",
@@ -458,12 +452,6 @@
     {
      "titre": "Audio",
      "taches": [
-      {
-       "id": "ch1_centrale.audio.musique_theme_de_la_centrale",
-       "qui": "toi",
-       "texte": "Musique : thème de la centrale",
-       "ou": "entrees/ch1_centrale/audio/musique.ch1_centrale.wav"
-      },
       {
        "id": "ch1_centrale.audio.motif_de_violette_5_a_10_s_recrutement",
        "qui": "toi",
@@ -673,12 +661,6 @@
     {
      "titre": "Audio",
      "taches": [
-      {
-       "id": "ch2_fontaine.audio.musique_theme_de_la_fontaine",
-       "qui": "toi",
-       "texte": "Musique : thème de la fontaine",
-       "ou": "entrees/ch2_fontaine/audio/musique.ch2_fontaine.wav"
-      },
       {
        "id": "ch2_fontaine.audio.motif_de_barbe_bleue",
        "qui": "toi",
@@ -898,12 +880,6 @@
     {
      "titre": "Audio",
      "taches": [
-      {
-       "id": "ch3_tranchee.audio.musique_theme_de_la_tranchee",
-       "qui": "toi",
-       "texte": "Musique : thème de la tranchée",
-       "ou": "entrees/ch3_tranchee/audio/musique.ch3_tranchee.wav"
-      },
       {
        "id": "ch3_tranchee.audio.motif_de_blanchard",
        "qui": "toi",
@@ -1133,12 +1109,6 @@
     {
      "titre": "Audio",
      "taches": [
-      {
-       "id": "ch4_bassin.audio.musique_theme_du_bassin_chimique",
-       "qui": "toi",
-       "texte": "Musique : thème du bassin chimique",
-       "ou": "entrees/ch4_bassin/audio/musique.ch4_bassin.wav"
-      },
       {
        "id": "ch4_bassin.audio.motif_de_le_roux",
        "qui": "toi",
@@ -1378,12 +1348,6 @@
     {
      "titre": "Audio",
      "taches": [
-      {
-       "id": "ch5_bureaux.audio.musique_theme_des_bureaux",
-       "qui": "toi",
-       "texte": "Musique : thème des bureaux",
-       "ou": "entrees/ch5_bureaux/audio/musique.ch5_bureaux.wav"
-      },
       {
        "id": "ch5_bureaux.audio.motif_de_rosie",
        "qui": "toi",
@@ -1639,12 +1603,6 @@
     {
      "titre": "Audio",
      "taches": [
-      {
-       "id": "libre_datacenter.audio.musique_theme_du_datacenter",
-       "qui": "toi",
-       "texte": "Musique : thème du datacenter",
-       "ou": "entrees/libre_datacenter/audio/musique.libre_datacenter.wav"
-      },
       {
        "id": "libre_datacenter.audio.motif_d_olivier",
        "qui": "toi",
@@ -1909,12 +1867,6 @@
     {
      "titre": "Audio",
      "taches": [
-      {
-       "id": "libre_detente_gaz.audio.musique_theme_du_poste_de_detente",
-       "qui": "toi",
-       "texte": "Musique : thème du poste de détente",
-       "ou": "entrees/libre_detente_gaz/audio/musique.libre_detente_gaz.wav"
-      },
       {
        "id": "libre_detente_gaz.audio.motif_de_jaunathan",
        "qui": "toi",
@@ -2185,12 +2137,6 @@
      "titre": "Audio",
      "taches": [
       {
-       "id": "libre_egouts.audio.musique_theme_des_egouts",
-       "qui": "toi",
-       "texte": "Musique : thème des égouts",
-       "ou": "entrees/libre_egouts/audio/musique.libre_egouts.wav"
-      },
-      {
        "id": "libre_egouts.audio.motif_de_brunehilde",
        "qui": "toi",
        "texte": "Motif de Brunehilde",
@@ -2416,12 +2362,6 @@
     {
      "titre": "Audio",
      "taches": [
-      {
-       "id": "finale.audio.musique_theme_de_l_hotel_de_ville",
-       "qui": "toi",
-       "texte": "Musique : thème de l'Hôtel de Ville",
-       "ou": "entrees/finale/audio/musique.finale.wav"
-      },
       {
        "id": "finale.audio.musique_combat_du_maire",
        "qui": "toi",

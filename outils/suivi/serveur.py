@@ -140,7 +140,7 @@ def calculer():
                 generees.append(g)
             sons = []
             if ch.get("musique"):
-                sons.append(tache_audio(e["id"], ch["musique"], audio, "Musique du lieu"))
+                sons.append(tache_audio(e["id"], ch["musique"], audio, "Musique du lieu (thème du chapitre)"))
             if gen.get("communs_dans") == e["id"]:
                 for m in feedback.get("regles", {}).get("musiques", {}).values():
                     sons.append(tache_audio(e["id"], m, audio, f"Musique commune : {m.split('.')[1]}", "commun"))
@@ -148,11 +148,23 @@ def calculer():
                     sons.append(tache_audio(e["id"], s["id"], audio, f"Bruit : {s.get('evenement', s['id']).replace('_', ' ')}", "commun"))
             if sons:
                 generees.append({"type": "liste", "titre": "Musiques et bruits (liste de data/audio.json)", "taches": sons})
+        # Tout se coche à la main ; un fichier détecté (livre, integre) coche tout seul.
         for s in sections + generees:
             if s["type"] == "liste":
                 for t in s["taches"]:
-                    if t.get("etat") is None:
+                    ou = t.get("ou", "")
+                    if t.get("etat") is None and ou.startswith("entrees/") and not any(c in ou for c in "<+ ("):
+                        f = RACINE / ou  # un seul fichier attendu : déposé = coché
+                        if f.parent.is_dir() and any(p.stem == f.stem for p in f.parent.iterdir()):
+                            t["etat"] = "livre"
+                    if t.get("etat") in (None, "a_faire"):
                         t["etat"] = "fait" if coches.get(t["id"]) else "a_faire"
+            else:
+                for l in s["lignes"]:
+                    for c in l["cellules"]:
+                        c["id"] = f"{s['id']}.{l['pose']}.{c['dir'] or 'unique'}"
+                        if c["etat"] == "a_faire" and coches.get(c["id"]):
+                            c["etat"] = "fait"
         # chaque liste calculée va après la section écrite à la main du même domaine
         apres = {"grille": "Graphismes", "Musiques": "Audio", "Effets": "Données"}
         ranges = []
