@@ -182,7 +182,7 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 - [ ] (V) Prompt d'image type pour les poses d'un personnage
 - [ ] (V) Essai du pipeline sprite sur 1 pose de Red
 - [ ] (V) Essai du pipeline musique sur 1 mélodie chantée
-- [ ] (CC) Écrire `prompts/nouveau_chapitre.md` : la tâche type de Claude Code pour un chapitre
+- [x] (CC) Écrire `prompts/nouveau_chapitre.md` : la tâche type de Claude Code pour un chapitre
 - [ ] (V) Écrire les fiches dans `GDD-urban-gnosis.md` (sections 14, 15, 17)
 
 ---
