@@ -93,7 +93,10 @@ for nom, d in fichiers.items():
 
 # --- Cartes Godot (cartes/<chapitre>.tscn) : racine Carte + marqueurs instanciés
 MARQUEURS = "res://src/presentation/carte/marqueurs/"
-CIBLE_REQUISE = {"combat", "coffre", "porte", "pnj", "dialogue", "activable", "embranchement"}
+CIBLE_REQUISE = {"combat", "coffre", "porte", "pnj", "dialogue", "activable", "embranchement", "perso"}
+PREFIXE_CIBLE = {"pnj": "pnj.", "dialogue": "scene.", "recrue": "scene.", "perso": "perso."}
+HORS_HUB = {"combat", "boss", "recrue", "cable", "embranchement", "distributeur"}
+CARTE_HUB = "cartes/hub.tscn"
 RE_ENTETE = re.compile(r'^\[(ext_resource|node) (.*)\]$')
 RE_ATTR = re.compile(r'(\w+)="([^"]*)"')
 RE_INSTANCE = re.compile(r'instance=ExtResource\("([^"]+)"\)')
@@ -119,9 +122,10 @@ def lire_tscn(chemin):
     return noeuds
 
 def verifier_carte(chemin, nom_chapitre):
+    """nom_chapitre = None pour le hub."""
     noeuds = lire_tscn(RACINE / chemin)
-    chapitre = fichiers[nom_chapitre]
-    if not noeuds or noeuds[0]["props"].get("chapitre") != chapitre["id"]:
+    chapitre = fichiers[nom_chapitre] if nom_chapitre else {"id": "", "groupes": []}
+    if not noeuds or noeuds[0]["props"].get("chapitre", "") != chapitre["id"]:
         erreurs.append(f"{chemin} : la racine doit être une Carte avec chapitre = \"{chapitre['id']}\"")
     marqueurs = []
     for n in noeuds:
@@ -141,8 +145,10 @@ def verifier_carte(chemin, nom_chapitre):
             erreurs.append(f"{lieu} : porte vers une porte inconnue '{cible}'")
         elif t == "coffre" and cible != "billets" and not cible.startswith("objet."):
             erreurs.append(f"{lieu} : coffre : cible objet.* ou billets, pas '{cible}'")
-        elif t in ("pnj", "dialogue") and not cible.startswith({"pnj": "pnj.", "dialogue": "scene."}[t]):
-            erreurs.append(f"{lieu} : {t} : cible {'pnj' if t == 'pnj' else 'scene'}.* attendue, pas '{cible}'")
+        elif t in PREFIXE_CIBLE and cible and not cible.startswith(PREFIXE_CIBLE[t]):
+            erreurs.append(f"{lieu} : {t} : cible {PREFIXE_CIBLE[t]}* attendue, pas '{cible}'")
+        if not nom_chapitre and t in HORS_HUB:
+            erreurs.append(f"{lieu} : un marqueur {t} n'a pas sa place au hub")
         elif t == "combat":
             groupes_places.add(cible)
             if cible not in chapitre.get("groupes", []):
@@ -156,6 +162,10 @@ def verifier_carte(chemin, nom_chapitre):
 
 for chemin, nom in cartes.items():
     verifier_carte(chemin, nom)
+if (RACINE / CARTE_HUB).exists():
+    verifier_carte(CARTE_HUB, None)
+else:
+    alertes.append(f"carte du hub pas encore faite : {CARTE_HUB}")
 
 # --- Règles métier simples
 persos = {p["id"]: p for p in fichiers.get("data/personnages.json", {}).get("personnages", [])}
@@ -168,7 +178,7 @@ for nom, d in fichiers.items():
         if s["si_reussi"]["passif"] != attendu:
             erreurs.append(f"{nom} : le passif du secret ne correspond pas à passif_sain de {s['perso']}")
 
-for t in sorted(set(textes) - textes_utilises):
+for t in sorted(set(textes) - textes_utilises - {k for k in textes if k.startswith("texte.ui.")}):
     alertes.append(f"texte jamais utilisé : {t}")
 
 nb = {k: 0 for k in ("a_valider", "a_concevoir", "a_regler")}

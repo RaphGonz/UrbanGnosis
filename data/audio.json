@@ -66,6 +66,18 @@
       "fichier": null,
       "boucle": true,
       "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.titre",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "musique.hub",
+      "fichier": null,
+      "boucle": true,
+      "statut": "a_concevoir"
     }
   ],
   "sons": [
@@ -150,6 +162,18 @@
     {
       "id": "son.billets_gagnes",
       "evenement": "billets_gagnes",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.sauvegarde",
+      "evenement": "sauvegarde",
+      "fichier": null,
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "son.tour_heros",
+      "evenement": "tour_heros",
       "fichier": null,
       "statut": "a_concevoir"
     }

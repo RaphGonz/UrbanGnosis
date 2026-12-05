@@ -5,12 +5,31 @@ config_version=5
 [application]
 
 config/name="Urban Gnosis"
+run/main_scene="res://src/presentation/titre.tscn"
 config/features=PackedStringArray("4.7")
 
 [autoload]
 
 Donnees="*res://src/presentation/autoload/donnees.gd"
+Options="*res://src/presentation/autoload/options.gd"
+Controles="*res://src/presentation/autoload/controles.gd"
+Audio="*res://src/presentation/autoload/audio.gd"
+Interface="*res://src/presentation/autoload/interface.gd"
+Jeu="*res://src/presentation/autoload/jeu.gd"
+Menus="*res://src/presentation/autoload/menus.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

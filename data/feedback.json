@@ -26,7 +26,35 @@
       "cible": "fort",
       "attaquant": "faible",
       "convergence": "grand_vers_petit"
-    }
+    },
+    "musiques": {
+      "titre": "musique.titre",
+      "hub": "musique.hub"
+    },
+    "carte": {
+      "vitesse_marche": 90,
+      "ecart_suiveurs": 14,
+      "collision_largeur": 10,
+      "collision_hauteur": 6,
+      "portee_interaction": 14,
+      "zoom": 1.0
+    },
+    "tailles_silhouette": {
+      "petite": 12,
+      "moyenne": 16,
+      "large": 24,
+      "tres_grande": 40
+    },
+    "couleurs_marqueurs": {
+      "coffre": "#c8a040",
+      "distributeur": "#40a0c8",
+      "sauvegarde": "#60d080",
+      "cable": "#e0e040",
+      "activable": "#c060c0",
+      "carrefour": "#ffffff"
+    },
+    "comparaisons_billets": [],
+    "note_comparaisons_billets": "Liste {billets, texte} : le total de billets est comparé à un objet réel absurde. À écrire."
   },
   "hierarchie_sons": [
     "ko_allie",

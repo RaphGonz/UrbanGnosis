@@ -29,7 +29,7 @@
           },
           "pour": {
             "type": "string",
-            "pattern": "^(perso|ennemi|archetype|pnj)\\.[a-z0-9_]+$"
+            "pattern": "^(perso|ennemi|archetype|pnj|marqueur)\\.[a-z0-9_]+$"
           },
           "fichier": {
             "anyOf": [

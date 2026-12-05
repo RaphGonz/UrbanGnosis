@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[node name="Formation" type="Node2D"]
+
+[node name="Heros1" type="Marker2D" parent="."]
+position = Vector2(-70, 10)
+
+[node name="Heros2" type="Marker2D" parent="."]
+position = Vector2(-90, -20)
+
+[node name="Heros3" type="Marker2D" parent="."]
+position = Vector2(-90, 40)
+
+[node name="Ennemis1" type="Marker2D" parent="."]
+position = Vector2(60, 10)
+
+[node name="Ennemis2" type="Marker2D" parent="."]
+position = Vector2(85, -25)
+
+[node name="Ennemis3" type="Marker2D" parent="."]
+position = Vector2(85, 45)
