@@ -73,8 +73,8 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 
 ### J2 — Fondations et données
 
-- [ ] (CC) Créer le projet Godot 4 et le dépôt Git
-- [ ] (CC) Écrire `CLAUDE.md` avec les règles du projet (couches, données, code d'abord, tests obligatoires, 1 commit par tâche)
+- [x] (CC) Créer le projet Godot 4 et le dépôt Git
+- [x] (CC) Écrire `CLAUDE.md` avec les règles du projet (couches, données, code d'abord, tests obligatoires, 1 commit par tâche)
 - [ ] (CC) Écrire un schéma JSON pour chaque type de contenu :
   - [ ] personnages (stats, élément, rôle, passif sain)
   - [ ] techs simples, doubles, triples
@@ -94,11 +94,11 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
   - [ ] retours (`feedback.json`)
   - [ ] sons et musiques (identifiants et fichiers)
   - [ ] sprites (planches, animations)
-- [ ] (CC) Chargeur et registre des données
-- [ ] (CC) Validateur Python : schémas et références croisées (un ID inconnu est une erreur)
-- [ ] (CC) Rechargement à chaud des données en jeu
-- [ ] (CC) Tests GUT en mode headless et script `run_tests`
-- [ ] (CC) `NIGHT_REPORT.md` : ce qui est fait, ce qui ne l'est pas, résultat des tests
+- [x] (CC) Chargeur et registre des données
+- [x] (CC) Validateur Python : schémas et références croisées (un ID inconnu est une erreur)
+- [x] (CC) Rechargement à chaud des données en jeu
+- [x] (CC) Tests GUT en mode headless et script `run_tests`
+- [x] (CC) `NIGHT_REPORT.md` : ce qui est fait, ce qui ne l'est pas, résultat des tests
 - [ ] (V) Lire le rapport. Lancer le validateur sur un fichier faux pour voir l'erreur.
 
 ### J3 — Moteur de règles et simulateur

@@ -35,10 +35,14 @@ Noms de fichiers en français : `chapitres/*.json` (et non `chapters/`), `regist
 ## Commandes
 
 ```
+sh outils/lancer_tests.sh                               # validateur + import + tests ; code 1 si erreur
 python3 outils/valider_donnees.py                       # schémas + références ; code 1 si erreur
 godot --headless -s addons/gut/gut_cmdln.gd -gexit      # tests
 godot --headless -s outils/simuler_combat.gd -- 1000    # simulation (à écrire à J6)
 ```
+
+Godot 4.7.2 : commande `godot` (lanceur dans `Desktop/GODOT`, ajouté au PATH utilisateur). GUT 9.7.1 dans `addons/gut/`, config `.gutconfig.json`.
+Les nombres JSON arrivent en `float` dans Godot : caster en `int` là où il faut.
 
 ## Ajouter du contenu (zéro ligne de code)
 
