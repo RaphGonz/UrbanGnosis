@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "personnages.schema.json",
+  "title": "personnages",
+  "type": "object",
+  "properties": {
+    "base_reference": {
+      "type": "object",
+      "required": [
+        "stat.pv_max",
+        "stat.attaque",
+        "stat.magie",
+        "stat.defense",
+        "stat.vitesse"
+      ],
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "personnages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "element",
+          "enneagramme",
+          "en_un_mot",
+          "multiplicateurs",
+          "stats_monde_0",
+          "techs",
+          "passif_sain",
+          "dialogues"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^perso\\.[a-z0-9_]+$"
+          },
+          "nom": {
+            "type": "string",
+            "pattern": "^texte\\.[a-z0-9_.]+$"
+          },
+          "element": {
+            "type": "string",
+            "pattern": "^element\\.[a-z0-9_]+$"
+          },
+          "enneagramme": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "en_un_mot": {
+            "type": "string",
+            "minLength": 2
+          },
+          "multiplicateurs": {
+            "type": "object",
+            "required": [
+              "stat.pv_max",
+              "stat.attaque",
+              "stat.magie",
+              "stat.defense",
+              "stat.vitesse"
+            ],
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "stats_monde_0": {
+            "type": "object",
+            "required": [
+              "stat.pv_max",
+              "stat.attaque",
+              "stat.magie",
+              "stat.defense",
+              "stat.vitesse"
+            ],
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "techs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^competence\\.[a-z0-9_]+$"
+            }
+          },
+          "modes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^element\\.[a-z0-9_]+$"
+            }
+          },
+          "personnalite": {
+            "type": "object",
+            "required": [
+              "mensonge_sur_soi",
+              "defaut",
+              "motivation",
+              "integration_vers",
+              "doit_accepter"
+            ],
+            "properties": {
+              "integration_vers": {
+                "type": "string",
+                "pattern": "^perso\\.[a-z0-9_]+$"
+              }
+            }
+          },
+          "dialogues": {
+            "type": "string",
+            "pattern": "^dialogues/[a-z_]+\\.json$"
+          },
+          "passif_sain": {
+            "type": "object",
+            "required": [
+              "id",
+              "nom",
+              "description",
+              "effets"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^passif\\.[a-z0-9_]+$"
+              },
+              "nom": {
+                "type": "string",
+                "pattern": "^texte\\.[a-z0-9_.]+$"
+              },
+              "effets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/effet"
+                }
+              },
+              "statut": {
+                "enum": [
+                  "a_valider",
+                  "a_concevoir",
+                  "a_regler"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "base_reference",
+    "personnages"
+  ],
+  "$defs": {
+    "effet": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "degats",
+            "soin",
+            "appliquer_statut",
+            "retirer_statut",
+            "modifier_stat",
+            "ressource",
+            "changer_type",
+            "invoquer",
+            "declencher",
+            "bloquer_action",
+            "cible_aleatoire",
+            "bloquer_tags",
+            "bloquer_changement_type",
+            "ignorer_regles_combat",
+            "immunite"
+          ]
+        },
+        "puissance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stat": {
+          "type": "string",
+          "pattern": "^stat\\.[a-z0-9_]+$"
+        },
+        "element": {
+          "type": "string",
+          "pattern": "^element\\.[a-z0-9_]+$"
+        },
+        "statut": {
+          "type": "string",
+          "pattern": "^statut\\.[a-z0-9_]+$"
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "duree_tours": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mode": {
+          "enum": [
+            "plat",
+            "pourcent",
+            "multi"
+          ]
+        },
+        "valeur": {
+          "type": "number"
+        },
+        "ressource": {
+          "enum": [
+            "pv",
+            "pt",
+            "jauge_atb",
+            "billets"
+          ]
+        },
+        "pourcent_max": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "par_cumul": {
+          "type": "boolean"
+        },
+        "evenement": {
+          "type": "string"
+        },
+        "effets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effet"
+          }
+        },
+        "une_fois_par_combat": {
+          "type": "boolean"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inclut_allies": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string"
+        },
+        "statuts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^statut\\.[a-z0-9_]+$"
+          }
+        },
+        "auto_degats": {
+          "type": "boolean"
+        },
+        "premier_statut_negatif_par_combat": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "degats"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stat",
+              "element"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "appliquer_statut"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "statut",
+              "chance"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "retirer_statut"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "statut"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "modifier_stat"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "stat",
+              "mode",
+              "valeur"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ressource"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ressource"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "valeur"
+                ]
+              },
+              {
+                "required": [
+                  "pourcent_max"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "declencher"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evenement",
+              "effets"
+            ]
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "required": [
+        "compteur",
+        "operateur"
+      ],
+      "properties": {
+        "compteur": {
+          "type": "string",
+          "pattern": "^[a-z_]+$"
+        },
+        "operateur": {
+          "enum": [
+            "egal",
+            "inf",
+            "sup_egal",
+            "entre",
+            "egal_total_carte"
+          ]
+        },
+        "valeur": {},
+        "perso": {
+          "type": "string",
+          "pattern": "^perso\\.[a-z0-9_]+$"
+        },
+        "perso_b": {
+          "type": "string",
+          "pattern": "^perso\\.[a-z0-9_]+$"
+        },
+        "compteur_b": {
+          "type": "string"
+        },
+        "element": {
+          "type": "string",
+          "pattern": "^element\\.[a-z0-9_]+$"
+        },
+        "element_b": {
+          "type": "string",
+          "pattern": "^element\\.[a-z0-9_]+$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

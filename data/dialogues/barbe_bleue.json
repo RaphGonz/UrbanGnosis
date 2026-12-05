@@ -1,0 +1,36 @@
+{
+  "perso": "perso.barbe_bleue",
+  "note": "Deux états : normal et sain. 'progres' = réplique dite quand un compteur du secret va dans le bon sens. Exemple de format ; textes à écrire.",
+  "repliques": [
+    {
+      "id": "replique.barbe_bleue.soin_lance",
+      "etat": "normal",
+      "declencheur": {
+        "evenement": "soin_lance",
+        "perso": "perso.barbe_bleue"
+      },
+      "chance": 50,
+      "texte": "texte.replique.barbe_bleue.soin_lance"
+    },
+    {
+      "id": "replique.barbe_bleue.soin_recu",
+      "etat": "progres",
+      "declencheur": {
+        "evenement": "soin_recu",
+        "perso": "perso.barbe_bleue"
+      },
+      "chance": 100,
+      "une_fois": true,
+      "texte": "texte.replique.barbe_bleue.soin_recu"
+    },
+    {
+      "id": "replique.barbe_bleue.debut_combat_sain",
+      "etat": "sain",
+      "declencheur": {
+        "evenement": "combat_debut"
+      },
+      "chance": 20,
+      "texte": "texte.replique.barbe_bleue.debut_combat_sain"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "chapitre.ch5_bureaux",
+  "ordre": 5,
+  "groupe": "fixe",
+  "enneagramme": 7,
+  "recrue": "perso.rosie",
+  "lieu": "texte.lieu.ch5_bureaux",
+  "piece": "texte.piece.ch5_bureaux",
+  "boss": "ennemi.boss_bureaux",
+  "probleme_ville": "Il imprime des plans sans arrêt. Tous les plans de la ville viennent de lui et ils se contredisent.",
+  "interet_maire": "Le désordre des plans cache ses comptes.",
+  "theorie_pnj_peau_verte": "« Erreur d'impression. Il est sorti sans cartouche magenta. »",
+  "carte": "cartes/ch5_bureaux.txt",
+  "musique": "musique.ch5_bureaux",
+  "points_sauvegarde": 2,
+  "boutique": {
+    "stock": [
+      "objet.petit_soin",
+      "objet.petite_magie",
+      "objet.reveil"
+    ]
+  },
+  "groupes": [],
+  "groupes_statut": "a_concevoir",
+  "secret": {
+    "perso": "perso.rosie",
+    "description": "Rosie garde un seul type jusqu'à la fin du boss.",
+    "conditions": [
+      {
+        "compteur": "changements_type",
+        "operateur": "egal",
+        "perso": "perso.rosie",
+        "valeur": 0
+      }
+    ],
+    "moment_verification": "fin_boss",
+    "progres": [
+      {
+        "evenement": "statut_applique",
+        "perso": "perso.rosie",
+        "statut": "statut.ignore"
+      }
+    ],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.rosie_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  }
+}

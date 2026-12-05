@@ -1,0 +1,47 @@
+{
+  "id": "chapitre.libre_detente_gaz",
+  "ordre": null,
+  "groupe": "libre",
+  "enneagramme": 6,
+  "recrue": "perso.jaunathan",
+  "lieu": "texte.lieu.libre_detente_gaz",
+  "piece": "texte.piece.libre_detente_gaz",
+  "boss": "ennemi.boss_detente_gaz",
+  "probleme_ville": "Il sert de vanne de gaz. Tout le monde croit qu'il va exploser. Le quartier est évacué depuis 100 ans.",
+  "interet_maire": "Il s'en moque. Il ne veut pas de vagues.",
+  "theorie_pnj_peau_verte": "« C'est la nausée. Avec l'odeur du gaz, tout le monde est un peu vert ici. »",
+  "carte": "cartes/libre_detente_gaz.txt",
+  "musique": "musique.libre_detente_gaz",
+  "points_sauvegarde": 2,
+  "boutique": {
+    "stock": [
+      "objet.petit_soin",
+      "objet.petite_magie",
+      "objet.reveil"
+    ]
+  },
+  "groupes": [],
+  "groupes_statut": "a_concevoir",
+  "secret": {
+    "perso": "perso.jaunathan",
+    "description": "L'équipe n'agit pas pendant les 3 tours de charge du boss.",
+    "conditions": [
+      {
+        "compteur": "actions_pendant_charge",
+        "operateur": "egal",
+        "valeur": 0
+      }
+    ],
+    "moment_verification": "fin_boss",
+    "progres": [
+      {
+        "evenement": "tour_passe_pendant_charge"
+      }
+    ],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.jaunathan_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  }
+}

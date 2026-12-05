@@ -1,0 +1,53 @@
+{
+  "fins": [
+    {
+      "id": "fin.1",
+      "nom": "texte.fin.1",
+      "conditions": [
+        {
+          "compteur": "pieces",
+          "operateur": "entre",
+          "valeur": [
+            6,
+            7
+          ]
+        }
+      ],
+      "resume": "Le vaisseau décolle. La Terre est détruite."
+    },
+    {
+      "id": "fin.2",
+      "nom": "texte.fin.2",
+      "conditions": [
+        {
+          "compteur": "pieces",
+          "operateur": "egal",
+          "valeur": 8
+        },
+        {
+          "compteur": "persos_sains",
+          "operateur": "inf",
+          "valeur": 8
+        }
+      ],
+      "resume": "La Terre est détruite, mais les 8 équipiers partent avec Red."
+    },
+    {
+      "id": "fin.3",
+      "nom": "texte.fin.3",
+      "conditions": [
+        {
+          "compteur": "pieces",
+          "operateur": "egal",
+          "valeur": 8
+        },
+        {
+          "compteur": "persos_sains",
+          "operateur": "egal",
+          "valeur": 8
+        }
+      ],
+      "resume": "La Terre est sauvée."
+    }
+  ]
+}

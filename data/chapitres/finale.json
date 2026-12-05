@@ -1,0 +1,48 @@
+{
+  "id": "chapitre.finale",
+  "ordre": 99,
+  "groupe": "finale",
+  "enneagramme": 1,
+  "recrue": null,
+  "lieu": "texte.lieu.finale",
+  "piece": null,
+  "boss": "ennemi.maire",
+  "carte": "cartes/finale.txt",
+  "musique": "musique.finale",
+  "points_sauvegarde": 2,
+  "condition_ouverture": {
+    "mondes_finis_min": 6,
+    "mondes_fixes_finis": 5
+  },
+  "equipe": {
+    "taille": 3,
+    "red_obligatoire": true
+  },
+  "secret": {
+    "perso": "perso.red",
+    "description": "Les 8 autres persos sont sains. Red désobéit à la dernière consigne de Spam.",
+    "conditions": [
+      {
+        "compteur": "persos_sains",
+        "operateur": "egal",
+        "valeur": 8
+      }
+    ],
+    "moment_verification": "debut_finale",
+    "progres": [],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.red_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  },
+  "groupes": [],
+  "groupes_statut": "a_concevoir",
+  "boutique": {
+    "stock": [
+      "objet.grand_soin",
+      "objet.grande_magie",
+      "objet.reveil_total"
+    ]
+  }
+}

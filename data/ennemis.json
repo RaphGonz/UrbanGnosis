@@ -1,0 +1,312 @@
+{
+  "note": "Stats de l'archétype au monde 0, x (1 + 0,20 x mondes finis). Boss : PV x (héros / 3).",
+  "archetypes": [
+    {
+      "id": "archetype.commun",
+      "en_un_mot": "normal",
+      "stats_monde_0": {
+        "stat.pv_max": 34,
+        "stat.attaque": 14,
+        "stat.magie": 10,
+        "stat.defense": 8,
+        "stat.vitesse": 8
+      },
+      "billets": 5,
+      "silhouette": "moyenne"
+    },
+    {
+      "id": "archetype.rapide",
+      "en_un_mot": "rapide mais fragile",
+      "stats_monde_0": {
+        "stat.pv_max": 22,
+        "stat.attaque": 12,
+        "stat.magie": 9,
+        "stat.defense": 4,
+        "stat.vitesse": 14
+      },
+      "billets": 4,
+      "silhouette": "petite"
+    },
+    {
+      "id": "archetype.lourd",
+      "en_un_mot": "lent et blindé",
+      "stats_monde_0": {
+        "stat.pv_max": 60,
+        "stat.attaque": 18,
+        "stat.magie": 8,
+        "stat.defense": 25,
+        "stat.vitesse": 5
+      },
+      "billets": 8,
+      "silhouette": "large"
+    },
+    {
+      "id": "archetype.boss",
+      "en_un_mot": "2 phases, 1 faiblesse claire",
+      "stats_monde_0": {
+        "stat.pv_max": 440,
+        "stat.attaque": 17,
+        "stat.magie": 14,
+        "stat.defense": 15,
+        "stat.vitesse": 9
+      },
+      "billets": 40,
+      "silhouette": "tres_grande"
+    }
+  ],
+  "ennemis": [
+    {
+      "id": "ennemi.prologue_commun",
+      "nom": "texte.ennemi.prologue_commun",
+      "archetype": "archetype.commun",
+      "element": "element.foudre",
+      "chapitre": "chapitre.prologue",
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "ennemi.prologue_rapide",
+      "nom": "texte.ennemi.prologue_rapide",
+      "archetype": "archetype.rapide",
+      "element": "element.foudre",
+      "chapitre": "chapitre.prologue",
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "ennemi.prologue_lourd",
+      "nom": "texte.ennemi.prologue_lourd",
+      "archetype": "archetype.lourd",
+      "element": "element.foudre",
+      "chapitre": "chapitre.prologue",
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir"
+    },
+    {
+      "id": "ennemi.boss_poste_source",
+      "nom": "texte.ennemi.boss_poste_source",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.prologue",
+      "phases": 1,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "La pièce du vaisseau elle-même : la batterie qui sert de transformateur.",
+      "stats": {
+        "stat.pv_max": 110,
+        "stat.attaque": 11,
+        "stat.magie": 10,
+        "stat.defense": 8,
+        "stat.vitesse": 9
+      },
+      "stats_statut": "a_regler",
+      "note": "Stats propres : Red est seul. La règle PV x (héros / 3) donnait 0 % de victoire."
+    },
+    {
+      "id": "ennemi.boss_centrale",
+      "nom": "texte.ennemi.boss_centrale",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.ch1_centrale",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "Le régulateur. Il est intelligent, donc fou. Il alterne des phases de froid et des phases de chaud dans la salle."
+    },
+    {
+      "id": "ennemi.boss_fontaine",
+      "nom": "texte.ennemi.boss_fontaine",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.ch2_fontaine",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "Un homme-poisson. Il profite de l'inondation pour faire des vols."
+    },
+    {
+      "id": "ennemi.boss_tranchee",
+      "nom": "texte.ennemi.boss_tranchee",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.ch3_tranchee",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "Une troupe de maçons. La mairie les paie depuis 100 ans pour un chantier impossible."
+    },
+    {
+      "id": "ennemi.boss_bassin",
+      "nom": "texte.ennemi.boss_bassin",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.ch4_bassin",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "Le patron de l'usine. Il vend la fuite radioactive."
+    },
+    {
+      "id": "ennemi.boss_bureaux",
+      "nom": "texte.ennemi.boss_bureaux",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.ch5_bureaux",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "L'agent IA qui aide les employés. C'est un ordinateur. Il contrôle le réseau et les imprimantes."
+    },
+    {
+      "id": "ennemi.boss_datacenter",
+      "nom": "texte.ennemi.boss_datacenter",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.libre_datacenter",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "L'antenne. Elle est accro aux jeux et aux sites douteux. Il faut la faire bouger et arrêter son addiction."
+    },
+    {
+      "id": "ennemi.boss_detente_gaz",
+      "nom": "texte.ennemi.boss_detente_gaz",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.libre_detente_gaz",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "Un terroriste. « Le propulseur m'a parlé. »",
+      "attaque_chargee": {
+        "tours_charge": 3,
+        "annoncee": true,
+        "note": "Ne part pas si l'équipe n'agit pas pendant la charge (secret de Jaunathan)."
+      }
+    },
+    {
+      "id": "ennemi.boss_egouts",
+      "nom": "texte.ennemi.boss_egouts",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.libre_egouts",
+      "phases": 2,
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "description": "Une armée de rats très contents du bouchon."
+    },
+    {
+      "id": "ennemi.maire",
+      "nom": "texte.ennemi.maire",
+      "archetype": "archetype.boss",
+      "element": null,
+      "faiblesse": null,
+      "chapitre": "chapitre.finale",
+      "phases": 3,
+      "phases_noms": [
+        "Le Maire et ses sbires",
+        "Le mécha-Maire",
+        "L'IA derrière le Maire"
+      ],
+      "arretes_municipaux": {
+        "note": "Chaque arrêté change une règle (ex. un type interdit 3 tours).",
+        "statut": "a_concevoir"
+      },
+      "ia": [
+        {
+          "action": "competence.attaque",
+          "cible": "heros_aleatoire",
+          "poids": 100
+        }
+      ],
+      "statut": "a_concevoir",
+      "personnalite": {
+        "enneagramme": 1,
+        "mensonge_sur_soi": "« Je suis le seul à tenir cette ville debout, donc mes fautes ne comptent pas. »",
+        "defaut": "Hypocrisie. Il contrôle tout par des arrêtés.",
+        "motivation": "Il interdit le décollage pour cacher ses détournements de fonds."
+      }
+    }
+  ]
+}

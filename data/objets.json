@@ -1,0 +1,140 @@
+{
+  "note": "Prix trop bas : à remonter (jeu difficile voulu).",
+  "objets": [
+    {
+      "id": "objet.petit_soin",
+      "nom": "texte.objet.petit_soin",
+      "ciblage": "allie",
+      "prix": 10,
+      "prix_statut": "a_regler",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pv",
+          "pourcent_max": 30
+        }
+      ]
+    },
+    {
+      "id": "objet.grand_soin",
+      "nom": "texte.objet.grand_soin",
+      "ciblage": "allie",
+      "prix": 25,
+      "prix_statut": "a_regler",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pv",
+          "pourcent_max": 60
+        }
+      ]
+    },
+    {
+      "id": "objet.soin_total",
+      "nom": "texte.objet.soin_total",
+      "ciblage": "allie",
+      "prix": 60,
+      "prix_statut": "a_regler",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pv",
+          "pourcent_max": 100
+        }
+      ]
+    },
+    {
+      "id": "objet.petite_magie",
+      "nom": "texte.objet.petite_magie",
+      "ciblage": "allie",
+      "prix": 15,
+      "prix_statut": "a_regler",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pt",
+          "pourcent_max": 30
+        }
+      ]
+    },
+    {
+      "id": "objet.grande_magie",
+      "nom": "texte.objet.grande_magie",
+      "ciblage": "allie",
+      "prix": 35,
+      "prix_statut": "a_regler",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pt",
+          "pourcent_max": 60
+        }
+      ]
+    },
+    {
+      "id": "objet.magie_totale",
+      "nom": "texte.objet.magie_totale",
+      "ciblage": "allie",
+      "prix": 80,
+      "prix_statut": "a_regler",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pt",
+          "pourcent_max": 100
+        }
+      ]
+    },
+    {
+      "id": "objet.reveil",
+      "nom": "texte.objet.reveil",
+      "ciblage": "allie_ko",
+      "prix": 30,
+      "prix_statut": "a_regler",
+      "effets": [
+        {
+          "type": "retirer_statut",
+          "statut": "statut.ko"
+        },
+        {
+          "type": "ressource",
+          "ressource": "pv",
+          "pourcent_max": 25
+        }
+      ]
+    },
+    {
+      "id": "objet.reveil_total",
+      "nom": "texte.objet.reveil_total",
+      "ciblage": "allie_ko",
+      "prix": 90,
+      "prix_statut": "a_regler",
+      "effets": [
+        {
+          "type": "retirer_statut",
+          "statut": "statut.ko"
+        },
+        {
+          "type": "ressource",
+          "ressource": "pv",
+          "pourcent_max": 100
+        }
+      ]
+    },
+    {
+      "id": "objet.potion_ignore",
+      "nom": "texte.objet.potion_ignore",
+      "ciblage": "allie",
+      "prix": null,
+      "vendu": false,
+      "note": "Trouvée seulement sur la carte du chapitre de Rosie. Stock limité.",
+      "effets": [
+        {
+          "type": "appliquer_statut",
+          "statut": "statut.ignore",
+          "chance": 100
+        }
+      ]
+    }
+  ]
+}

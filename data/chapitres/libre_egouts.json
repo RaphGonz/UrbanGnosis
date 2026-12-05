@@ -1,0 +1,47 @@
+{
+  "id": "chapitre.libre_egouts",
+  "ordre": null,
+  "groupe": "libre",
+  "enneagramme": 9,
+  "recrue": "perso.brunehilde",
+  "lieu": "texte.lieu.libre_egouts",
+  "piece": "texte.piece.libre_egouts",
+  "boss": "ennemi.boss_egouts",
+  "probleme_ville": "Il bouche le collecteur. Un bouchon de graisse s'est formé autour. Les habitants ont appris à vivre avec l'odeur.",
+  "interet_maire": "Il élève des rats de compagnie.",
+  "theorie_pnj_peau_verte": "« Il est très propre, en fait. C'est nous qui sommes marron. »",
+  "carte": "cartes/libre_egouts.txt",
+  "musique": "musique.libre_egouts",
+  "points_sauvegarde": 2,
+  "boutique": {
+    "stock": [
+      "objet.petit_soin",
+      "objet.petite_magie",
+      "objet.reveil"
+    ]
+  },
+  "groupes": [],
+  "groupes_statut": "a_concevoir",
+  "secret": {
+    "perso": "perso.brunehilde",
+    "description": "Le joueur prend toujours le chemin boueux qui remonte le courant.",
+    "conditions": [
+      {
+        "compteur": "chemins_faciles_pris",
+        "operateur": "egal",
+        "valeur": 0
+      }
+    ],
+    "moment_verification": "fin_boss",
+    "progres": [
+      {
+        "evenement": "chemin_boueux_pris"
+      }
+    ],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.brunehilde_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  }
+}

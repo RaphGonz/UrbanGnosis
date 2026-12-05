@@ -1,0 +1,55 @@
+{
+  "id": "chapitre.ch3_tranchee",
+  "ordre": 3,
+  "groupe": "fixe",
+  "enneagramme": 8,
+  "recrue": "perso.blanchard",
+  "lieu": "texte.lieu.ch3_tranchee",
+  "piece": "texte.piece.ch3_tranchee",
+  "boss": "ennemi.boss_tranchee",
+  "probleme_ville": "Elle est sous la rue. Aucun outil ne la coupe. Le chantier est ouvert depuis 1926.",
+  "interet_maire": "Il prend sa part sur le marché public.",
+  "theorie_pnj_peau_verte": "« Il a dormi sur un tracé de chantier. La peinture de marquage, ça ne part pas. »",
+  "carte": "cartes/ch3_tranchee.txt",
+  "musique": "musique.ch3_tranchee",
+  "points_sauvegarde": 2,
+  "boutique": {
+    "stock": [
+      "objet.petit_soin",
+      "objet.petite_magie",
+      "objet.reveil"
+    ]
+  },
+  "groupes": [],
+  "groupes_statut": "a_concevoir",
+  "secret": {
+    "perso": "perso.blanchard",
+    "description": "Blanchard est mis KO, puis un équipier le relève.",
+    "conditions": [
+      {
+        "compteur": "ko_subis",
+        "operateur": "sup_egal",
+        "perso": "perso.blanchard",
+        "valeur": 1
+      },
+      {
+        "compteur": "reanimations_recues",
+        "operateur": "sup_egal",
+        "perso": "perso.blanchard",
+        "valeur": 1
+      }
+    ],
+    "moment_verification": "fin_boss",
+    "progres": [
+      {
+        "evenement": "reanimation_recue",
+        "perso": "perso.blanchard"
+      }
+    ],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.blanchard_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  }
+}

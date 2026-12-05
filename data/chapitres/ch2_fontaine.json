@@ -1,0 +1,55 @@
+{
+  "id": "chapitre.ch2_fontaine",
+  "ordre": 2,
+  "groupe": "fixe",
+  "enneagramme": 2,
+  "recrue": "perso.barbe_bleue",
+  "lieu": "texte.lieu.ch2_fontaine",
+  "piece": "texte.piece.ch2_fontaine",
+  "boss": "ennemi.boss_fontaine",
+  "probleme_ville": "La fontaine coule sans arrêt et inonde la place. La mairie a construit la fontaine autour de la fuite.",
+  "interet_maire": "Il est ami avec les assurances.",
+  "theorie_pnj_peau_verte": "« Il boit l'eau de la fontaine. Regardez les statues : elles sont vertes aussi. »",
+  "carte": "cartes/ch2_fontaine.txt",
+  "musique": "musique.ch2_fontaine",
+  "points_sauvegarde": 2,
+  "boutique": {
+    "stock": [
+      "objet.petit_soin",
+      "objet.petite_magie",
+      "objet.reveil"
+    ]
+  },
+  "groupes": [],
+  "groupes_statut": "a_concevoir",
+  "secret": {
+    "perso": "perso.barbe_bleue",
+    "description": "Barbe-Bleue ne soigne personne. Un équipier le soigne.",
+    "conditions": [
+      {
+        "compteur": "soins_lances",
+        "operateur": "egal",
+        "perso": "perso.barbe_bleue",
+        "valeur": 0
+      },
+      {
+        "compteur": "soins_recus",
+        "operateur": "sup_egal",
+        "perso": "perso.barbe_bleue",
+        "valeur": 1
+      }
+    ],
+    "moment_verification": "fin_boss",
+    "progres": [
+      {
+        "evenement": "soin_recu",
+        "perso": "perso.barbe_bleue"
+      }
+    ],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.barbe_bleue_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  }
+}

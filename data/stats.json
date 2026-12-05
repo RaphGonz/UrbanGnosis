@@ -1,0 +1,88 @@
+{
+  "stats": [
+    {
+      "id": "stat.pv_max",
+      "nom": "texte.stat.pv_max",
+      "definition": "Points de vie maximum.",
+      "type": "entier",
+      "min": 1,
+      "max": 9999,
+      "croit_avec_mondes": true
+    },
+    {
+      "id": "stat.pt_max",
+      "nom": "texte.stat.pt_max",
+      "definition": "Points de tech maximum. Les techs les dépensent.",
+      "type": "entier",
+      "min": 0,
+      "max": 999,
+      "croit_avec_mondes": true
+    },
+    {
+      "id": "stat.attaque",
+      "nom": "texte.stat.attaque",
+      "definition": "Force des attaques normales et des techs de contact.",
+      "type": "entier",
+      "min": 1,
+      "max": 255,
+      "croit_avec_mondes": true
+    },
+    {
+      "id": "stat.magie",
+      "nom": "texte.stat.magie",
+      "definition": "Force des techs élémentaires et des soins.",
+      "type": "entier",
+      "min": 1,
+      "max": 255,
+      "croit_avec_mondes": true
+    },
+    {
+      "id": "stat.defense",
+      "nom": "texte.stat.defense",
+      "definition": "Réduit tous les dégâts reçus.",
+      "type": "entier",
+      "min": 0,
+      "max": 255,
+      "croit_avec_mondes": true
+    },
+    {
+      "id": "stat.vitesse",
+      "nom": "texte.stat.vitesse",
+      "definition": "Vitesse de remplissage de la jauge ATB.",
+      "type": "entier",
+      "min": 1,
+      "max": 16,
+      "croit_avec_mondes": false
+    }
+  ],
+  "stats_secondaires": [
+    {
+      "id": "stat.soins_recus",
+      "nom": "texte.stat.soins_recus",
+      "definition": "Bonus en % sur les soins reçus.",
+      "type": "pourcentage",
+      "base": 0
+    },
+    {
+      "id": "stat.degats_contact",
+      "nom": "texte.stat.degats_contact",
+      "definition": "Bonus en % sur les attaques de contact.",
+      "type": "pourcentage",
+      "base": 0
+    },
+    {
+      "id": "stat.degats_type_choisi",
+      "nom": "texte.stat.degats_type_choisi",
+      "definition": "Bonus en % sur les attaques du type choisi (Rosie).",
+      "type": "pourcentage",
+      "base": 0
+    },
+    {
+      "id": "stat.duree_accelere_donne",
+      "nom": "texte.stat.duree_accelere_donne",
+      "definition": "Tours en plus sur le statut Accéléré donné.",
+      "type": "pourcentage",
+      "base": 0
+    }
+  ]
+}

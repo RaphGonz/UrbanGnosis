@@ -1,0 +1,53 @@
+{
+  "id": "chapitre.ch1_centrale",
+  "ordre": 1,
+  "groupe": "fixe",
+  "enneagramme": 4,
+  "recrue": "perso.violette",
+  "lieu": "texte.lieu.ch1_centrale",
+  "piece": "texte.piece.ch1_centrale",
+  "boss": "ennemi.boss_centrale",
+  "probleme_ville": "Il est bloqué dans le réseau de chaleur. Une moitié de la ville gèle et l'autre moitié brûle.",
+  "interet_maire": "Il augmente les prix du chauffage et de la climatisation.",
+  "theorie_pnj_peau_verte": "« C'est une engelure. Ou un coup de chaud. Dans ce quartier, on ne sait jamais. »",
+  "carte": "cartes/ch1_centrale.txt",
+  "musique": "musique.ch1_centrale",
+  "points_sauvegarde": 2,
+  "boutique": {
+    "stock": [
+      "objet.petit_soin",
+      "objet.petite_magie",
+      "objet.reveil"
+    ]
+  },
+  "groupes": [],
+  "groupes_statut": "a_concevoir",
+  "secret": {
+    "perso": "perso.violette",
+    "description": "Violette utilise autant d'attaques calorifiques que frigorifiques.",
+    "conditions": [
+      {
+        "compteur": "techs_lancees_element",
+        "operateur": "egal",
+        "perso": "perso.violette",
+        "compteur_b": "techs_lancees_element",
+        "perso_b": "perso.violette",
+        "element": "element.thermique_chaud",
+        "element_b": "element.thermique_froid"
+      }
+    ],
+    "moment_verification": "fin_boss",
+    "progres": [
+      {
+        "evenement": "tech_lancee",
+        "perso": "perso.violette",
+        "quand": "rapproche_egalite"
+      }
+    ],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.violette_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  }
+}

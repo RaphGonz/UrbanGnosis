@@ -1,0 +1,105 @@
+{
+  "note": "bat = l'attaque de cet élément fait x1,5 sur une cible de ce type. Même type = x0,5. Multimodal (Rosie) prend le type de la dernière attaque reçue. Thermique (froid) et Thermique (chaud) = les 2 modes de Violette ; les deux battent Travaux et sont faibles au Gaz.",
+  "elements": [
+    {
+      "id": "element.foudre",
+      "nom": "texte.element.foudre",
+      "couleur_nfp98332": "rouge",
+      "icone": "eclair",
+      "bat": [
+        "element.travaux",
+        "element.gaz"
+      ]
+    },
+    {
+      "id": "element.eau",
+      "nom": "texte.element.eau",
+      "couleur_nfp98332": "bleu",
+      "icone": "goutte",
+      "bat": [
+        "element.foudre",
+        "element.chimie"
+      ]
+    },
+    {
+      "id": "element.fibre",
+      "nom": "texte.element.fibre",
+      "couleur_nfp98332": "vert",
+      "icone": "cable_brin_de_fibre",
+      "bat": []
+    },
+    {
+      "id": "element.thermique_froid",
+      "nom": "texte.element.thermique_froid",
+      "couleur_nfp98332": "violet + damier bleu",
+      "icone": "flocon",
+      "bat": [
+        "element.travaux"
+      ]
+    },
+    {
+      "id": "element.thermique_chaud",
+      "nom": "texte.element.thermique_chaud",
+      "couleur_nfp98332": "violet + damier orange",
+      "icone": "thermometre",
+      "bat": [
+        "element.travaux"
+      ]
+    },
+    {
+      "id": "element.chimie",
+      "nom": "texte.element.chimie",
+      "couleur_nfp98332": "orange",
+      "icone": "distillateur",
+      "bat": [
+        "element.travaux"
+      ]
+    },
+    {
+      "id": "element.gaz",
+      "nom": "texte.element.gaz",
+      "couleur_nfp98332": "jaune",
+      "icone": "flamme",
+      "bat": [
+        "element.travaux",
+        "element.thermique_froid",
+        "element.thermique_chaud"
+      ]
+    },
+    {
+      "id": "element.multimodal",
+      "nom": "texte.element.multimodal",
+      "couleur_nfp98332": "rose",
+      "icone": "etoile",
+      "bat": []
+    },
+    {
+      "id": "element.travaux",
+      "nom": "texte.element.travaux",
+      "couleur_nfp98332": "blanc",
+      "icone": "lame_scie_circulaire",
+      "bat": [
+        "element.boue",
+        "element.eau",
+        "element.fibre"
+      ]
+    },
+    {
+      "id": "element.boue",
+      "nom": "texte.element.boue",
+      "couleur_nfp98332": "marron",
+      "icone": "flaque",
+      "bat": [
+        "element.eau",
+        "element.foudre"
+      ]
+    },
+    {
+      "id": "element.neutre",
+      "nom": "texte.element.neutre",
+      "couleur_nfp98332": "gris",
+      "icone": "rond",
+      "bat": []
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "degats": {
+    "k_defense": 50,
+    "variance_min": 0.9,
+    "variance_max": 1.1,
+    "critique_chance": 0.05,
+    "critique_multi": 1.5,
+    "degats_min": 1
+  },
+  "elements": {
+    "multi_avantage": 1.5,
+    "multi_meme_type": 0.5,
+    "multi_neutre": 1.0,
+    "bonus_jauge_faiblesse": 25
+  },
+  "zones": {
+    "multi_par_cible": 0.7
+  },
+  "soin": {
+    "formule": "puissance x magie, sans defense"
+  },
+  "atb": {
+    "jauge_max": 100,
+    "gain_par_vitesse_par_seconde": 5,
+    "depart_par_vitesse": 3,
+    "depart_aleatoire_max": 20,
+    "mode_attente_pause_sous_menu": true
+  },
+  "croissance": {
+    "equipe_par_monde": 0.25,
+    "ennemis_par_monde": 0.2
+  },
+  "rangs_techs": [
+    {
+      "rang": 1,
+      "puissance": 1.5,
+      "cout_pt": 3,
+      "obtenu": "debut_prologue"
+    },
+    {
+      "rang": 2,
+      "puissance": 1.5,
+      "cout_pt": 3,
+      "obtenu": "fin_prologue"
+    },
+    {
+      "rang": 3,
+      "puissance": 1.8,
+      "cout_pt": 5,
+      "obtenu": "mondes_finis_1"
+    },
+    {
+      "rang": 4,
+      "puissance": 1.8,
+      "cout_pt": 5,
+      "obtenu": "mondes_finis_2"
+    },
+    {
+      "rang": 5,
+      "puissance": 2.2,
+      "cout_pt": 7,
+      "obtenu": "mondes_finis_3"
+    },
+    {
+      "rang": 6,
+      "puissance": 2.2,
+      "cout_pt": 7,
+      "obtenu": "mondes_finis_4"
+    },
+    {
+      "rang": 7,
+      "puissance": 2.6,
+      "cout_pt": 10,
+      "obtenu": "mondes_finis_5"
+    },
+    {
+      "rang": 8,
+      "puissance": 3.0,
+      "cout_pt": 12,
+      "obtenu": "mondes_finis_7"
+    }
+  ],
+  "deblocages": {
+    "triples_mondes_finis": 6,
+    "hotel_de_ville_mondes_finis": 6
+  },
+  "equipe": {
+    "prologue": 1,
+    "chapitre_1": 2,
+    "a_partir_chapitre_2": 3,
+    "finale": 3
+  },
+  "boss": {
+    "pv_selon_taille_equipe": "pv x (heros / 3)",
+    "seuil_phase_2": 0.5
+  },
+  "inventaire": {
+    "max_par_objet": 9
+  },
+  "defaite": {
+    "reprise": "debut_du_combat",
+    "perte": "aucune",
+    "sms_aide_apres_defaites": 3,
+    "mode_stagiaire_apres_defaites": 5,
+    "mode_stagiaire_multi_degats_recus": 0.75
+  },
+  "monde": {
+    "combats_fixes_min": 5,
+    "combats_fixes_max": 6,
+    "points_sauvegarde": 2,
+    "ennemis_reapparaissent": false,
+    "prologue_ennemis_max_par_combat": 2
+  },
+  "rythme_cibles": {
+    "normal": {
+      "tours_par_heros": [
+        3,
+        4
+      ],
+      "duree_s": [
+        25,
+        40
+      ],
+      "pv_perdus": [
+        0.15,
+        0.25
+      ]
+    },
+    "boss": {
+      "tours_par_heros": [
+        10,
+        14
+      ],
+      "duree_s": [
+        120,
+        180
+      ],
+      "pv_perdus": [
+        0.5,
+        0.7
+      ]
+    }
+  }
+}

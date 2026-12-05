@@ -1,0 +1,285 @@
+{
+  "note": "Événements émis par le moteur de règles -> retours. Priorité : 10 = le plus important. Valeurs à tester.",
+  "regles": {
+    "reponse_entree_max_ms": 16,
+    "transition_max_ms": 300,
+    "fin_combat_vers_carte_max_ms": 500,
+    "tech_premiere_fois_max_ms": 2000,
+    "tech_ensuite_max_ms": 1000,
+    "vitesses_combat": [
+      1,
+      2
+    ],
+    "curseur_memorise": true,
+    "fuite_maintien_ms": 1000,
+    "fuite_boss": false,
+    "texte_passable_par_ligne": true,
+    "pause_partout": true,
+    "hitstop_ms": {
+      "base": 60,
+      "par_ratio_degats": 140,
+      "min": 60,
+      "max": 200,
+      "bonus_critique": 50
+    },
+    "hitstop_tremblement": {
+      "cible": "fort",
+      "attaquant": "faible",
+      "convergence": "grand_vers_petit"
+    }
+  },
+  "hierarchie_sons": [
+    "ko_allie",
+    "defaite",
+    "boss_vaincu",
+    "tech_apprise",
+    "critique",
+    "faiblesse_touchee",
+    "coup_boss",
+    "degats_infliges",
+    "statut_applique",
+    "billets_gagnes",
+    "menu",
+    "ambiance"
+  ],
+  "retours": [
+    {
+      "evenement": "menu_curseur",
+      "canaux": [
+        "son",
+        "visuel"
+      ],
+      "duree_ms": 16,
+      "priorite": 1,
+      "passable": false,
+      "son": "tic"
+    },
+    {
+      "evenement": "action_refusee",
+      "canaux": [
+        "visuel",
+        "son",
+        "texte"
+      ],
+      "duree_ms": 150,
+      "priorite": 3,
+      "passable": false,
+      "visuel": "menu_tremble",
+      "texte": "texte.ui.pas_assez_pt"
+    },
+    {
+      "evenement": "apercu_action",
+      "canaux": [
+        "visuel"
+      ],
+      "duree_ms": 0,
+      "priorite": 2,
+      "passable": false,
+      "montre": [
+        "zone_au_sol",
+        "cout_pt",
+        "faiblesse_connue"
+      ]
+    },
+    {
+      "evenement": "attaque_debut",
+      "canaux": [
+        "visuel"
+      ],
+      "duree_ms": 150,
+      "priorite": 3,
+      "passable": false,
+      "visuel": "saut_anticipation"
+    },
+    {
+      "evenement": "degats_infliges",
+      "canaux": [
+        "arret_image",
+        "visuel",
+        "son",
+        "chiffre"
+      ],
+      "duree_ms": 600,
+      "priorite": 5,
+      "passable": false,
+      "visuel": "flash_1_image",
+      "chiffre_ms": 600
+    },
+    {
+      "evenement": "critique",
+      "canaux": [
+        "arret_image",
+        "camera",
+        "chiffre",
+        "son"
+      ],
+      "duree_ms": 600,
+      "priorite": 7,
+      "passable": false,
+      "chiffre_taille": 1.5,
+      "camera": "secousse_legere"
+    },
+    {
+      "evenement": "faiblesse_touchee",
+      "canaux": [
+        "texte",
+        "son"
+      ],
+      "duree_ms": 500,
+      "priorite": 7,
+      "passable": false,
+      "texte": "texte.ui.faible",
+      "couleur": "element"
+    },
+    {
+      "evenement": "resistance",
+      "canaux": [
+        "chiffre",
+        "texte",
+        "son"
+      ],
+      "duree_ms": 400,
+      "priorite": 4,
+      "passable": false,
+      "chiffre_couleur": "gris",
+      "texte": "texte.ui.resiste"
+    },
+    {
+      "evenement": "barre_pv_change",
+      "canaux": [
+        "visuel"
+      ],
+      "duree_ms": 400,
+      "priorite": 2,
+      "passable": false,
+      "visuel": "perte_immediate_puis_trainee"
+    },
+    {
+      "evenement": "statut_applique",
+      "canaux": [
+        "visuel",
+        "son"
+      ],
+      "duree_ms": 300,
+      "priorite": 4,
+      "passable": false,
+      "visuel": "icone_et_teinte"
+    },
+    {
+      "evenement": "ennemi_ko",
+      "canaux": [
+        "arret_image",
+        "visuel"
+      ],
+      "duree_ms": 400,
+      "priorite": 5,
+      "passable": false,
+      "arret_ms": 120,
+      "visuel": "clignote_billets_sautent"
+    },
+    {
+      "evenement": "ko_allie",
+      "canaux": [
+        "arret_image",
+        "visuel",
+        "son"
+      ],
+      "duree_ms": 500,
+      "priorite": 10,
+      "passable": false,
+      "arret_ms": 150,
+      "visuel": "flash"
+    },
+    {
+      "evenement": "attaque_preparee",
+      "canaux": [
+        "texte",
+        "visuel",
+        "son"
+      ],
+      "duree_ms": 800,
+      "priorite": 8,
+      "passable": false,
+      "quand": "un_tour_avant",
+      "visuel": "aura"
+    },
+    {
+      "evenement": "boss_vaincu",
+      "canaux": [
+        "arret_image",
+        "visuel",
+        "son"
+      ],
+      "duree_ms": 1500,
+      "priorite": 9,
+      "passable": false,
+      "arret_ms": 400,
+      "visuel": "explosion_eclair_feu_fumee"
+    },
+    {
+      "evenement": "combat_victoire",
+      "canaux": [
+        "chiffre",
+        "son"
+      ],
+      "duree_ms": 1000,
+      "priorite": 3,
+      "passable": true,
+      "sans_fanfare": true
+    },
+    {
+      "evenement": "piece_et_tech",
+      "canaux": [
+        "scene"
+      ],
+      "duree_ms": 4000,
+      "priorite": 9,
+      "passable": true,
+      "note": "Une seule scène : boss vaincu -> pièce -> nouvelle tech."
+    },
+    {
+      "evenement": "defaite",
+      "canaux": [
+        "visuel",
+        "son"
+      ],
+      "duree_ms": 1000,
+      "priorite": 10,
+      "passable": false,
+      "choix_defaut": "reessayer",
+      "reprise_max_ms": 2000
+    },
+    {
+      "evenement": "sms_recu",
+      "canaux": [
+        "son",
+        "vibration",
+        "visuel"
+      ],
+      "duree_ms": 600,
+      "priorite": 4,
+      "passable": true
+    },
+    {
+      "evenement": "replique_perso",
+      "canaux": [
+        "texte"
+      ],
+      "duree_ms": 1500,
+      "priorite": 3,
+      "passable": true,
+      "note": "Répliques de combat (normal / progrès / sain)."
+    },
+    {
+      "evenement": "billets_gagnes",
+      "canaux": [
+        "chiffre",
+        "son"
+      ],
+      "duree_ms": 500,
+      "priorite": 2,
+      "passable": false,
+      "comparaison_reelle": true
+    }
+  ]
+}

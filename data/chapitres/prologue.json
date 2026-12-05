@@ -1,0 +1,23 @@
+{
+  "id": "chapitre.prologue",
+  "ordre": 0,
+  "groupe": "prologue",
+  "enneagramme": 1,
+  "recrue": "perso.red",
+  "lieu": "texte.lieu.prologue",
+  "piece": "texte.piece.prologue",
+  "boss": "ennemi.boss_poste_source",
+  "probleme_ville": "Elle sert de transformateur. Le quartier a des coupures chaque jour à la même heure.",
+  "interet_maire": null,
+  "theorie_pnj_peau_verte": "« Il a touché un fil de terre. Le vert et jaune, ça déteint. »",
+  "carte": "cartes/prologue.txt",
+  "musique": "musique.prologue",
+  "points_sauvegarde": 1,
+  "boutique": null,
+  "groupes": [
+    "groupe.prologue_1",
+    "groupe.prologue_2",
+    "groupe.prologue_3"
+  ],
+  "groupes_statut": null
+}

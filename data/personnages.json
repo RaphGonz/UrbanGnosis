@@ -1,0 +1,480 @@
+{
+  "note": "stats_monde_0 = base de Red x multiplicateur, arrondi. Le passif 'sain' s'active quand le secret du perso est réussi.",
+  "base_reference": {
+    "stat.pv_max": 120,
+    "stat.pt_max": 30,
+    "stat.attaque": 12,
+    "stat.magie": 12,
+    "stat.defense": 10,
+    "stat.vitesse": 10
+  },
+  "personnages": [
+    {
+      "id": "perso.red",
+      "nom": "texte.perso.red.nom",
+      "couleur_nfp98332": "rouge",
+      "element": "element.foudre",
+      "enneagramme": 1,
+      "role": "DPS burst / choc",
+      "en_un_mot": "réglementaire",
+      "multiplicateurs": {
+        "stat.pv_max": 1,
+        "stat.pt_max": 1,
+        "stat.attaque": 1,
+        "stat.magie": 1,
+        "stat.defense": 1,
+        "stat.vitesse": 1
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 120,
+        "stat.pt_max": 30,
+        "stat.attaque": 12,
+        "stat.magie": 12,
+        "stat.defense": 10,
+        "stat.vitesse": 10
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« Si je fais tout dans les règles, j'aurai enfin ma place ici. »",
+        "defaut": "Rigidité. Colère rentrée. Il corrige tout le monde.",
+        "motivation": "Il suit les consignes du contact à la lettre. Pour sauver la Terre, il doit désobéir (les 8 secrets).",
+        "integration_vers": "perso.rosie",
+        "doit_accepter": "Sortir des règles avec joie."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/red.json",
+      "passif_sain": {
+        "id": "passif.red_sain",
+        "nom": "texte.passif.red_sain",
+        "description": "Ses techs ignorent les arrêtés municipaux du Maire.",
+        "effets": [
+          {
+            "type": "ignorer_regles_combat",
+            "source": "arrete_municipal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "perso.violette",
+      "nom": "texte.perso.violette.nom",
+      "couleur_nfp98332": "violet",
+      "element": "element.thermique_froid",
+      "enneagramme": 4,
+      "role": "Élémentaliste thermique",
+      "en_un_mot": "chaud ou froid",
+      "multiplicateurs": {
+        "stat.pv_max": 0.8,
+        "stat.pt_max": 1.2,
+        "stat.attaque": 0.7,
+        "stat.magie": 1.4,
+        "stat.defense": 0.8,
+        "stat.vitesse": 1.0
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 96,
+        "stat.pt_max": 36,
+        "stat.attaque": 8,
+        "stat.magie": 17,
+        "stat.defense": 8,
+        "stat.vitesse": 10
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« Il me manque une chose que tous les autres ont. »",
+        "defaut": "Envie. Humeur chaude ou froide. Il se dit incompris.",
+        "motivation": "Il est jaloux du héros, qui est plus différent que lui. Ensuite, il s'attache à lui.",
+        "integration_vers": "perso.red",
+        "doit_accepter": "Faire le travail avec méthode, sans saute d'humeur."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/violette.json",
+      "passif_sain": {
+        "id": "passif.violette_sain",
+        "nom": "texte.passif.violette_sain",
+        "description": "Changer de mode rend +50 de jauge ATB.",
+        "effets": [
+          {
+            "type": "declencher",
+            "evenement": "type_change",
+            "effets": [
+              {
+                "type": "ressource",
+                "ressource": "jauge_atb",
+                "valeur": 50
+              }
+            ]
+          }
+        ]
+      },
+      "modes": [
+        "element.thermique_froid",
+        "element.thermique_chaud"
+      ]
+    },
+    {
+      "id": "perso.barbe_bleue",
+      "nom": "texte.perso.barbe_bleue.nom",
+      "couleur_nfp98332": "bleu",
+      "element": "element.eau",
+      "enneagramme": 2,
+      "role": "Soigneur / purificateur",
+      "en_un_mot": "soigne tout le monde",
+      "multiplicateurs": {
+        "stat.pv_max": 1.1,
+        "stat.pt_max": 1.3,
+        "stat.attaque": 0.6,
+        "stat.magie": 1.3,
+        "stat.defense": 1.0,
+        "stat.vitesse": 0.9
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 132,
+        "stat.pt_max": 39,
+        "stat.attaque": 7,
+        "stat.magie": 16,
+        "stat.defense": 10,
+        "stat.vitesse": 9
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« On m'aime seulement quand on a besoin de moi. »",
+        "defaut": "Il aide sans que l'on demande. Il ne demande jamais d'aide.",
+        "motivation": "Il rejoint l'équipe parce que le héros « a besoin de lui ». Il apprend à recevoir.",
+        "integration_vers": "perso.violette",
+        "doit_accepter": "Avoir des besoins et recevoir de l'aide."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/barbe_bleue.json",
+      "passif_sain": {
+        "id": "passif.barbe_bleue_sain",
+        "nom": "texte.passif.barbe_bleue_sain",
+        "description": "Les soins qu'il reçoit valent +25 %.",
+        "effets": [
+          {
+            "type": "modifier_stat",
+            "stat": "stat.soins_recus",
+            "mode": "pourcent",
+            "valeur": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "perso.blanchard",
+      "nom": "texte.perso.blanchard.nom",
+      "couleur_nfp98332": "blanc",
+      "element": "element.travaux",
+      "enneagramme": 8,
+      "role": "Architecte de terrain / cutter",
+      "en_un_mot": "un mur",
+      "multiplicateurs": {
+        "stat.pv_max": 1.3,
+        "stat.pt_max": 0.8,
+        "stat.attaque": 1.1,
+        "stat.magie": 0.6,
+        "stat.defense": 1.6,
+        "stat.vitesse": 0.6
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 156,
+        "stat.pt_max": 24,
+        "stat.attaque": 13,
+        "stat.magie": 7,
+        "stat.defense": 16,
+        "stat.vitesse": 6
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« Si je montre une faiblesse, on m'écrase. »",
+        "defaut": "Domination. Excès. Il construit des murs partout.",
+        "motivation": "Il protège son quartier contre le Maire. Il accepte de laisser tomber un mur.",
+        "integration_vers": "perso.barbe_bleue",
+        "doit_accepter": "Tomber, et laisser un autre le relever."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/blanchard.json",
+      "passif_sain": {
+        "id": "passif.blanchard_sain",
+        "nom": "texte.passif.blanchard_sain",
+        "description": "Une fois par combat, il se relève d'un KO avec 1 PV.",
+        "effets": [
+          {
+            "type": "declencher",
+            "evenement": "ko_subi",
+            "une_fois_par_combat": true,
+            "effets": [
+              {
+                "type": "retirer_statut",
+                "statut": "statut.ko"
+              },
+              {
+                "type": "ressource",
+                "ressource": "pv",
+                "valeur": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "perso.le_roux",
+      "nom": "texte.perso.le_roux.nom",
+      "couleur_nfp98332": "orange",
+      "element": "element.chimie",
+      "enneagramme": 5,
+      "role": "Débuffeur / alchimiste",
+      "en_un_mot": "en combinaison",
+      "multiplicateurs": {
+        "stat.pv_max": 1.0,
+        "stat.pt_max": 1.1,
+        "stat.attaque": 0.7,
+        "stat.magie": 1.1,
+        "stat.defense": 1.2,
+        "stat.vitesse": 0.8
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 120,
+        "stat.pt_max": 33,
+        "stat.attaque": 8,
+        "stat.magie": 13,
+        "stat.defense": 12,
+        "stat.vitesse": 8
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« Le monde me vide. Je dois tout comprendre seul avant d'agir. »",
+        "defaut": "Il garde son temps et son savoir pour lui. Il reste dans sa combinaison.",
+        "motivation": "Il veut étudier le vaisseau et le héros comme des échantillons. Il apprend à partager.",
+        "integration_vers": "perso.blanchard",
+        "doit_accepter": "Agir avant de tout savoir. Aller au contact."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/le_roux.json",
+      "passif_sain": {
+        "id": "passif.le_roux_sain",
+        "nom": "texte.passif.le_roux_sain",
+        "description": "Ses attaques de contact font +30 % de dégâts.",
+        "effets": [
+          {
+            "type": "modifier_stat",
+            "stat": "stat.degats_contact",
+            "mode": "pourcent",
+            "valeur": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "perso.rosie",
+      "nom": "texte.perso.rosie.nom",
+      "couleur_nfp98332": "rose",
+      "element": "element.multimodal",
+      "enneagramme": 7,
+      "role": "Stratège / maître du chaos",
+      "en_un_mot": "jamais pareil",
+      "multiplicateurs": {
+        "stat.pv_max": 1.0,
+        "stat.pt_max": 1.3,
+        "stat.attaque": 1.0,
+        "stat.magie": 1.0,
+        "stat.defense": 1.0,
+        "stat.vitesse": 1.2
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 120,
+        "stat.pt_max": 39,
+        "stat.attaque": 12,
+        "stat.magie": 12,
+        "stat.defense": 10,
+        "stat.vitesse": 12
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« Si je m'arrête, la douleur me rattrape. »",
+        "defaut": "Fuite en avant. Il commence tout et ne finit rien.",
+        "motivation": "Le vaisseau est la sortie parfaite. Il apprend à rester.",
+        "integration_vers": "perso.le_roux",
+        "doit_accepter": "Rester le même. Tenir une seule chose."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/rosie.json",
+      "passif_sain": {
+        "id": "passif.rosie_sain",
+        "nom": "texte.passif.rosie_sain",
+        "description": "Elle choisit son type au début du combat. Ses attaques de ce type font +20 %.",
+        "effets": [
+          {
+            "type": "modifier_stat",
+            "stat": "stat.degats_type_choisi",
+            "mode": "pourcent",
+            "valeur": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "perso.olivier",
+      "nom": "texte.perso.olivier.nom",
+      "couleur_nfp98332": "vert",
+      "element": "element.fibre",
+      "enneagramme": 3,
+      "role": "Support / vitesse",
+      "en_un_mot": "va trop vite",
+      "multiplicateurs": {
+        "stat.pv_max": 0.7,
+        "stat.pt_max": 1.0,
+        "stat.attaque": 0.8,
+        "stat.magie": 1.0,
+        "stat.defense": 0.7,
+        "stat.vitesse": 1.5
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 84,
+        "stat.pt_max": 30,
+        "stat.attaque": 10,
+        "stat.magie": 12,
+        "stat.defense": 7,
+        "stat.vitesse": 15
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« Je vaux mon nombre de raccordements. »",
+        "defaut": "Vanité. Il bâcle pour aller vite. Il ment sur ses résultats.",
+        "motivation": "Le vaisseau est le plus gros chantier de son CV. Il apprend à finir un travail que personne ne voit.",
+        "integration_vers": "perso.jaunathan",
+        "doit_accepter": "Défaire son propre travail pour le bien des autres."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/olivier.json",
+      "passif_sain": {
+        "id": "passif.olivier_sain",
+        "nom": "texte.passif.olivier_sain",
+        "description": "Le statut Accéléré qu'il donne dure 2 tours de plus.",
+        "effets": [
+          {
+            "type": "modifier_stat",
+            "stat": "stat.duree_accelere_donne",
+            "mode": "plat",
+            "valeur": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "perso.jaunathan",
+      "nom": "texte.perso.jaunathan.nom",
+      "couleur_nfp98332": "jaune",
+      "element": "element.gaz",
+      "enneagramme": 6,
+      "role": "DPS explosif / risque-tout",
+      "en_un_mot": "tout pète",
+      "multiplicateurs": {
+        "stat.pv_max": 0.9,
+        "stat.pt_max": 0.9,
+        "stat.attaque": 1.6,
+        "stat.magie": 1.3,
+        "stat.defense": 0.5,
+        "stat.vitesse": 1.1
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 108,
+        "stat.pt_max": 27,
+        "stat.attaque": 19,
+        "stat.magie": 16,
+        "stat.defense": 5,
+        "stat.vitesse": 11
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« Je ne peux me fier ni au monde, ni à moi. »",
+        "defaut": "La peur le rend téméraire. Il soupçonne tout le monde. Il teste la loyauté.",
+        "motivation": "Il cherche un chef fiable. Il est le premier à douter du contact des SMS.",
+        "integration_vers": "perso.brunehilde",
+        "doit_accepter": "Rester calme. Faire confiance."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/jaunathan.json",
+      "passif_sain": {
+        "id": "passif.jaunathan_sain",
+        "nom": "texte.passif.jaunathan_sain",
+        "description": "Immunisé contre Acouphène et contre ses propres dégâts d'explosion.",
+        "effets": [
+          {
+            "type": "immunite",
+            "statuts": [
+              "statut.acouphene"
+            ],
+            "auto_degats": true
+          }
+        ]
+      },
+      "auto_degats_techs_explosives_pourcent": 10
+    },
+    {
+      "id": "perso.brunehilde",
+      "nom": "texte.perso.brunehilde.nom",
+      "couleur_nfp98332": "marron",
+      "element": "element.boue",
+      "enneagramme": 9,
+      "role": "DPS sur la durée / corrompeur",
+      "en_un_mot": "lente mais ça monte",
+      "multiplicateurs": {
+        "stat.pv_max": 1.2,
+        "stat.pt_max": 1.0,
+        "stat.attaque": 0.9,
+        "stat.magie": 1.1,
+        "stat.defense": 1.0,
+        "stat.vitesse": 0.8
+      },
+      "stats_monde_0": {
+        "stat.pv_max": 144,
+        "stat.pt_max": 30,
+        "stat.attaque": 11,
+        "stat.magie": 13,
+        "stat.defense": 10,
+        "stat.vitesse": 8
+      },
+      "personnalite": {
+        "mensonge_sur_soi": "« Ma présence ne change rien, alors je ne dérange pas. »",
+        "defaut": "Inertie. Il dit oui à tout. Rancune silencieuse.",
+        "motivation": "Il suit le groupe par confort. Il dit le premier « non » de sa vie.",
+        "integration_vers": "perso.olivier",
+        "doit_accepter": "Ne plus suivre le courant. Vouloir une chose."
+      },
+      "techs": [
+        "competence.attaque"
+      ],
+      "techs_a_concevoir": 8,
+      "dialogues": "dialogues/brunehilde.json",
+      "passif_sain": {
+        "id": "passif.brunehilde_sain",
+        "nom": "texte.passif.brunehilde_sain",
+        "description": "Le premier statut négatif reçu dans chaque combat est refusé.",
+        "effets": [
+          {
+            "type": "immunite",
+            "premier_statut_negatif_par_combat": true
+          }
+        ]
+      }
+    }
+  ]
+}

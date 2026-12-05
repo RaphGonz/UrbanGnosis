@@ -1,0 +1,46 @@
+{
+  "id": "chapitre.libre_datacenter",
+  "ordre": null,
+  "groupe": "libre",
+  "enneagramme": 3,
+  "recrue": "perso.olivier",
+  "lieu": "texte.lieu.libre_datacenter",
+  "piece": "texte.piece.libre_datacenter",
+  "boss": "ennemi.boss_datacenter",
+  "probleme_ville": "Elle donne à la ville un débit internet très élevé. Elle envoie aussi les SMS du contact.",
+  "interet_maire": "C'est lui qui regarde tout cela sans arrêt.",
+  "theorie_pnj_peau_verte": "« C'est un filtre. Ma nièce a le même sur ses photos. »",
+  "carte": "cartes/libre_datacenter.txt",
+  "musique": "musique.libre_datacenter",
+  "points_sauvegarde": 2,
+  "boutique": {
+    "stock": [
+      "objet.petit_soin",
+      "objet.petite_magie",
+      "objet.reveil"
+    ]
+  },
+  "groupes": [],
+  "groupes_statut": "a_concevoir",
+  "secret": {
+    "perso": "perso.olivier",
+    "description": "Le joueur débranche tous les câbles cachés de la carte.",
+    "conditions": [
+      {
+        "compteur": "cables_debranches",
+        "operateur": "egal_total_carte"
+      }
+    ],
+    "moment_verification": "fin_boss",
+    "progres": [
+      {
+        "evenement": "cable_debranche"
+      }
+    ],
+    "si_reussi": {
+      "perso_devient": "sain",
+      "passif": "passif.olivier_sain"
+    },
+    "si_echoue": "rien_n_est_annonce"
+  }
+}

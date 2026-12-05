@@ -1,0 +1,30 @@
+{
+  "groupes": [
+    {
+      "id": "groupe.prologue_1",
+      "chapitre": "chapitre.prologue",
+      "ennemis": [
+        "ennemi.prologue_commun"
+      ],
+      "enseigne": "attaque"
+    },
+    {
+      "id": "groupe.prologue_2",
+      "chapitre": "chapitre.prologue",
+      "ennemis": [
+        "ennemi.prologue_commun"
+      ],
+      "enseigne": "tech"
+    },
+    {
+      "id": "groupe.prologue_3",
+      "chapitre": "chapitre.prologue",
+      "ennemis": [
+        "ennemi.prologue_commun",
+        "ennemi.prologue_rapide"
+      ],
+      "enseigne": "potion",
+      "soin_apres": true
+    }
+  ]
+}

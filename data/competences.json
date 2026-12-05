@@ -1,0 +1,52 @@
+{
+  "note": "Les 72 techs simples, 36 doubles et 28 triples sont à concevoir ensemble. Une tech prend la puissance et le coût de son rang (balance.json) sauf surcharge.",
+  "competences": [
+    {
+      "id": "competence.attaque",
+      "nom": "texte.competence.attaque",
+      "categorie": "simple",
+      "rang": 0,
+      "cout": {
+        "pt": 0
+      },
+      "ciblage": "ennemi",
+      "zone": "cible",
+      "tags": [
+        "contact"
+      ],
+      "effets": [
+        {
+          "type": "degats",
+          "puissance": 1.0,
+          "stat": "stat.attaque",
+          "element": "element.neutre"
+        }
+      ]
+    },
+    {
+      "id": "competence.exemple_choc",
+      "nom": "texte.competence.exemple_choc",
+      "categorie": "simple",
+      "rang": 1,
+      "ciblage": "ennemi",
+      "zone": "cible",
+      "tags": [
+        "exemple"
+      ],
+      "statut": "a_concevoir",
+      "note": "Exemple de format seulement. Ne pas utiliser en jeu.",
+      "effets": [
+        {
+          "type": "degats",
+          "stat": "stat.magie",
+          "element": "element.foudre"
+        },
+        {
+          "type": "appliquer_statut",
+          "statut": "statut.paralyse",
+          "chance": 20
+        }
+      ]
+    }
+  ]
+}

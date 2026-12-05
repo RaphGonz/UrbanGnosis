@@ -1,0 +1,37 @@
+{
+  "perso": "spam",
+  "note": "SMS de Spam. 'indice_secret' : ironique, jamais une consigne claire.",
+  "sms": [
+    {
+      "id": "sms.ch2.indice_1",
+      "chapitre": "chapitre.ch2_fontaine",
+      "type": "indice_secret",
+      "declencheur": {
+        "evenement": "combat_fin",
+        "numero": 2
+      },
+      "texte": "texte.sms.ch2.indice_1"
+    },
+    {
+      "id": "sms.ch2.indice_2",
+      "chapitre": "chapitre.ch2_fontaine",
+      "type": "indice_secret",
+      "declencheur": {
+        "evenement": "soin_lance",
+        "perso": "perso.barbe_bleue",
+        "numero": 3
+      },
+      "texte": "texte.sms.ch2.indice_2"
+    },
+    {
+      "id": "sms.aide.defaites",
+      "chapitre": null,
+      "type": "aide",
+      "declencheur": {
+        "evenement": "defaite",
+        "meme_combat": 3
+      },
+      "texte": "texte.sms.aide.defaites"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "note": "Un tour = un tour de la cible (sa jauge pleine). Les primitives 'bloquer_*' et 'cible_aleatoire' sont des règles de statut, pas des effets de tech.",
+  "statuts": [
+    {
+      "id": "statut.poison",
+      "nom": "texte.statut.poison",
+      "duree_tours": 3,
+      "cumul": "rafraichir",
+      "cumul_max": 1,
+      "moment": "debut_tour",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pv",
+          "pourcent_max": -6
+        }
+      ],
+      "negatif": true
+    },
+    {
+      "id": "statut.brulure",
+      "nom": "texte.statut.brulure",
+      "duree_tours": 3,
+      "cumul": "cumuler",
+      "cumul_max": 3,
+      "moment": "debut_tour",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pv",
+          "pourcent_max": -4
+        }
+      ],
+      "negatif": true
+    },
+    {
+      "id": "statut.embourbe",
+      "nom": "texte.statut.embourbe",
+      "duree_tours": 4,
+      "cumul": "cumuler",
+      "cumul_max": 5,
+      "moment": "debut_tour",
+      "effets": [
+        {
+          "type": "ressource",
+          "ressource": "pv",
+          "pourcent_max": -3,
+          "par_cumul": true
+        },
+        {
+          "type": "modifier_stat",
+          "stat": "stat.vitesse",
+          "mode": "pourcent",
+          "valeur": -10,
+          "par_cumul": true
+        }
+      ],
+      "negatif": true,
+      "note": "Par cumul : -3 % PV max par tour et vitesse -10 %. A 5 cumuls : -15 % PV par tour et vitesse x0,5."
+    },
+    {
+      "id": "statut.gele",
+      "nom": "texte.statut.gele",
+      "duree_tours": 2,
+      "cumul": "rafraichir",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "modifier_stat",
+          "stat": "stat.vitesse",
+          "mode": "multi",
+          "valeur": 0.5
+        }
+      ],
+      "negatif": true
+    },
+    {
+      "id": "statut.paralyse",
+      "nom": "texte.statut.paralyse",
+      "duree_tours": 1,
+      "cumul": "ignorer",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "bloquer_action"
+        }
+      ],
+      "negatif": true,
+      "immunite_apres_tours": 2
+    },
+    {
+      "id": "statut.acouphene",
+      "nom": "texte.statut.acouphene",
+      "duree_tours": 3,
+      "cumul": "rafraichir",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "cible_aleatoire",
+          "chance": 35,
+          "inclut_allies": true
+        }
+      ],
+      "negatif": true
+    },
+    {
+      "id": "statut.muet",
+      "nom": "texte.statut.muet",
+      "duree_tours": 3,
+      "cumul": "rafraichir",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "bloquer_tags",
+          "tags": [
+            "double",
+            "triple",
+            "speciale_ennemi"
+          ]
+        }
+      ],
+      "negatif": true
+    },
+    {
+      "id": "statut.fragile",
+      "nom": "texte.statut.fragile",
+      "duree_tours": 3,
+      "cumul": "rafraichir",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "modifier_stat",
+          "stat": "stat.defense",
+          "mode": "multi",
+          "valeur": 0.5
+        }
+      ],
+      "negatif": true
+    },
+    {
+      "id": "statut.protege",
+      "nom": "texte.statut.protege",
+      "duree_tours": 3,
+      "cumul": "rafraichir",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "modifier_stat",
+          "stat": "stat.defense",
+          "mode": "multi",
+          "valeur": 1.5
+        }
+      ],
+      "negatif": false
+    },
+    {
+      "id": "statut.accelere",
+      "nom": "texte.statut.accelere",
+      "duree_tours": 3,
+      "cumul": "rafraichir",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "modifier_stat",
+          "stat": "stat.vitesse",
+          "mode": "multi",
+          "valeur": 1.5
+        }
+      ],
+      "negatif": false
+    },
+    {
+      "id": "statut.ignore",
+      "nom": "texte.statut.ignore",
+      "duree_tours": 3,
+      "cumul": "rafraichir",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "bloquer_changement_type"
+        }
+      ],
+      "negatif": false
+    },
+    {
+      "id": "statut.ko",
+      "nom": "texte.statut.ko",
+      "duree_tours": 0,
+      "cumul": "ignorer",
+      "cumul_max": 1,
+      "moment": "permanent",
+      "effets": [
+        {
+          "type": "bloquer_action"
+        }
+      ],
+      "negatif": true,
+      "note": "Durée 0 = jusqu'à un réveil ou la fin du combat."
+    }
+  ]
+}
