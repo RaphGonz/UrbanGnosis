@@ -43,13 +43,17 @@ Le joueur finit les 5 mondes fixes, puis au moins 1 monde libre, pour ouvrir l'H
 
 ### 2.2 Boucle principale
 ```
-choisir l'équipe -> explorer le monde -> combats fixes (billets) -> distributeur (potions)
-   -> point de sauvegarde (soin complet) -> boss -> pièce + tech pour toute l'équipe -> carrefour
+hub : discuter, recruter les partenaires, choisir le chapitre
+   -> explorer le monde -> combats fixes (billets) -> distributeur (potions)
+   -> point de sauvegarde (soin complet) -> boss -> pièce + tech pour toute l'équipe -> retour au hub
 ```
+**Hub.** La transition entre deux chapitres se fait dans une scène à part, le hub. On y parle aux persos déjà recrutés et on choisit le ou les partenaires du chapitre suivant (voir §2.3), puis on choisit le chapitre au carrefour.
+
+**Sur la carte**, l'équipe suit le protagoniste à la queue leu leu.
 En parallèle, le joueur peut réussir le secret de la recrue. Il ne le voit pas comme une quête.
 
 ### 2.3 Équipe
-Prologue : Red seul (tutoriel). Chapitre 1 : 2 héros. Ensuite : 3 héros (Red + 1 recrue choisie + la recrue du monde). Finale : Red + 2 recrues. Pas de changement d'équipe pendant un combat.
+Prologue : Red seul (tutoriel). Chapitre 1 : 2 héros. Ensuite : 3 héros (Red + 1 recrue choisie + la recrue du monde). Finale : Red + 2 recrues. Pas de changement d'équipe pendant un combat. Les partenaires se choisissent au hub ; la recrue du monde rejoint l'équipe en cours de route (marqueur `recrue` sur la carte).
 
 ### 2.4 Ordre d'un tour (ATB)
 1. Les jauges avancent (en mode attente, elles s'arrêtent quand un sous-menu est ouvert).
@@ -365,7 +369,7 @@ Patterns écartés : héritage par type de contenu (`class Slime extends Ennemi`
 2. Moteur de règles pur + simulateur headless : un combat complet sans graphisme.
 3. Un combat jouable à l'écran : 1 perso, 2 ennemis, 3 techs, avec les retours de `feedback.json`.
 4. Progression (mondes finis, techs, secrets, état sain) + sauvegarde.
-5. Carte, carrefour et mondes.
+5. Carte, hub (carrefour et recrutement) et mondes.
 6. Contenu : uniquement des fichiers JSON.
 7. Ressenti et équilibrage avec le rapport du simulateur.
 

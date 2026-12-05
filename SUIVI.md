@@ -68,6 +68,7 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 ---
 
 ## J2 – J6 — Code complet
+*Code J3–J6 écrit le 5 décembre 2026 : voir NIGHT_REPORT.md. Le hub (scène entre deux chapitres) et l'équipe à la queue leu leu sont faits.*
 
 **But :** après J6, ajouter un chapitre demande seulement des fichiers JSON, des images et des sons.
 
@@ -103,66 +104,66 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 
 ### J3 — Moteur de règles et simulateur
 
-- [ ] (CC) Moteur pur (GDScript `RefCounted`) : il ne connaît ni Node, ni scène, ni son
-- [ ] (CC) Stats, croissance par mondes finis, modificateurs (ordre unique du GDD)
-- [ ] (CC) Formules : dégâts, critique, éléments, zone, soin
-- [ ] (CC) Table des types, avec les 2 modes de Violette et le type changeant de Rosie
-- [ ] (CC) Jauge ATB, modes actif et attente, ordre d'un tour (9 étapes du GDD)
-- [ ] (CC) Commandes (même format pour le joueur et pour l'IA)
-- [ ] (CC) Résolveur d'effets à primitives
-- [ ] (CC) 12 statuts (durée, cumul, immunité)
-- [ ] (CC) Techs simples, doubles et triples, déblocage par mondes finis
-- [ ] (CC) Passifs de l'état sain
-- [ ] (CC) IA ennemie : comportements pondérés avec conditions
-- [ ] (CC) Boss : phases, attaques annoncées un tour avant, charge (secret de Jaunathan)
-- [ ] (CC) Arrêtés municipaux : une règle de combat change pendant N tours
-- [ ] (CC) Compteurs des secrets, mis à jour à chaque tour
-- [ ] (CC) Aléatoire injecté avec une graine
-- [ ] (CC) Simulateur headless : 1 000 combats, rapport (victoires, tours, durée, PV perdus)
+- [x] (CC) Moteur pur (GDScript `RefCounted`) : il ne connaît ni Node, ni scène, ni son
+- [x] (CC) Stats, croissance par mondes finis, modificateurs (ordre unique du GDD)
+- [x] (CC) Formules : dégâts, critique, éléments, zone, soin
+- [x] (CC) Table des types, avec les 2 modes de Violette et le type changeant de Rosie
+- [x] (CC) Jauge ATB, modes actif et attente, ordre d'un tour (9 étapes du GDD)
+- [x] (CC) Commandes (même format pour le joueur et pour l'IA)
+- [x] (CC) Résolveur d'effets à primitives
+- [x] (CC) 12 statuts (durée, cumul, immunité)
+- [x] (CC) Techs simples, doubles et triples, déblocage par mondes finis
+- [x] (CC) Passifs de l'état sain
+- [x] (CC) IA ennemie : comportements pondérés avec conditions
+- [x] (CC) Boss : phases, attaques annoncées un tour avant, charge (secret de Jaunathan)
+- [x] (CC) Arrêtés municipaux : une règle de combat change pendant N tours
+- [x] (CC) Compteurs des secrets, mis à jour à chaque tour
+- [x] (CC) Aléatoire injecté avec une graine
+- [x] (CC) Simulateur headless : 1 000 combats, rapport (victoires, tours, durée, PV perdus)
 - [ ] (V) Lancer le simulateur sur le combat de test. Lire le rapport.
 
 ### J4 — Combat à l'écran
 
-- [ ] (CC) Combat sur la carte sans transition, positions fixes
-- [ ] (CC) Menus : Attaque, Tech, Objet ; aperçu de la zone, du coût et de la faiblesse connue
-- [ ] (CC) Jauges ATB et barres de PV (ennemis sans chiffres)
-- [ ] (CC) Tous les retours de `feedback.json` : arrêt sur image, chiffres, secousses, textes, priorités des sons
-- [ ] (CC) Effets visuels par le code : 1 effet par défaut pour chaque élément × chaque forme de zone
-- [ ] (CC) Animations simples par le code : saut d'attaque, recul, clignotement, KO
-- [ ] (CC) Répliques de combat (normal, progrès, sain)
-- [ ] (CC) Défaite : réessayer tout de suite ; SMS de faiblesse après 3 défaites ; mode stagiaire après 5
-- [ ] (CC) Vitesse ×1 / ×2, curseur mémorisé, fuite par maintien (pas contre un boss)
-- [ ] (CC) Scène « boss vaincu → pièce → nouvelle tech » (4 s)
+- [x] (CC) Combat sur la carte sans transition, positions fixes
+- [x] (CC) Menus : Attaque, Tech, Objet ; aperçu de la zone, du coût et de la faiblesse connue
+- [x] (CC) Jauges ATB et barres de PV (ennemis sans chiffres)
+- [x] (CC) Tous les retours de `feedback.json` : arrêt sur image, chiffres, secousses, textes, priorités des sons
+- [x] (CC) Effets visuels par le code : 1 effet par défaut pour chaque élément × chaque forme de zone
+- [x] (CC) Animations simples par le code : saut d'attaque, recul, clignotement, KO
+- [x] (CC) Répliques de combat (normal, progrès, sain)
+- [x] (CC) Défaite : réessayer tout de suite ; SMS de faiblesse après 3 défaites ; mode stagiaire après 5
+- [x] (CC) Vitesse ×1 / ×2, curseur mémorisé, fuite par maintien (pas contre un boss)
+- [x] (CC) Scène « boss vaincu → pièce → nouvelle tech » (4 s)
 - [ ] (V) Jouer 3 combats de test. Écrire la liste des défauts de ressenti.
 
 ### J5 — Monde, histoire et progression
 
-- [ ] (CC) Lecture des cartes, déplacement, collisions, caméra, équipe qui suit Red
-- [ ] (CC) Ennemis visibles sur la carte, combats fixes qui ne reviennent pas
-- [ ] (CC) Objets de carte génériques : porte, coffre, PNJ, distributeur, point de sauvegarde (soin complet), objet à activer, embranchement
-- [ ] (CC) Compteurs de carte pour les secrets : câbles débranchés (Datacenter), chemins faciles pris (Égouts)
-- [ ] (CC) Dialogues et scènes lus dans les données
-- [ ] (CC) Téléphone : SMS de Spam, dernier SMS visible à l'écran
-- [ ] (CC) Carrefour : 5 mondes fixes dans l'ordre, puis 3 mondes libres ; finale ouverte à 6 mondes finis
-- [ ] (CC) Sélection d'équipe avant un chapitre (Red + 1 recrue), recrue du chapitre ajoutée en cours de route
-- [ ] (CC) Progression : mondes finis, croissance, 1 tech par monde, triples à 6 mondes
-- [ ] (CC) Secrets et état sain : dialogues sains, passif actif
-- [ ] (CC) Inventaire (9 par objet), billets, distributeur avec stock par chapitre
-- [ ] (CC) Sauvegarde versionnée (IDs et valeurs seulement)
+- [x] (CC) Lecture des cartes, déplacement, collisions, caméra, équipe qui suit Red
+- [x] (CC) Ennemis visibles sur la carte, combats fixes qui ne reviennent pas
+- [x] (CC) Objets de carte génériques : porte, coffre, PNJ, distributeur, point de sauvegarde (soin complet), objet à activer, embranchement
+- [x] (CC) Compteurs de carte pour les secrets : câbles débranchés (Datacenter), chemins faciles pris (Égouts)
+- [x] (CC) Dialogues et scènes lus dans les données
+- [x] (CC) Téléphone : SMS de Spam, dernier SMS visible à l'écran
+- [x] (CC) Carrefour : 5 mondes fixes dans l'ordre, puis 3 mondes libres ; finale ouverte à 6 mondes finis (dans le hub)
+- [x] (CC) Sélection d'équipe avant un chapitre (Red + 1 recrue), recrue du chapitre ajoutée en cours de route (au hub : discuter et recruter)
+- [x] (CC) Progression : mondes finis, croissance, 1 tech par monde, triples à 6 mondes
+- [x] (CC) Secrets et état sain : dialogues sains, passif actif
+- [x] (CC) Inventaire (9 par objet), billets, distributeur avec stock par chapitre
+- [x] (CC) Sauvegarde versionnée (IDs et valeurs seulement)
 - [ ] (V) Jouer le chapitre de test du carrefour au boss.
 
 ### J6 — Fins, menus, audio, outils
 
-- [ ] (CC) 3 fins lues dans les données (pièces, persos sains)
-- [ ] (CC) Structure de la finale : équipe de 3, 3 phases du Maire, arrêtés
-- [ ] (CC) Écran titre, menu pause, options (volume, vitesse ATB, mode attente, touches, manette)
-- [ ] (CC) Bestiaire automatique (faiblesse montrée après le premier coup)
-- [ ] (CC) Gestionnaire audio : musique par chapitre, boucles, hiérarchie des sons
-- [ ] (CC) Pipeline sprite : script réduction → palette fixe → grille → planche → fichier d'animation
-- [ ] (CC) Pipeline musique : script de coupe en boucle et de réglage du volume
-- [ ] (CC) Outils de debug : aller à un chapitre, donner des pièces, rendre un perso sain, gagner un combat
-- [ ] (CC) Export Windows qui marche
-- [ ] (CC) Contenu de test complet en JSON : 1 chapitre, 3 ennemis, 1 boss, 1 secret, 1 recrue, avec des carrés de couleur
+- [x] (CC) 3 fins lues dans les données (pièces, persos sains)
+- [x] (CC) Structure de la finale : équipe de 3, 3 phases du Maire, arrêtés
+- [x] (CC) Écran titre, menu pause, options (volume, vitesse ATB, mode attente, touches, manette)
+- [x] (CC) Bestiaire automatique (faiblesse montrée après le premier coup)
+- [x] (CC) Gestionnaire audio : musique par chapitre, boucles, hiérarchie des sons
+- [x] (CC) Pipeline sprite : script réduction → palette fixe → grille → planche → fichier d'animation
+- [x] (CC) Pipeline musique : script de coupe en boucle et de réglage du volume
+- [x] (CC) Outils de debug : aller à un chapitre, donner des pièces, rendre un perso sain, gagner un combat
+- [x] (CC) Export Windows qui marche
+- [x] (CC) Contenu de test complet en JSON : 1 chapitre, 3 ennemis, 1 boss, 1 secret, 1 recrue, avec des carrés de couleur
 - [ ] (V) **Jalon A :** jouer le chapitre de test en entier. Atteindre les 3 fins avec les outils de debug.
 - [ ] (V) **Le code est gelé.** Écrire la date ici : ____
 

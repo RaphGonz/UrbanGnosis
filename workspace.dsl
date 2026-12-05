@@ -117,7 +117,8 @@ workspace "Urban Gnosis" "Architecture data-driven. Source de vérité : data/. 
             }
 
             presentation = container "Présentation" "Scènes, interface, animations, sons. Écoute le bus ; envoie des Commandes." "Godot 4, GDScript" {
-            carte = component "Scènes de carte" "Déplacement, collisions, caméra, équipe qui suit, PNJ, coffres, câbles, embranchements." "Godot"
+            carte = component "Scènes de carte" "Déplacement, collisions, caméra, équipe qui suit à la queue leu leu, PNJ, coffres, câbles, embranchements, zones de dialogue." "Godot"
+            hub = component "Hub" "Scène entre deux chapitres : discuter, recruter les partenaires, choisir le chapitre (carrefour)." "Godot"
             scene_combat = component "Scène de combat" "Combat sur la carte sans transition, positions fixes, menus Attaque / Tech / Objet." "Godot"
             interface = component "Interface" "Menus, aperçu des actions, jauges, téléphone (dernier SMS = objectif), bestiaire." "Godot"
             retours = component "Système de retours" "Lit feedback.json : relie chaque événement à ses retours." "Godot" {
@@ -169,6 +170,8 @@ workspace "Urban Gnosis" "Architecture data-driven. Source de vérité : data/. 
         // Relations — contexte
         joueur -> scene_combat "Joue"
         joueur -> carte "Explore"
+        joueur -> hub "Recrute et choisit le chapitre"
+        hub -> progression "Commence un chapitre avec l'équipe choisie"
         createur -> ia_image "Envoie ses dessins"
         createur -> suno "Envoie ses mélodies"
         createur -> claude_code "Donne la tâche de la nuit"

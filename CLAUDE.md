@@ -20,12 +20,12 @@ Documents : `GDD.md` (le jeu), `workspace.dsl` (l'architecture), `data/` (la sou
 
 ```
 data/        contenu (JSON)          schemas/   un schéma par table
-cartes/      cartes Godot (*.tscn)   outils/    validateur, simulateurs, pipelines
+cartes/      cartes Godot (*.tscn), dont hub.tscn   outils/    validateur, simulateur, pipelines, générateurs
 src/donnees/      registre : chargement, vérification, accès par ID
 src/regles/       PUR : formules, stats, combat, effets, ia, progression, secrets, economie, bus, rng
 src/etat/         état de partie, sauvegarde versionnée
-src/presentation/ scènes Godot, interface, retours, vfx, audio, dialogues
-tests/            tests GUT, sans écran
+src/presentation/ autoloads (Donnees, Options, Controles, Audio, Interface, Jeu, Menus), carte, combat, interface
+tests/            tests GUT du moteur ; tests/fumee/ test du jeu complet
 ```
 
 Dépendances : `presentation → regles → donnees`. Jamais l'inverse. Les autoloads Godot sont seulement dans `presentation/`. Le moteur reçoit le registre et l'aléatoire par injection.
@@ -35,10 +35,16 @@ Noms de fichiers en français : `chapitres/*.json` (et non `chapters/`), `regist
 ## Commandes
 
 ```
-sh outils/lancer_tests.sh                               # validateur + import + tests ; code 1 si erreur
-python3 outils/valider_donnees.py                       # schémas + références ; code 1 si erreur
-godot --headless -s addons/gut/gut_cmdln.gd -gexit      # tests
-godot --headless -s outils/simuler_combat.gd -- 1000    # simulation (à écrire à J6)
+sh outils/lancer_tests.sh                               # TOUT : données, scripts, tests GUT, test de fumée ; code 1 si erreur
+python3 outils/valider_donnees.py                       # schémas + références + cartes .tscn ; code 1 si erreur
+godot --headless -s addons/gut/gut_cmdln.gd -gexit      # tests du moteur
+godot --headless -s outils/simuler_combat.gd -- 1000    # simulation (--chapitre <id>, --mondes <n>)
+godot --headless res://tests/fumee/test_fumee.tscn      # jeu complet sans écran : hub → chapitre de test → boss → hub
+godot res://tests/fumee/captures.tscn -- <dossier>      # captures d'écran (fenêtre)
+godot --headless --export-release "Windows" build/UrbanGnosis.exe
+```
+Scripts qui utilisent les autoloads (Jeu, Interface…) : les lancer comme scène (`godot --headless res://….tscn`), pas avec `-s`.
+```
 ```
 
 Godot 4.7.2 : commande `godot` (lanceur dans `Desktop/GODOT`, ajouté au PATH utilisateur). GUT 9.7.1 dans `addons/gut/`, config `.gutconfig.json`.
