@@ -9,3 +9,12 @@
 ## 5 décembre 2026 — Livraison d'un chapitre
 - Le format de livraison doit être précis : dossier `entrees/<chapitre>/` copié depuis `entrees/_modele/`, un fichier texte par type de contenu, images et sons rangés par dossier.
 - Constat : `pipeline_sprite.py` n'a qu'une animation `marche` (une direction). `SUIVI.md` J8 demande la marche en 4 directions.
+
+## 5 décembre 2026 — Sprites et portraits
+- Raphael : il faut beaucoup plus de poses que prévu (debout ×4 directions, marche, course, attaque, techs offensive / rayon / effet, surprise, sommeil, joie, victoire, défaite…). Portraits HD des persos en dialogue, à gauche ou à droite (comme Fire Emblem), avec beaucoup d'émotions.
+- Recherche (videogamesprites.net, Crono) : environ 90 sprites animés par perso jouable (590 pour 7 persos). Seulement 3 directions dessinées : face, côté gauche, dos. Le côté droit est le côté gauche retourné.
+  - Déplacement : debout, marche, course (×3 directions).
+  - Expressions (scènes) : hocher la tête, secouer la tête, tête basse, réfléchir (×3) ; rire, choqué, cligner, yeux mi-clos (×2) ; clin d'œil.
+  - Gestes (scènes) : bras droit, bras gauche, bras levés (face, dos), à genoux (×3), assis, dort assis, boit, dort, cas uniques de l'histoire.
+  - Combat : prêt (3 images ×3), garde (×3), attaque (×3), lévitation (×3), sort (×3), coup reçu (×3), KO, victoire.
+  - Carte du monde : petite version (×3 + marche).
