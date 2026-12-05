@@ -191,11 +191,6 @@
        "texte": "Boss : la batterie (JSON, IA, 2 phases)"
       },
       {
-       "id": "prologue.donnees.8_techs_simples_de_red_foudre",
-       "qui": "claude",
-       "texte": "8 techs simples de Red (Foudre)"
-      },
-      {
        "id": "prologue.donnees.distributeur_et_coffres_du_prologue",
        "qui": "claude",
        "texte": "Distributeur et coffres du prologue"
@@ -386,14 +381,10 @@
        "texte": "Personnage Violette (stats, 2 modes, passif « Sang-froid »)"
       },
       {
-       "id": "ch1_centrale.donnees.8_techs_simples_de_violette",
-       "qui": "claude",
-       "texte": "8 techs simples de Violette"
-      },
-      {
        "id": "ch1_centrale.donnees.double_red_violette",
-       "qui": "claude",
-       "texte": "Double : Red + Violette"
+       "qui": "toi",
+       "texte": "Définir la tech double : Red + Violette",
+       "ou": "entrees/ch1_centrale/techs.txt"
       },
       {
        "id": "ch1_centrale.donnees.secret_compteurs_techs_chaud_techs_froid",
@@ -585,24 +576,22 @@
        "texte": "Personnage Barbe-Bleue (passif « Savoir recevoir »)"
       },
       {
-       "id": "ch2_fontaine.donnees.8_techs_simples_de_barbe_bleue",
-       "qui": "claude",
-       "texte": "8 techs simples de Barbe-Bleue"
-      },
-      {
        "id": "ch2_fontaine.donnees.double_red_barbe_bleue",
-       "qui": "claude",
-       "texte": "Double : Red + Barbe-Bleue"
+       "qui": "toi",
+       "texte": "Définir la tech double : Red + Barbe-Bleue",
+       "ou": "entrees/ch2_fontaine/techs.txt"
       },
       {
        "id": "ch2_fontaine.donnees.double_violette_barbe_bleue",
-       "qui": "claude",
-       "texte": "Double : Violette + Barbe-Bleue"
+       "qui": "toi",
+       "texte": "Définir la tech double : Violette + Barbe-Bleue",
+       "ou": "entrees/ch2_fontaine/techs.txt"
       },
       {
        "id": "ch2_fontaine.donnees.triple_red_violette_barbe_bleue",
-       "qui": "claude",
-       "texte": "Triple : Red + Violette + Barbe-Bleue"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Violette + Barbe-Bleue",
+       "ou": "entrees/ch2_fontaine/techs.txt"
       },
       {
        "id": "ch2_fontaine.donnees.secret_soins_lances_par_barbe_bleue_0_soins_recus_",
@@ -794,34 +783,34 @@
        "texte": "Personnage Blanchard (passif « Se relever »)"
       },
       {
-       "id": "ch3_tranchee.donnees.8_techs_simples_de_blanchard",
-       "qui": "claude",
-       "texte": "8 techs simples de Blanchard"
-      },
-      {
        "id": "ch3_tranchee.donnees.double_red_blanchard",
-       "qui": "claude",
-       "texte": "Double : Red + Blanchard"
+       "qui": "toi",
+       "texte": "Définir la tech double : Red + Blanchard",
+       "ou": "entrees/ch3_tranchee/techs.txt"
       },
       {
        "id": "ch3_tranchee.donnees.double_violette_blanchard",
-       "qui": "claude",
-       "texte": "Double : Violette + Blanchard"
+       "qui": "toi",
+       "texte": "Définir la tech double : Violette + Blanchard",
+       "ou": "entrees/ch3_tranchee/techs.txt"
       },
       {
        "id": "ch3_tranchee.donnees.double_barbe_bleue_blanchard",
-       "qui": "claude",
-       "texte": "Double : Barbe-Bleue + Blanchard"
+       "qui": "toi",
+       "texte": "Définir la tech double : Barbe-Bleue + Blanchard",
+       "ou": "entrees/ch3_tranchee/techs.txt"
       },
       {
        "id": "ch3_tranchee.donnees.triple_red_violette_blanchard",
-       "qui": "claude",
-       "texte": "Triple : Red + Violette + Blanchard"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Violette + Blanchard",
+       "ou": "entrees/ch3_tranchee/techs.txt"
       },
       {
        "id": "ch3_tranchee.donnees.triple_red_barbe_bleue_blanchard",
-       "qui": "claude",
-       "texte": "Triple : Red + Barbe-Bleue + Blanchard"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Barbe-Bleue + Blanchard",
+       "ou": "entrees/ch3_tranchee/techs.txt"
       },
       {
        "id": "ch3_tranchee.donnees.secret_ko_de_blanchard_1_reanimations_de_blanchard",
@@ -1013,44 +1002,46 @@
        "texte": "Personnage Le Roux (passif « Au contact »)"
       },
       {
-       "id": "ch4_bassin.donnees.8_techs_simples_de_le_roux_dont_analyse",
-       "qui": "claude",
-       "texte": "8 techs simples de Le Roux (dont Analyse)"
-      },
-      {
        "id": "ch4_bassin.donnees.double_red_le_roux",
-       "qui": "claude",
-       "texte": "Double : Red + Le Roux"
+       "qui": "toi",
+       "texte": "Définir la tech double : Red + Le Roux",
+       "ou": "entrees/ch4_bassin/techs.txt"
       },
       {
        "id": "ch4_bassin.donnees.double_violette_le_roux",
-       "qui": "claude",
-       "texte": "Double : Violette + Le Roux"
+       "qui": "toi",
+       "texte": "Définir la tech double : Violette + Le Roux",
+       "ou": "entrees/ch4_bassin/techs.txt"
       },
       {
        "id": "ch4_bassin.donnees.double_barbe_bleue_le_roux",
-       "qui": "claude",
-       "texte": "Double : Barbe-Bleue + Le Roux"
+       "qui": "toi",
+       "texte": "Définir la tech double : Barbe-Bleue + Le Roux",
+       "ou": "entrees/ch4_bassin/techs.txt"
       },
       {
        "id": "ch4_bassin.donnees.double_blanchard_le_roux",
-       "qui": "claude",
-       "texte": "Double : Blanchard + Le Roux"
+       "qui": "toi",
+       "texte": "Définir la tech double : Blanchard + Le Roux",
+       "ou": "entrees/ch4_bassin/techs.txt"
       },
       {
        "id": "ch4_bassin.donnees.triple_red_violette_le_roux",
-       "qui": "claude",
-       "texte": "Triple : Red + Violette + Le Roux"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Violette + Le Roux",
+       "ou": "entrees/ch4_bassin/techs.txt"
       },
       {
        "id": "ch4_bassin.donnees.triple_red_barbe_bleue_le_roux",
-       "qui": "claude",
-       "texte": "Triple : Red + Barbe-Bleue + Le Roux"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Barbe-Bleue + Le Roux",
+       "ou": "entrees/ch4_bassin/techs.txt"
       },
       {
        "id": "ch4_bassin.donnees.triple_red_blanchard_le_roux",
-       "qui": "claude",
-       "texte": "Triple : Red + Blanchard + Le Roux"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Blanchard + Le Roux",
+       "ou": "entrees/ch4_bassin/techs.txt"
       },
       {
        "id": "ch4_bassin.donnees.secret_analyses_0_dernier_coup_le_roux_au_contact_",
@@ -1242,54 +1233,58 @@
        "texte": "Personnage Rosie (type changeant, passif « Tenir une chose »)"
       },
       {
-       "id": "ch5_bureaux.donnees.8_techs_simples_de_rosie_1_par_autre_element",
-       "qui": "claude",
-       "texte": "8 techs simples de Rosie (1 par autre élément)"
-      },
-      {
        "id": "ch5_bureaux.donnees.double_red_rosie",
-       "qui": "claude",
-       "texte": "Double : Red + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech double : Red + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.double_violette_rosie",
-       "qui": "claude",
-       "texte": "Double : Violette + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech double : Violette + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.double_barbe_bleue_rosie",
-       "qui": "claude",
-       "texte": "Double : Barbe-Bleue + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech double : Barbe-Bleue + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.double_blanchard_rosie",
-       "qui": "claude",
-       "texte": "Double : Blanchard + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech double : Blanchard + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.double_le_roux_rosie",
-       "qui": "claude",
-       "texte": "Double : Le Roux + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech double : Le Roux + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.triple_red_violette_rosie",
-       "qui": "claude",
-       "texte": "Triple : Red + Violette + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Violette + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.triple_red_barbe_bleue_rosie",
-       "qui": "claude",
-       "texte": "Triple : Red + Barbe-Bleue + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Barbe-Bleue + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.triple_red_blanchard_rosie",
-       "qui": "claude",
-       "texte": "Triple : Red + Blanchard + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Blanchard + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.triple_red_le_roux_rosie",
-       "qui": "claude",
-       "texte": "Triple : Red + Le Roux + Rosie"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Le Roux + Rosie",
+       "ou": "entrees/ch5_bureaux/techs.txt"
       },
       {
        "id": "ch5_bureaux.donnees.secret_changements_de_type_de_rosie_0_stock_de_pot",
@@ -1481,64 +1476,70 @@
        "texte": "Personnage Olivier (passif « Travail fini »)"
       },
       {
-       "id": "libre_datacenter.donnees.8_techs_simples_d_olivier",
-       "qui": "claude",
-       "texte": "8 techs simples d'Olivier"
-      },
-      {
        "id": "libre_datacenter.donnees.double_red_olivier",
-       "qui": "claude",
-       "texte": "Double : Red + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech double : Red + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.double_violette_olivier",
-       "qui": "claude",
-       "texte": "Double : Violette + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech double : Violette + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.double_barbe_bleue_olivier",
-       "qui": "claude",
-       "texte": "Double : Barbe-Bleue + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech double : Barbe-Bleue + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.double_blanchard_olivier",
-       "qui": "claude",
-       "texte": "Double : Blanchard + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech double : Blanchard + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.double_le_roux_olivier",
-       "qui": "claude",
-       "texte": "Double : Le Roux + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech double : Le Roux + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.double_rosie_olivier",
-       "qui": "claude",
-       "texte": "Double : Rosie + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech double : Rosie + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.triple_red_violette_olivier",
-       "qui": "claude",
-       "texte": "Triple : Red + Violette + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Violette + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.triple_red_barbe_bleue_olivier",
-       "qui": "claude",
-       "texte": "Triple : Red + Barbe-Bleue + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Barbe-Bleue + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.triple_red_blanchard_olivier",
-       "qui": "claude",
-       "texte": "Triple : Red + Blanchard + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Blanchard + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.triple_red_le_roux_olivier",
-       "qui": "claude",
-       "texte": "Triple : Red + Le Roux + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Le Roux + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.triple_red_rosie_olivier",
-       "qui": "claude",
-       "texte": "Triple : Red + Rosie + Olivier"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Rosie + Olivier",
+       "ou": "entrees/libre_datacenter/techs.txt"
       },
       {
        "id": "libre_datacenter.donnees.secret_cables_debranches_total_de_la_carte",
@@ -1741,74 +1742,82 @@
        "texte": "Personnage Jaunathan (techs explosives à 10 % des PV, passif « Calme »)"
       },
       {
-       "id": "libre_detente_gaz.donnees.8_techs_simples_de_jaunathan",
-       "qui": "claude",
-       "texte": "8 techs simples de Jaunathan"
-      },
-      {
        "id": "libre_detente_gaz.donnees.double_red_jaunathan",
-       "qui": "claude",
-       "texte": "Double : Red + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech double : Red + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.double_violette_jaunathan",
-       "qui": "claude",
-       "texte": "Double : Violette + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech double : Violette + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.double_barbe_bleue_jaunathan",
-       "qui": "claude",
-       "texte": "Double : Barbe-Bleue + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech double : Barbe-Bleue + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.double_blanchard_jaunathan",
-       "qui": "claude",
-       "texte": "Double : Blanchard + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech double : Blanchard + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.double_le_roux_jaunathan",
-       "qui": "claude",
-       "texte": "Double : Le Roux + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech double : Le Roux + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.double_rosie_jaunathan",
-       "qui": "claude",
-       "texte": "Double : Rosie + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech double : Rosie + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.double_olivier_jaunathan",
-       "qui": "claude",
-       "texte": "Double : Olivier + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech double : Olivier + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.triple_red_violette_jaunathan",
-       "qui": "claude",
-       "texte": "Triple : Red + Violette + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Violette + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.triple_red_barbe_bleue_jaunathan",
-       "qui": "claude",
-       "texte": "Triple : Red + Barbe-Bleue + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Barbe-Bleue + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.triple_red_blanchard_jaunathan",
-       "qui": "claude",
-       "texte": "Triple : Red + Blanchard + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Blanchard + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.triple_red_le_roux_jaunathan",
-       "qui": "claude",
-       "texte": "Triple : Red + Le Roux + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Le Roux + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.triple_red_rosie_jaunathan",
-       "qui": "claude",
-       "texte": "Triple : Red + Rosie + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Rosie + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.triple_red_olivier_jaunathan",
-       "qui": "claude",
-       "texte": "Triple : Red + Olivier + Jaunathan"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Olivier + Jaunathan",
+       "ou": "entrees/libre_detente_gaz/techs.txt"
       },
       {
        "id": "libre_detente_gaz.donnees.secret_actions_pendant_la_charge_0",
@@ -2000,84 +2009,94 @@
        "texte": "Personnage Brunehilde (passif « Dire non »)"
       },
       {
-       "id": "libre_egouts.donnees.8_techs_simples_de_brunehilde",
-       "qui": "claude",
-       "texte": "8 techs simples de Brunehilde"
-      },
-      {
        "id": "libre_egouts.donnees.double_red_brunehilde",
-       "qui": "claude",
-       "texte": "Double : Red + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech double : Red + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.double_violette_brunehilde",
-       "qui": "claude",
-       "texte": "Double : Violette + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech double : Violette + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.double_barbe_bleue_brunehilde",
-       "qui": "claude",
-       "texte": "Double : Barbe-Bleue + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech double : Barbe-Bleue + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.double_blanchard_brunehilde",
-       "qui": "claude",
-       "texte": "Double : Blanchard + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech double : Blanchard + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.double_le_roux_brunehilde",
-       "qui": "claude",
-       "texte": "Double : Le Roux + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech double : Le Roux + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.double_rosie_brunehilde",
-       "qui": "claude",
-       "texte": "Double : Rosie + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech double : Rosie + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.double_olivier_brunehilde",
-       "qui": "claude",
-       "texte": "Double : Olivier + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech double : Olivier + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.double_jaunathan_brunehilde",
-       "qui": "claude",
-       "texte": "Double : Jaunathan + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech double : Jaunathan + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.triple_red_violette_brunehilde",
-       "qui": "claude",
-       "texte": "Triple : Red + Violette + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Violette + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.triple_red_barbe_bleue_brunehilde",
-       "qui": "claude",
-       "texte": "Triple : Red + Barbe-Bleue + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Barbe-Bleue + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.triple_red_blanchard_brunehilde",
-       "qui": "claude",
-       "texte": "Triple : Red + Blanchard + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Blanchard + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.triple_red_le_roux_brunehilde",
-       "qui": "claude",
-       "texte": "Triple : Red + Le Roux + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Le Roux + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.triple_red_rosie_brunehilde",
-       "qui": "claude",
-       "texte": "Triple : Red + Rosie + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Rosie + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.triple_red_olivier_brunehilde",
-       "qui": "claude",
-       "texte": "Triple : Red + Olivier + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Olivier + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.triple_red_jaunathan_brunehilde",
-       "qui": "claude",
-       "texte": "Triple : Red + Jaunathan + Brunehilde"
+       "qui": "toi",
+       "texte": "Définir la tech triple : Red + Jaunathan + Brunehilde",
+       "ou": "entrees/libre_egouts/techs.txt"
       },
       {
        "id": "libre_egouts.donnees.secret_chemins_faciles_pris_0",

@@ -35,6 +35,7 @@ def a_des(dossier, ext):
 
 def nom(textes, d, defaut):
     t = textes.get(d.get("nom", ""), "") if d else ""
+    t = t.strip("«» ") if t else t
     return t if t and not t.startswith("[") else defaut
 
 
@@ -98,6 +99,10 @@ def calculer():
     poses = {p["nom"]: p for p in sprites.get("poses", [])}
     directions = sprites.get("directions", [])
     gen = plan.get("generation", {})
+    rangs = lire(d / "balance.json", {}).get("rangs_techs", [])
+    def rangs_obtenus(quand):
+        return [int(r["rang"]) for r in rangs if r["obtenu"] in quand]
+    monde, equipe = 0, []  # mondes finis et persos recrutés, dans l'ordre de production du plan
     etapes = []
     for e in plan["etapes"]:
         ch = lire(d / "chapitres" / f"{e['id']}.json")
@@ -109,19 +114,33 @@ def calculer():
                 n = nom(textes, persos[recrue], recrue.split(".")[1].replace("_", " ").title())
                 generees.append(grille_sprites(e["id"], recrue, f"Sprites de {n}", list(poses.values()), directions, sprites))
                 generees.append(grille_portraits(e["id"], recrue, f"Portraits de {n}", sprites))
-                fx = []
-                for t in persos[recrue].get("techs", []):
-                    if t == attaque or t not in techs:
-                        continue
-                    c = techs[t]
-                    fx.append({"id": f"{e['id']}.fx.{t}", "qui": "toi", "etat": "integre" if c.get("vfx") else None,
-                               "texte": f"Effet visuel de « {nom(textes, c, t)} » : celui par défaut (couleur du type, forme de la zone) te va ? Sinon décris l'effet voulu.",
-                               "ou": f"entrees/{e['id']}/techs.txt (ligne « effet visuel : »)"})
-                if persos[recrue].get("techs_a_concevoir"):
-                    fx.append({"id": f"{e['id']}.fx.a_creer", "qui": "claude", "etat": None,
-                               "texte": f"{persos[recrue]['techs_a_concevoir']} techs de {n} à créer : leur effet visuel s'ajoutera ici, une ligne par tech."})
-                if fx:
-                    generees.append({"type": "liste", "titre": "Effets visuels des techs", "taches": fx})
+            # Techs progressives (balance.json, rangs_techs) : la recrue arrive avec tous les rangs déjà obtenus
+            # et gagne celui de la fin de l'étape ; l'équipe déjà recrutée gagne seulement ce dernier.
+            if ch.get("groupe") in ("prologue", "fixe", "libre"):
+                if ch["groupe"] == "prologue":
+                    debut, gain = rangs_obtenus({"debut_prologue"}), rangs_obtenus({"fin_prologue"})
+                else:
+                    monde += 1
+                    debut = rangs_obtenus({"debut_prologue", "fin_prologue"} | {f"mondes_finis_{j}" for j in range(monde)})
+                    gain = rangs_obtenus({f"mondes_finis_{monde}"})
+                if recrue in persos and recrue not in equipe:
+                    equipe.append(recrue)
+                lignes = []
+                for p in equipe:
+                    n = nom(textes, persos[p], p.split(".")[1].replace("_", " ").title())
+                    for rg in sorted(set(debut + gain)) if p == recrue else gain:
+                        tech = next((c for c in techs.values() if c.get("persos") == [p] and c.get("categorie", "simple") == "simple"
+                                     and int(c.get("rang", 0)) == rg and c.get("statut") != "a_concevoir"), None)
+                        lignes.append({"id": f"{e['id']}.tech.{p}.{rg}", "qui": "toi", "etat": "integre" if tech else None,
+                                       "texte": f"{n} : tech de rang {rg}" + (" (gagnée à la fin de l'étape)" if rg in gain else "")
+                                       + (f" — « {nom(textes, tech, tech['id'])} »" if tech else ""),
+                                       "ou": f"entrees/{e['id']}/techs.txt"})
+                        lignes.append({"id": f"{e['id']}.fx.{p}.{rg}", "qui": "toi",
+                                       "etat": "integre" if tech and tech.get("vfx") else None,
+                                       "texte": f"{n}, rang {rg} : effet visuel. Celui par défaut (couleur du type, forme de la zone) ou un effet spécial à décrire.",
+                                       "ou": f"entrees/{e['id']}/techs.txt (ligne « effet visuel : »)"})
+                if lignes:
+                    generees.append({"type": "liste", "titre": "Techs à définir dans cette étape", "taches": lignes})
             for x in ennemis:
                 if x.get("chapitre") != ch["id"]:
                     continue
@@ -166,7 +185,7 @@ def calculer():
                         if c["etat"] == "a_faire" and coches.get(c["id"]):
                             c["etat"] = "fait"
         # chaque liste calculée va après la section écrite à la main du même domaine
-        apres = {"grille": "Graphismes", "Musiques": "Audio", "Effets": "Données"}
+        apres = {"grille": "Graphismes", "Musiques": "Audio", "Techs": "Données"}
         ranges = []
         for s in sections:
             ranges.append(s)
