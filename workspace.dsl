@@ -15,11 +15,11 @@ workspace "Urban Gnosis" "Architecture data-driven. Source de vérité : data/. 
 
         jeu = softwareSystem "Urban Gnosis" "RPG ATB à la Chrono Trigger, Godot 4, PC." {
 
-            donnees = container "Données de contenu" "Tout le contenu du jeu. Aucun contenu dans le code." "JSON + JSON Schema, cartes texte" {
+            donnees = container "Données de contenu" "Tout le contenu du jeu. Aucun contenu dans le code." "JSON + JSON Schema, cartes Godot" {
                 properties {
                     "regle.ids" "IDs textuels stables avec préfixe : perso., element., statut., competence., objet., ennemi., archetype., groupe., chapitre., passif., fin., stat., texte."
                     "regle.tables" "balance, stats, elements, statuts, competences, objets, personnages, ennemis, groupes_ennemis, chapitres/*, fins, feedback, dialogues/*, textes/fr"
-                    "regle.cartes" "cartes/*.txt : grille de symboles + légende"
+                    "regle.cartes" "cartes/*.tscn : peintes dans l'éditeur ; marqueurs (combat, coffre, porte, pnj, zone de dialogue...) avec un ID de data/"
                 }
             }
 

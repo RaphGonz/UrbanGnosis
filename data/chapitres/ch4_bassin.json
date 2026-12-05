@@ -10,7 +10,7 @@
   "probleme_ville": "Il fuit un liquide inconnu dans le bassin. L'usine vend ce liquide comme détachant.",
   "interet_maire": "Il a des parts dans l'usine. « Les habitants sont contents et fiers de cette usine ! »",
   "theorie_pnj_peau_verte": "« Il utilise notre détachant. Aucun lien avec l'usine. »",
-  "carte": "cartes/ch4_bassin.txt",
+  "carte": "cartes/ch4_bassin.tscn",
   "musique": "musique.ch4_bassin",
   "points_sauvegarde": 2,
   "boutique": {

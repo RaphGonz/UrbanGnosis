@@ -10,7 +10,7 @@
   "probleme_ville": "Elle donne à la ville un débit internet très élevé. Elle envoie aussi les SMS du contact.",
   "interet_maire": "C'est lui qui regarde tout cela sans arrêt.",
   "theorie_pnj_peau_verte": "« C'est un filtre. Ma nièce a le même sur ses photos. »",
-  "carte": "cartes/libre_datacenter.txt",
+  "carte": "cartes/libre_datacenter.tscn",
   "musique": "musique.libre_datacenter",
   "points_sauvegarde": 2,
   "boutique": {

@@ -10,7 +10,7 @@
   "probleme_ville": "Il sert de vanne de gaz. Tout le monde croit qu'il va exploser. Le quartier est évacué depuis 100 ans.",
   "interet_maire": "Il s'en moque. Il ne veut pas de vagues.",
   "theorie_pnj_peau_verte": "« C'est la nausée. Avec l'odeur du gaz, tout le monde est un peu vert ici. »",
-  "carte": "cartes/libre_detente_gaz.txt",
+  "carte": "cartes/libre_detente_gaz.tscn",
   "musique": "musique.libre_detente_gaz",
   "points_sauvegarde": 2,
   "boutique": {

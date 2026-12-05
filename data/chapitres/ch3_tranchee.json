@@ -10,7 +10,7 @@
   "probleme_ville": "Elle est sous la rue. Aucun outil ne la coupe. Le chantier est ouvert depuis 1926.",
   "interet_maire": "Il prend sa part sur le marché public.",
   "theorie_pnj_peau_verte": "« Il a dormi sur un tracé de chantier. La peinture de marquage, ça ne part pas. »",
-  "carte": "cartes/ch3_tranchee.txt",
+  "carte": "cartes/ch3_tranchee.tscn",
   "musique": "musique.ch3_tranchee",
   "points_sauvegarde": 2,
   "boutique": {

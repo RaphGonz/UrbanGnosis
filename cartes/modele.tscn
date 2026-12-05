@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/presentation/carte/carte.gd" id="1"]
+[ext_resource type="PackedScene" path="res://src/presentation/carte/marqueurs/depart.tscn" id="2"]
+
+[node name="Modele" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Sol" type="TileMapLayer" parent="."]
+
+[node name="Murs" type="TileMapLayer" parent="."]
+
+[node name="Deco" type="Node2D" parent="."]
+
+[node name="Marqueurs" type="Node2D" parent="."]
+
+[node name="Depart" parent="Marqueurs" instance=ExtResource("2")]

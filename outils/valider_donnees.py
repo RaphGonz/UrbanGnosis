@@ -91,61 +91,68 @@ for nom, d in fichiers.items():
             if (RACINE / val).exists(): cartes[val] = nom
             else: alertes.append(f"carte pas encore écrite : {val}")
 
-# --- Cartes texte (format : schemas/carte.schema.json)
-TUILES = set("#. @")
+# --- Cartes Godot (cartes/<chapitre>.tscn) : racine Carte + marqueurs instanciés
+MARQUEURS = "res://src/presentation/carte/marqueurs/"
+CIBLE_REQUISE = {"combat", "coffre", "porte", "pnj", "dialogue", "activable", "embranchement"}
+RE_ENTETE = re.compile(r'^\[(ext_resource|node) (.*)\]$')
+RE_ATTR = re.compile(r'(\w+)="([^"]*)"')
+RE_INSTANCE = re.compile(r'instance=ExtResource\("([^"]+)"\)')
 
-def lire_carte(texte):
-    carte, bloc = {"salles": [], "legende": []}, None
-    for ligne in texte.splitlines():
-        if ligne.startswith(";"): continue
-        if ligne.startswith("= salle "):
-            bloc = {"nom": ligne[8:].strip(), "grille": []}; carte["salles"].append(bloc)
-        elif ligne.strip() == "= legende":
-            bloc = carte["legende"]
-        elif isinstance(bloc, dict) and ligne.strip():
-            bloc["grille"].append(ligne.rstrip())
-        elif isinstance(bloc, list) and ligne.strip():
-            mots = ligne.split()
-            e = {"symbole": mots[0], "type": mots[1] if len(mots) > 1 else ""}
-            if len(mots) > 2: e["cible"] = mots[2]
-            if len(mots) > 3: e["quantite"] = int(mots[3]) if mots[3].isdigit() else mots[3]
-            bloc.append(e)
-        elif ligne.strip():
-            raise ValueError(f"ligne hors bloc : {ligne!r}")
-    return carte
+def lire_tscn(chemin):
+    """Donne la liste des nœuds : {nom, instance (chemin res://), props}."""
+    ext, noeuds, courant = {}, [], None
+    for ligne in chemin.read_text(encoding="utf-8").splitlines():
+        m = RE_ENTETE.match(ligne)
+        if m:
+            attrs = dict(RE_ATTR.findall(m.group(2)))
+            courant = None
+            if m.group(1) == "ext_resource":
+                ext[attrs.get("id")] = attrs.get("path")
+            else:
+                inst = RE_INSTANCE.search(m.group(2))
+                courant = {"nom": attrs["name"], "instance": ext.get(inst.group(1)) if inst else None, "props": {}}
+                noeuds.append(courant)
+        elif courant is not None and " = " in ligne:
+            cle, val = ligne.split(" = ", 1)
+            try: courant["props"][cle] = json.loads(val)
+            except json.JSONDecodeError: courant["props"][cle] = val
+    return noeuds
 
-def verifier_carte(chemin, nom):
-    try:
-        c = lire_carte((RACINE / chemin).read_text(encoding="utf-8"))
-    except ValueError as e:
-        erreurs.append(f"{chemin} : {e}"); return
-    v = Draft202012Validator(json.loads((SCHEMAS / "carte.schema.json").read_text(encoding="utf-8")))
-    for e in v.iter_errors(c):
-        erreurs.append(f"{chemin} : {'/'.join(str(p) for p in e.path) or '(racine)'} : {e.message}")
-    symboles = {e["symbole"]: e for e in c["legende"]}
-    salles = {s["nom"] for s in c["salles"]}
-    departs, utilises = 0, set()
-    for s in c["salles"]:
-        if len({len(l) for l in s["grille"]}) > 1:
-            erreurs.append(f"{chemin} : salle {s['nom']} : lignes de longueurs différentes")
-        for l in s["grille"]:
-            for ch in l:
-                departs += ch == "@"
-                if ch in TUILES: continue
-                utilises.add(ch)
-                if ch not in symboles: erreurs.append(f"{chemin} : salle {s['nom']} : symbole '{ch}' absent de la légende")
-    if departs != 1: erreurs.append(f"{chemin} : {departs} départ(s) '@', il en faut 1")
-    for sym, e in symboles.items():
-        if sym not in utilises: alertes.append(f"{chemin} : symbole '{sym}' jamais placé")
-        cible = str(e.get("cible", ""))
-        if e["type"] == "porte" and cible not in salles:
-            erreurs.append(f"{chemin} : porte '{sym}' vers une salle inconnue '{cible}'")
+def verifier_carte(chemin, nom_chapitre):
+    noeuds = lire_tscn(RACINE / chemin)
+    chapitre = fichiers[nom_chapitre]
+    if not noeuds or noeuds[0]["props"].get("chapitre") != chapitre["id"]:
+        erreurs.append(f"{chemin} : la racine doit être une Carte avec chapitre = \"{chapitre['id']}\"")
+    marqueurs = []
+    for n in noeuds:
+        if not (n["instance"] or "").startswith(MARQUEURS): continue
+        fichier_type = RACINE / n["instance"][len("res://"):]
+        if not fichier_type.exists():
+            erreurs.append(f"{chemin} : {n['nom']} : marqueur inconnu {n['instance']}"); continue
+        defaut = lire_tscn(fichier_type)[0]["props"]
+        marqueurs.append({"nom": n["nom"], **defaut, **n["props"]})
+    portes = {m["nom"] for m in marqueurs if m.get("type") == "porte"}
+    groupes_places = set()
+    for m in marqueurs:
+        t, cible, lieu = m.get("type"), str(m.get("cible", "")), f"{chemin} : {m['nom']}"
+        if t in CIBLE_REQUISE and not cible:
+            erreurs.append(f"{lieu} : {t} sans cible"); continue
+        if t == "porte" and cible not in portes:
+            erreurs.append(f"{lieu} : porte vers une porte inconnue '{cible}'")
+        elif t == "coffre" and cible != "billets" and not cible.startswith("objet."):
+            erreurs.append(f"{lieu} : coffre : cible objet.* ou billets, pas '{cible}'")
+        elif t in ("pnj", "dialogue") and not cible.startswith({"pnj": "pnj.", "dialogue": "scene."}[t]):
+            erreurs.append(f"{lieu} : {t} : cible {'pnj' if t == 'pnj' else 'scene'}.* attendue, pas '{cible}'")
+        elif t == "combat":
+            groupes_places.add(cible)
+            if cible not in chapitre.get("groupes", []):
+                erreurs.append(f"{lieu} : le groupe '{cible}' n'est pas dans les groupes de {nom_chapitre}")
         if RE_REF.match(cible) and cible not in ids:
-            erreurs.append(f"{chemin} : '{sym}' : référence inconnue '{cible}'")
-    if nom.startswith("data/chapitres/"):
-        for e in c["legende"]:
-            if e["type"] == "combat" and e.get("cible") not in fichiers[nom].get("groupes", []):
-                erreurs.append(f"{chemin} : le groupe '{e.get('cible')}' n'est pas dans les groupes de {nom}")
+            erreurs.append(f"{lieu} : référence inconnue '{cible}'")
+    departs = sum(m.get("type") == "depart" for m in marqueurs)
+    if departs != 1: erreurs.append(f"{chemin} : {departs} marqueur(s) depart, il en faut 1")
+    for g in sorted(set(chapitre.get("groupes", [])) - groupes_places):
+        alertes.append(f"{chemin} : groupe jamais placé : {g}")
 
 for chemin, nom in cartes.items():
     verifier_carte(chemin, nom)

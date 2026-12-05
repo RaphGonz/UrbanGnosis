@@ -7,7 +7,7 @@
   "lieu": "texte.lieu.finale",
   "piece": null,
   "boss": "ennemi.maire",
-  "carte": "cartes/finale.txt",
+  "carte": "cartes/finale.tscn",
   "musique": "musique.finale",
   "points_sauvegarde": 2,
   "condition_ouverture": {

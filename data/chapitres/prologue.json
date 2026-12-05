@@ -10,7 +10,7 @@
   "probleme_ville": "Elle sert de transformateur. Le quartier a des coupures chaque jour à la même heure.",
   "interet_maire": null,
   "theorie_pnj_peau_verte": "« Il a touché un fil de terre. Le vert et jaune, ça déteint. »",
-  "carte": "cartes/prologue.txt",
+  "carte": "cartes/prologue.tscn",
   "musique": "musique.prologue",
   "points_sauvegarde": 1,
   "boutique": null,

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/presentation/carte/marqueur.gd" id="1"]
+
+[node name="Dialogue" type="Node2D"]
+script = ExtResource("1")
+type = "dialogue"
+taille = Vector2(64, 64)

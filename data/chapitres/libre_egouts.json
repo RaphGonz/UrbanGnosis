@@ -10,7 +10,7 @@
   "probleme_ville": "Il bouche le collecteur. Un bouchon de graisse s'est formé autour. Les habitants ont appris à vivre avec l'odeur.",
   "interet_maire": "Il élève des rats de compagnie.",
   "theorie_pnj_peau_verte": "« Il est très propre, en fait. C'est nous qui sommes marron. »",
-  "carte": "cartes/libre_egouts.txt",
+  "carte": "cartes/libre_egouts.tscn",
   "musique": "musique.libre_egouts",
   "points_sauvegarde": 2,
   "boutique": {

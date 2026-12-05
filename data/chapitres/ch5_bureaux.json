@@ -10,7 +10,7 @@
   "probleme_ville": "Il imprime des plans sans arrêt. Tous les plans de la ville viennent de lui et ils se contredisent.",
   "interet_maire": "Le désordre des plans cache ses comptes.",
   "theorie_pnj_peau_verte": "« Erreur d'impression. Il est sorti sans cartouche magenta. »",
-  "carte": "cartes/ch5_bureaux.txt",
+  "carte": "cartes/ch5_bureaux.tscn",
   "musique": "musique.ch5_bureaux",
   "points_sauvegarde": 2,
   "boutique": {

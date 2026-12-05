@@ -20,7 +20,7 @@ Documents : `GDD.md` (le jeu), `workspace.dsl` (l'architecture), `data/` (la sou
 
 ```
 data/        contenu (JSON)          schemas/   un schéma par table
-cartes/      cartes texte (*.txt)    outils/    validateur, simulateurs, pipelines
+cartes/      cartes Godot (*.tscn)   outils/    validateur, simulateurs, pipelines
 src/donnees/      registre : chargement, vérification, accès par ID
 src/regles/       PUR : formules, stats, combat, effets, ia, progression, secrets, economie, bus, rng
 src/etat/         état de partie, sauvegarde versionnée
@@ -50,7 +50,7 @@ Les nombres JSON arrivent en `float` dans Godot : caster en `int` là où il fau
 - **Tech** : une entrée dans `data/competences.json`. Rang 1–8 : puissance et coût viennent de `balance.json`, sauf surcharge. Doubles et triples : `categorie` + `persos`.
 - **Secret** : conditions sur des compteurs dans `data/chapitres/<chapitre>.json`.
 - **Réplique ou SMS** : `data/dialogues/<perso>.json`, état `normal`, `progres` ou `sain`.
-- **Carte** : `cartes/<chapitre>.txt` (format décrit dans `schemas/carte.schema.json`).
+- **Carte** : Raphael la peint dans l'éditeur : `cartes/<chapitre>.tscn`, copie de `cartes/modele.tscn` (racine `Carte`, champ `chapitre`). Tuiles et déco libres. Les points de jeu sont des marqueurs instanciés depuis `src/presentation/carte/marqueurs/` (`depart`, `combat`, `coffre`, `porte`, `pnj`, `distributeur`, `sauvegarde`, `activable`, `cable`, `embranchement`, `dialogue` = zone invisible qui lance une `scene.*`), champ `cible` = un ID. Le validateur lit les `.tscn`.
 - **Arrêté municipal** : un statut `portee: "combat"` dans `data/statuts.json`, listé dans `arretes_municipaux` du Maire.
 - **Scène ou PNJ** : `data/scenes.json`. **Son, musique** : `data/audio.json`. **Sprite** : `data/sprites.json`.
 - **Effet visuel spécial** : `vfx/<tech>.json`. Sinon, l'effet par défaut vient du code (couleur = type, forme = zone).

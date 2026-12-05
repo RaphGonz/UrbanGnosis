@@ -10,7 +10,7 @@
   "probleme_ville": "Il est bloqué dans le réseau de chaleur. Une moitié de la ville gèle et l'autre moitié brûle.",
   "interet_maire": "Il augmente les prix du chauffage et de la climatisation.",
   "theorie_pnj_peau_verte": "« C'est une engelure. Ou un coup de chaud. Dans ce quartier, on ne sait jamais. »",
-  "carte": "cartes/ch1_centrale.txt",
+  "carte": "cartes/ch1_centrale.tscn",
   "musique": "musique.ch1_centrale",
   "points_sauvegarde": 2,
   "boutique": {

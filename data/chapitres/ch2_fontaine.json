@@ -10,7 +10,7 @@
   "probleme_ville": "La fontaine coule sans arrêt et inonde la place. La mairie a construit la fontaine autour de la fuite.",
   "interet_maire": "Il est ami avec les assurances.",
   "theorie_pnj_peau_verte": "« Il boit l'eau de la fontaine. Regardez les statues : elles sont vertes aussi. »",
-  "carte": "cartes/ch2_fontaine.txt",
+  "carte": "cartes/ch2_fontaine.tscn",
   "musique": "musique.ch2_fontaine",
   "points_sauvegarde": 2,
   "boutique": {

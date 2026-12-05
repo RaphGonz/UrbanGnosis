@@ -63,7 +63,7 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 - [ ] (V) Attaque des boss : 17 ou 20 ?
 - [ ] (V) Cible de durée des boss : 120–180 s ou 70–110 s ?
 - [ ] (V) Prix des potions (le jeu doit être difficile)
-- [ ] (V) Format des cartes : fichier texte (grille de symboles) ou Tiled (.tmj) ?
+- [x] (V) Format des cartes : fichier texte (grille de symboles) ou Tiled (.tmj) ? → scènes Godot (.tscn) peintes dans l'éditeur, avec marqueurs
 
 ---
 
@@ -86,7 +86,7 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
   - [x] arrêtés municipaux du Maire
   - [x] chapitres (carte, rencontres, recrue, pièce, boss, musique, secret)
   - [x] secrets (compteurs et conditions)
-  - [x] cartes (salles, portes, déclencheurs, coffres, câbles, embranchements, points de sauvegarde)
+  - [x] cartes, en scènes Godot (salles, portes, zones de dialogue, déclencheurs, coffres, câbles, embranchements, points de sauvegarde)
   - [x] dialogues, scènes, PNJ
   - [x] SMS de Spam (déclencheurs et texte)
   - [x] répliques de combat (normal, progrès, sain)
