@@ -1,5 +1,6 @@
 # Urban Gnosis — dossier de conception
 
+n**À lire d'abord : `MODE_EMPLOI.md`** (comment travailler avec Claude Code, faire une carte, ajouter du contenu).
 À donner tel quel à Claude Code.
 
 - `CLAUDE.md` : les règles pour l'IA de programmation.
