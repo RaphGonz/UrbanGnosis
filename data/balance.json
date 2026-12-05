@@ -171,5 +171,10 @@
       "speciale_ennemi": "speciale_ennemi",
       "test": "test"
     }
+  },
+  "simulation": {
+    "secondes_par_action": 1.5,
+    "note": "Temps d'animation et de choix ajouté par action pour estimer la durée réelle (×1).",
+    "statut": "a_regler"
   }
 }

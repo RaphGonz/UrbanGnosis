@@ -54,6 +54,18 @@ func demarrer() -> void:
 	bus.emettre("combat_debut", {heros = heros, ennemis = ennemis})
 
 
+## Casse les références circulaires (bus, résolveur, sources des statuts) à la fin du combat.
+func liberer() -> void:
+	bus.retirer(_sur_evenement)
+	effets = null
+	terrain.clear()
+	for u in heros + ennemis:
+		u.statuts.clear()
+		u.terrain = []
+		u.preparation = {}
+		u.charge = {}
+
+
 func vivants(camp: Array) -> Array:
 	return camp.filter(func(u): return not u.est_ko())
 
