@@ -20,4 +20,4 @@
   - Carte du monde : petite version (×3 + marche).
 - **Décisions** : 3 directions dessinées (face, côté, dos), droite = miroir. Combat en 3 directions. Scènes : une direction. Portraits : 8 émotions, images fixes.
 - Fait : liste des poses et émotions dans `data/sprites.json` ; `pipeline_sprite.py` (sous-dossiers de direction) ; `pipeline_portrait.py` ; portraits gauche/droite dans les dialogues ; course sur la carte (maintenir Annuler).
-- À trancher : l'écran est rendu en 384×216 puis agrandi (`stretch/mode = viewport`). Un portrait « HD » est donc réduit à cette résolution : un portrait de 96 px de haut à l'écran = 96 pixels de détail (comme Fire Emblem GBA). Pour de vrais portraits HD, il faut changer le mode d'affichage (`canvas_items`), au risque de pixels moins nets en mouvement.
+- **Décision** : portraits en pixel art à la résolution du jeu (384×216), simplement plus grands que les sprites (96 px de haut, `feedback.json` `regles.portraits.hauteur`). Affichage inchangé.
