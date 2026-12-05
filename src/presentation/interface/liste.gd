@@ -43,7 +43,6 @@ func definir(p_entrees: Array, p_index := 0) -> void:
 
 
 func choisir() -> int:
-	grab_focus.call_deferred()
 	return await choisi
 
 

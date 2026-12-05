@@ -32,7 +32,7 @@ const TAILLE_REPERE := 16.0
 ## Zone : ne se déclenche qu'une fois.
 @export var une_fois: bool = true
 
-var _zone := Area2D.new()
+var _zone: Area2D
 var _arme := true       ## une zone se réarme quand le joueur en sort
 var _replique := 0
 var visuel: Visuel = null
@@ -57,6 +57,7 @@ func _ready() -> void:
 	if _deja_fait():
 		queue_free()
 		return
+	_zone = Area2D.new()
 	var forme := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = taille

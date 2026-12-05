@@ -18,7 +18,6 @@ var occupe := false  ## un dialogue ou un menu est ouvert
 func _ready() -> void:
 	layer = 50
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	ThemeDB.fallback_font_size = 10
 	_plein.color = Color(0, 0, 0, 0.85)
 	_plein.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_plein.visible = false
@@ -128,9 +127,9 @@ func choisir(titre: String, entrees: Array, index := 0, annulable := true) -> in
 	occupe = true
 	var liste := Liste.new(titre, entrees, index)
 	liste.annulable = annulable
-	liste.set_anchors_preset(Control.PRESET_CENTER)
 	add_child(liste)
-	liste.position = (get_viewport().get_visible_rect().size - liste.get_combined_minimum_size()) / 2.0
+	liste.reset_size()
+	liste.position = ((get_viewport().get_visible_rect().size - liste.size) / 2.0).floor()
 	var i: int = await liste.choisir()
 	liste.queue_free()
 	occupe = false

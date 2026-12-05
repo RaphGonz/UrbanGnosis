@@ -41,8 +41,8 @@ func _ready() -> void:
 	add_child(_ui)
 	var fond := PanelContainer.new()
 	fond.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	fond.offset_left = -250
-	fond.offset_top = -76
+	fond.offset_left = -232
+	fond.offset_top = -60
 	fond.offset_right = -6
 	fond.offset_bottom = -6
 	fond.add_child(_panneau)
@@ -318,9 +318,9 @@ func _choisir(titre: String, entrees: Array, index: int, annulable: bool, action
 		_liste.queue_free()
 	_liste = Liste.new(titre, entrees, index)
 	_liste.annulable = annulable
-	_liste.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	_liste.position = Vector2(6, get_viewport_rect().size.y - 110)
 	_ui.add_child(_liste)
+	_liste.reset_size()
+	_liste.position = Vector2(6, get_viewport_rect().size.y - _liste.size.y - 6)
 	if not actions.is_empty():
 		var montrer := func(k):
 			if k < actions.size() and actions[k].raison != "":
@@ -364,7 +364,7 @@ func _apercu() -> void:
 		return
 	var cible: Unite = _cibles[_cible_index]
 	var texte := Interface.nom(cible.id)
-	if r.obtenir(_cible_action).has("rang"):
+	if r.obtenir(_cible_action).has("rang") and c.cout(_cible_action) > 0:
 		texte += "   %d PT" % c.cout(_cible_action)
 	var b: Dictionary = Jeu.etat.bestiaire.get(cible.id, {})
 	var faiblesse: Variant = r.obtenir(cible.id).get("faiblesse") if cible.camp == "ennemis" else null
@@ -392,11 +392,11 @@ func _ligne(u: Unite) -> void:
 	var h := HBoxContainer.new()
 	var nom := Label.new()
 	nom.text = Interface.nom(u.id)
-	nom.custom_minimum_size.x = 70
+	nom.custom_minimum_size.x = 56
 	var pv := Label.new()
-	pv.custom_minimum_size.x = 70
+	pv.custom_minimum_size.x = 64
 	var pt := Label.new()
-	pt.custom_minimum_size.x = 44
+	pt.custom_minimum_size.x = 36
 	var jauge := ProgressBar.new()
 	jauge.show_percentage = false
 	jauge.custom_minimum_size = Vector2(50, 8)
@@ -609,7 +609,7 @@ func _chiffre(u: Unite, texte: String, couleur: Color, echelle := 1.0) -> void:
 	var l := Label.new()
 	l.text = texte
 	l.modulate = couleur
-	l.scale = Vector2.ONE * echelle * 0.8
+	l.scale = Vector2.ONE * echelle
 	l.position = vis[u].position + Vector2(-6, -vis[u].taille - 14)
 	l.z_index = 60
 	add_child(l)
@@ -626,7 +626,7 @@ func _texte(u: Unite, texte: String, couleur: Color) -> void:
 	var l := Label.new()
 	l.text = texte
 	l.modulate = couleur
-	l.scale = Vector2.ONE * 0.7
+	l.scale = Vector2.ONE
 	l.position = vis[u].position + Vector2(-10, -vis[u].taille - 24)
 	l.z_index = 60
 	add_child(l)
