@@ -34,7 +34,7 @@ Puis vérifier que chaque voix du JSON a une source réelle (`stem` + `programme
 python scripts/nettoyer_midi.py dump/<morceau> --mode dorien
 # options : --tonique Bb   --boucle DEBUT:LONGUEUR (mesures, 0 = première)   --config autre.json
 ```
-Sortie dans `dump/<morceau>/propre/` : `<morceau>.mid` (piste 0 = tempo, mesure, armure, texte du mode, marqueurs « Boucle debut / fin » ; pistes 1–8 = les voix), `<morceau>.json` (points de boucle), `rapport.md` (corrections par voix).
+Sortie dans `dump/<morceau>/propre/` : `<morceau>.mid` (piste 0 = tempo, mesure, armure, texte du mode, marqueurs « Boucle debut / fin » ; pistes 1–8 = les voix), `<morceau>.json` (points de boucle), `rapport.md` (corrections par voix), `<morceau>_ecoute.mid` (intro + boucle deux fois, marqueur « Raccord » : pour entendre le raccord fin → début).
 
 ## 4. Les 8 voix (comme la puce SPC700 : une voix = une note à la fois)
 | # | Rôle | Instrument GM (Chrono Trigger) | Règle de réduction |
@@ -60,7 +60,8 @@ Palette par monde (voir `analyse-musique-chrono-trigger.md` §6–7) : changer `
 7. **Fausses notes** : une note hors gamme passe au voisin à un demi-ton qui est dans la gamme. Choix : d'abord celui qui est dans la triade construite sur la basse du moment ; sinon dans la direction de la note suivante ; sinon vers le bas. Gardée si chromatisme voulu : durée ≤ double croche, entre deux notes à un demi-ton, même direction.
 8. **Accords** : nettoyés par les seuils de fantômes ; chaque attaque à ≤ 1 double croche d'une attaque de basse est recalée sur la basse.
 9. **Une note à la fois** : chaque note est coupée à l'attaque suivante de sa voix.
-10. **Boucle** : longueurs essayées 32, puis 16, puis 8 mesures. Pour chaque début `s`, score = similarité (cosinus des hauteurs pondérées par la durée, basse × 2) entre les mesures `s, s+1` et `s+L, s+L+1`, + 0,1 si `s` est un multiple de 4. On garde le meilleur. Les mesures avant `s` deviennent une intro jouée une fois.
+10. **Boucle** : longueurs essayées 32, puis 16, puis 8 mesures. Pour un début `s` et une fin `e = s + L`, le raccord est bon si la mesure `e-1` ressemble à `s-1` (ce qui précède le début dans l'original) et si `e` ressemble à `s`. Ressemblance de deux mesures = 0,5 × cosinus des hauteurs (pondérées par la durée, basse × 2) + 0,3 × cosinus du rythme de batterie (16 cases) + 0,2 × présence comparable de la mélodie. Score = moyenne des deux, + 0,03 si `s` commence une phrase (multiple de `phrase_mesures` = 2). On garde le meilleur. Les mesures avant `s` deviennent une intro jouée une fois.
+    Ne pas se fier seulement à `e ≈ s` : sur test_recording, ce critère choisissait 4→36, où la mélodie revenait en milieu de phrase après 4 mesures sans mélodie. Le critère `e-1 ≈ s-1` donne 6→38, où la mesure 37 reprend presque exactement la mesure 5.
 11. **Point de boucle** : les notes sont coupées à `s` et à `s+L` ; rien ne sonne à travers.
 12. **Raccord** : si la dernière note de basse de la boucle est la même que la première, elle descend au degré de la gamme juste en dessous (ex. Ab avant Bb), pour mener au début.
 13. **Trop court** (< 50 s) : la boucle est doublée, la mélodie reprise à l'octave au second passage.
@@ -68,6 +69,7 @@ Palette par monde (voir `analyse-musique-chrono-trigger.md` §6–7) : changer `
 Tous les seuils sont dans le JSON (`grille`, `fantomes`, `alignement_basse`, `chromatisme_garde_duree_max`, `boucle`).
 
 ## 6. Vérifier
+Raccord : comparer les mesures `e-1`, `s-1` et `s` voix par voix (basse, mélodie, batterie). Faire écouter `<morceau>_ecoute.mid` autour du marqueur « Raccord ».
 `python scripts/retoucher_midi.py info dump/<morceau>/propre/<morceau>.mid` : polyphonie max 1 par piste, aucune piste vide, nombre de mesures entier. Regarder 2–3 mesures de mélodie et de basse (via `to-json`) pour juger le résultat.
 
 ## 7. Retouches (si besoin, après le nettoyage)

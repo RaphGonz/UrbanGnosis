@@ -220,15 +220,18 @@ def tonalite(pistes, basse, gamme_rel, forcee):
     return t, scores[:3]
 
 
-def vecteur_mesure(voix_notes, b):
-    v = [0.0] * 12
+def profil_mesure(voix_notes, b):
+    """Hauteurs (pondérées par la durée, basse x 2), rythme de batterie, nombre de notes de mélodie."""
+    h, r, mel = [0.0] * 12, [0.0] * 16, 0
     for nv, notes in voix_notes.items():
-        if nv in BATTERIE:
-            continue
         for t, d, p, _ in notes:
             if b * MESURE <= t < (b + 1) * MESURE:
-                v[p % 12] += d * (2 if nv == NOM_BASSE else 1)
-    return v
+                if nv in BATTERIE:
+                    r[(t % MESURE) // 120] += 1
+                else:
+                    h[p % 12] += d * (2 if nv == NOM_BASSE else 1)
+                    mel += nv == NOM_MELODIE
+    return h, r, mel
 
 
 def cosinus(a, b):
@@ -236,17 +239,28 @@ def cosinus(a, b):
     return sum(x * y for x, y in zip(a, b)) / (na * nb) if na and nb else 0.0
 
 
-def choisir_boucle(voix_notes, nb_mesures, longueurs, bonus):
-    vec = [vecteur_mesure(voix_notes, b) for b in range(nb_mesures + 1)]
-    for L in longueurs:
+def raccord(pr, a, b):
+    """Ressemblance de la mesure a avec la mesure b : harmonie, rythme, présence de la mélodie."""
+    (ha, ra, ma), (hb, rb, mb) = pr[a], pr[b]
+    return 0.5 * cosinus(ha, hb) + 0.3 * cosinus(ra, rb) + 0.2 * (1 - abs(ma - mb) / max(ma, mb, 1))
+
+
+def choisir_boucle(voix_notes, nb_mesures, cb):
+    """Fin de boucle e = s + L. Bon raccord si la mesure e-1 ressemble à s-1 (ce qui précède le début)
+    et si la mesure e ressemble à s (ce qui suit la fin dans l'original)."""
+    pr = [profil_mesure(voix_notes, b) for b in range(nb_mesures + 1)]
+    for L in cb["longueurs"]:
         cands = []
-        for s in range(0, nb_mesures - L):
-            sim = statistics.mean(cosinus(vec[s + k], vec[s + L + k]) for k in (0, 1) if s + L + k < nb_mesures)
-            cands.append((round(sim + (bonus if s % 4 == 0 else 0), 3), -s))
+        for s in range(0, nb_mesures - L + 1):
+            e = s + L
+            termes = ([raccord(pr, e - 1, s - 1)] if s else []) + ([raccord(pr, e, s)] if e < nb_mesures else [])
+            if termes:
+                sc = statistics.mean(termes) + (cb["bonus_debut_phrase"] if s % cb["phrase_mesures"] == 0 else 0)
+                cands.append((round(sc, 3), -s))
         if cands:
             sc, s = max(cands)
             return -s, L, sc, sorted(cands, reverse=True)[:4]
-    L = max(x for x in longueurs if x <= nb_mesures)
+    L = max(x for x in cb["longueurs"] if x <= nb_mesures)
     return 0, L, None, []
 
 
@@ -264,7 +278,7 @@ def couper(notes, debut, fin):
 
 
 def main():
-    global ALIGN, GARDE, BATTERIE, NOM_BASSE
+    global ALIGN, GARDE, BATTERIE, NOM_BASSE, NOM_MELODIE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dossier")
     ap.add_argument("--mode", default="dorien")
@@ -278,6 +292,7 @@ def main():
     BATTERIE = {v["nom"] for v in cfg["voix"] if v["role"] == "batterie"}
     vb = next(v for v in cfg["voix"] if v["role"] == "bas")
     NOM_BASSE = vb["nom"]
+    NOM_MELODIE = cfg["voix"][0]["nom"]
 
     bpm = tempo_median(dossier)
     onsets = [n[0] for v in cfg["voix"] for s in v["sources"] for pi in lire_stem(dossier, s["stem"], s["programmes"], v["role"] == "batterie") for n in pi]
@@ -306,7 +321,7 @@ def main():
         s, L = map(int, a.boucle.split(":"))
         sc, top = None, []
     else:
-        s, L, sc, top = choisir_boucle(final, nb, cfg["boucle"]["longueurs"], cfg["boucle"]["bonus_debut_phrase"])
+        s, L, sc, top = choisir_boucle(final, nb, cfg["boucle"])
     deb, fin = s * MESURE, (s + L) * MESURE
     final = {k: couper(ns, deb, fin) for k, ns in final.items()}
 
@@ -336,39 +351,44 @@ def main():
     sortie = dossier / "propre"
     sortie.mkdir(exist_ok=True)
     mode_txt = f"{NOMS[tonique]} {a.mode}"
-    mid = mido.MidiFile(type=1, ticks_per_beat=TPB)
-    t0 = mido.MidiTrack()
-    t0 += [mido.MetaMessage("track_name", name=dossier.name),
-           mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(bpm)),
-           mido.MetaMessage("time_signature", numerator=4, denominator=4),
-           mido.MetaMessage("key_signature", key=NOMS[(tonique - DEGRE_IONIEN[a.mode]) % 12]),
-           mido.MetaMessage("text", text=f"Mode : {mode_txt}")]
-    marques = [(deb, "Boucle debut"), (fin, "Boucle fin")]
-    pos = 0
-    for t, txt in marques:
-        t0.append(mido.MetaMessage("marker", text=txt, time=t - pos))
-        pos = t
-    t0.append(mido.MetaMessage("end_of_track", time=0))
-    mid.tracks.append(t0)
-    for i, v in enumerate(cfg["voix"], 1):
-        tr = mido.MidiTrack()
-        c = v["canal"]
-        tr += [mido.MetaMessage("track_name", name=f"{i} {v['nom']} - {v['instrument']}"),
-               mido.MetaMessage("instrument_name", name=v["instrument"]),
-               mido.Message("program_change", channel=c, program=v["programme"]),
-               mido.Message("control_change", channel=c, control=7, value=v["volume"]),
-               mido.Message("control_change", channel=c, control=91, value=v["echo"])]
-        ev = []
-        for t, d, p, vel in final[v["nom"]]:
-            ev += [(t + d, 0, p, 0), (t, 1, p, max(40, min(110, vel)))]
+    def ecrire(notes_voix, fin, marques, chemin):
+        mid =mido.MidiFile(type=1, ticks_per_beat=TPB)
+        t0 = mido.MidiTrack()
+        t0 += [mido.MetaMessage("track_name", name=dossier.name),
+               mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(bpm)),
+               mido.MetaMessage("time_signature", numerator=4, denominator=4),
+               mido.MetaMessage("key_signature", key=NOMS[(tonique - DEGRE_IONIEN[a.mode]) % 12]),
+               mido.MetaMessage("text", text=f"Mode : {mode_txt}")]
         pos = 0
-        for t, on, p, vel in sorted(ev):
-            tr.append(mido.Message("note_on" if on else "note_off", channel=c, note=p, velocity=vel, time=t - pos))
+        for t, txt in marques:
+            t0.append(mido.MetaMessage("marker", text=txt, time=t - pos))
             pos = t
-        tr.append(mido.MetaMessage("end_of_track", time=max(0, fin - pos)))
-        mid.tracks.append(tr)
+        t0.append(mido.MetaMessage("end_of_track", time=0))
+        mid.tracks.append(t0)
+        for i, v in enumerate(cfg["voix"], 1):
+            tr = mido.MidiTrack()
+            c = v["canal"]
+            tr += [mido.MetaMessage("track_name", name=f"{i} {v['nom']} - {v['instrument']}"),
+                   mido.MetaMessage("instrument_name", name=v["instrument"]),
+                   mido.Message("program_change", channel=c, program=v["programme"]),
+                   mido.Message("control_change", channel=c, control=7, value=v["volume"]),
+                   mido.Message("control_change", channel=c, control=91, value=v["echo"])]
+            ev = []
+            for t, d, p, vel in notes_voix[v["nom"]]:
+                ev += [(t + d, 0, p, 0), (t, 1, p, max(40, min(110, vel)))]
+            pos = 0
+            for t, on, p, vel in sorted(ev):
+                tr.append(mido.Message("note_on" if on else "note_off", channel=c, note=p, velocity=vel, time=t - pos))
+                pos = t
+            tr.append(mido.MetaMessage("end_of_track", time=max(0, fin - pos)))
+            mid.tracks.append(tr)
+        mid.save(chemin)
+
     f_mid = sortie / f"{dossier.name}.mid"
-    mid.save(f_mid)
+    ecrire(final, fin, [(deb, "Boucle debut"), (fin, "Boucle fin")], f_mid)
+    # Fichier d'écoute : intro + boucle deux fois, pour entendre le raccord fin → début.
+    ecoute = {k: ns + [(t + L * MESURE, d, p, v) for t, d, p, v in ns if t >= deb] for k, ns in final.items()}
+    ecrire(ecoute, fin + L * MESURE, [(deb, "Boucle debut"), (fin, "Raccord")], sortie / f"{dossier.name}_ecoute.mid")
 
     def point(mes):
         sec = mes * sec_mesure
