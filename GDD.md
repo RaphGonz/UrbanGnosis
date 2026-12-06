@@ -174,7 +174,7 @@ Red est la référence : tous ses multiplicateurs valent 1,0.
 | Jaunathan | Gaz | 6 | DPS explosif / risque-tout | tout pète | 108 | 27 | 19 | 16 | 5 | 11 |
 | Brunehilde | Boue | 9 | DPS sur la durée / corrompeur | lente mais ça monte | 144 | 30 | 11 | 13 | 10 | 8 |
 
-Stats au monde 0. Violette (Thermique) a deux modes, Froid et Chaud. Dans les deux modes, elle bat Travaux et elle est faible au Gaz. Le mode change la couleur, l'icône et le type de ses techs. Une seule planche de sprites : le changement de mode se voit par des particules et une lumière de la couleur du type (`feedback.json`, `type_change`). Les techs explosives de Jaunathan lui coûtent 10 % de ses PV.
+Stats au monde 0. Violette (Thermique) a deux modes, Froid et Chaud. Dans les deux modes, elle bat Travaux et elle est faible au Gaz. Le mode change la couleur, l'icône et le type de ses techs. Les techs explosives de Jaunathan lui coûtent 10 % de ses PV.
 
 ### 6.1 Personnalités (ennéagramme)
 Le « mensonge sur soi » donne le défaut du perso. La fin de son monde lui montre que ce mensonge est faux. Le héros et le Maire sont tous les deux des 1 : le Maire est le héros qui a mal tourné.
@@ -254,19 +254,19 @@ Les combats rapportent seulement des billets (aussi les coffres et les boss). Il
 
 | Objet | Effet | Prix |
 |---|---|---|
-| Petit soin | +30 % PV max | 5 |
-| Grand soin | +60 % PV max | 10 |
-| Soin total | +100 % PV max | 20 |
-| Petite magie | +30 % PT max | 5 |
-| Grande magie | +60 % PT max | 10 |
-| Magie totale | +100 % PT max | 20 |
-| Réveil | retire KO ; +25 % PV max | 10 |
-| Réveil total | retire KO ; +100 % PV max | 20 |
+| Petit soin | +30 % PV max | 10 |
+| Grand soin | +60 % PV max | 25 |
+| Soin total | +100 % PV max | 60 |
+| Petite magie | +30 % PT max | 15 |
+| Grande magie | +60 % PT max | 35 |
+| Magie totale | +100 % PT max | 80 |
+| Réveil | retire KO ; +25 % PV max | 30 |
+| Réveil total | retire KO ; +100 % PV max | 90 |
 | Potion d'ignorance | applique Ignoré (100 %) | non vendu |
 
 Inventaire : 9 par objet. Environ 150 billets par monde.
 
-Prix provisoires (5 / 10 / 20 par taille), réglés par Raphael en jouant. Stock : dans les données de chaque chapitre.
+> À COMPLÉTER — Les prix sont trop bas : le jeu doit être difficile. Quel prix pour chaque potion, et quel stock dans chaque distributeur ?
 
 ## 10. Mondes et rencontres
 
@@ -381,7 +381,7 @@ Dimensions des images, en pixels, à la taille du jeu (pas agrandies) :
 |---|---|
 | Tuile | 16×16 |
 | Perso, PNJ | ≈ 16×32 dessiné, dans une case de planche 32×48 (marge pour les poses d'action) |
-| Ennemi | 16 à 32 ; boss 64 et plus. Ennemis et boss : 2 poses, `pret` (idle, en boucle) et `attaque`, de face et de dos |
+| Ennemi | 16 à 32 ; boss 64 et plus |
 | Décor, objet de carte | multiples de 16 (16×16, 16×32, 32×32…) ; coffre 16×16 |
 | Portrait de dialogue | 96 de haut, largeur libre (≈ 64–80), regard vers la droite ; Spam (téléphone) : 96 de haut |
 | Cadre de fenêtre | 32×32, bord de 4 (étiré en 9 morceaux) |
@@ -393,15 +393,11 @@ Dimensions des images, en pixels, à la taille du jeu (pas agrandies) :
 
 Un fichier plus grand est réduit sans lissage par les pipelines (`--taille`, `--hauteur`) ; mieux vaut dessiner à la bonne taille.
 - **Palette** : couleurs de base pures. Rouge = (1, 0, 0), bleu = (0, 0, 1), vert = (0, 1, 0), jaune = (1, 1, 0), orange = (1 ; 0,5 ; 0), violet = (0,5 ; 0 ; 1), rose = (1 ; 0,5 ; 0,75), blanc = (1, 1, 1), marron = (0,5 ; 0,25 ; 0), gris = (0,5 ; 0,5 ; 0,5). Dans `data/elements.json`, `couleur_rgb`.
-- **Style** : classique, époque Chrono Trigger. À étudier en détail plus tard.
+- **Style** : classique, époque Chrono Trigger. 
 
 ## 15. Musique et son
 
-> À COMPLÉTER
-
-- Quelle fiche de style commune pour Suno (instruments, tempo, durée des boucles) ?
-- Quel bruitage pour chaque élément ?
-- Quelle ambiance sonore pour chaque réseau ?
+cf. /analyse-musique-chrono-trigger.md
 
 ## 16. Narration, personnages, dialogues
 
@@ -428,12 +424,23 @@ Théories de réserve : maladie de peau, pays lointain, jour de carnaval, gothiq
 - Quand le jeu révèle-t-il que le décollage détruit la Terre ?
 
 ## 17. Interface
+Toutes les chaînes viennent de `data/textes/fr.json` (`texte.ui.*`). Tailles des images : §14.
+
+- **Police** : Pixel Operator 8, 8 px, sans lissage. **Cadre** : original, inspiré de Chrono Trigger, 80 % d'opacité (`src/presentation/interface/`).
+- **Dialogues** : boîte en bas de l'écran, passable ligne par ligne. Portrait par émotion : le premier qui parle à gauche, le suivant à droite ; celui qui se tait reste, assombri.
+- **SMS de Spam** : pas de téléphone à l'écran ni de menu SMS. Un SMS est une réplique dans la boîte de dialogue (locuteur `pnj.spam`) ; son portrait est un téléphone.
+- **Écran titre** : nom du jeu, puis Nouvelle partie, Continuer (si une sauvegarde existe), Options, Quitter.
+- **Menu pause** (Menu, partout) : Reprendre, Équipe, Objets (soins et réveils hors combat), Bestiaire, Options, Sauvegarder (au hub seulement, hors combat), Écran titre (avec confirmation). Les billets sont affichés en titre.
+- **Options** (`user://options.cfg`, hors sauvegarde) : volume musique, volume sons, vitesse des combats (×1 / ×2), jauges Actif / Attente, plein écran, touches.
+- **Touches** : haut, bas, gauche, droite, valider, annuler, menu, vitesse ×2. Clavier (flèches ou ZQSD/WASD) et manette ; seul le clavier se change dans Options → Touches.
+- **Combat** : par héros, une ligne nom, PV, PT et jauge ATB. Menu Attaque / Tech / Objet / Mode (si le perso en a) / Attendre ; le curseur se souvient du dernier choix. Ennemis : barre de PV sans chiffres, aperçu de la cible et de la zone. Refus affichés en texte (« Pas assez de PT », « Interdit en ce moment »). Roue des types autour de Rosie saine au début du combat.
+- **Hub** : parler à un partenaire, l'emmener ou le laisser ; carrefour « Où aller ? » ; distributeur (achat de potions).
+- **Notifications** : courtes, en surimpression (sauvegarde faite, nouvelle tech, billets gagnés).
 
 > À COMPLÉTER
 
-- Quelle police et quels cadres ?
-- Téléphone : décidé, pas de téléphone à l'écran ni de menu SMS. Un SMS de Spam est une réplique dans la boîte de dialogue ; son portrait est un téléphone.
-- Quel écran titre et quels menus d'options ?
+- Image de l'écran titre.
+- Interface finale : jauges et icônes des éléments (dessins).
 
 ## 18. Plateformes et planning
 
