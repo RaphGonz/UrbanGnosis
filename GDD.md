@@ -374,9 +374,24 @@ Patterns écartés : héritage par type de contenu (`class Slime extends Ennemi`
 Pixel art 16 bits, à l'échelle de Chrono Trigger (SNES : écran 256×224, tuiles 16×16, Crono ≈ 15×36 px au repos).
 
 - **Écran** : 384×216 px (même hauteur de vue que Chrono Trigger, en 16:9). Agrandi par un nombre entier : ×3 en fenêtre (1152×648), ×5 en 1920×1080. Pixels nets.
-- **Tuiles** : 16×16 px, style réaliste.
-- **Persos et PNJ** : environ 16×32 px (case de planche 32×48 pour laisser la place aux poses d'action).
-- **Ennemis** : 16 à 32 px ; boss jusqu'à 64 px et plus.
+
+Dimensions des images, en pixels, à la taille du jeu (pas agrandies) :
+
+| Image | Dimensions |
+|---|---|
+| Tuile | 16×16 |
+| Perso, PNJ | ≈ 16×32 dessiné, dans une case de planche 32×48 (marge pour les poses d'action) |
+| Ennemi | 16 à 32 ; boss 64 et plus |
+| Décor, objet de carte | multiples de 16 (16×16, 16×32, 32×32…) ; coffre 16×16 |
+| Portrait de dialogue | 96 de haut, largeur libre (≈ 64–80), regard vers la droite ; Spam (téléphone) : 96 de haut |
+| Cadre de fenêtre | 32×32, bord de 4 (étiré en 9 morceaux) |
+| Jauge ATB | 48×8 (à valider) |
+| Icône d'élément | 8×8, à la taille du texte (à valider) |
+| Icône de pièce | 16×16 (à valider) |
+| Image de fin | 384×216 (plein écran) |
+| Police | Pixel Operator 8, 8 px |
+
+Un fichier plus grand est réduit sans lissage par les pipelines (`--taille`, `--hauteur`) ; mieux vaut dessiner à la bonne taille.
 - **Palette** : couleurs de base pures. Rouge = (1, 0, 0), bleu = (0, 0, 1), vert = (0, 1, 0), jaune = (1, 1, 0), orange = (1 ; 0,5 ; 0), violet = (0,5 ; 0 ; 1), rose = (1 ; 0,5 ; 0,75), blanc = (1, 1, 1), marron = (0,5 ; 0,25 ; 0), gris = (0,5 ; 0,5 ; 0,5). Dans `data/elements.json`, `couleur_rgb`.
 - **Style** : classique, époque Chrono Trigger. À étudier en détail plus tard.
 

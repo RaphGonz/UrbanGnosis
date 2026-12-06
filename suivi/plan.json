@@ -209,37 +209,37 @@
       {
        "id": "prologue.graphismes.tuiles_du_poste_source",
        "qui": "toi",
-       "texte": "Tuiles du Poste source",
+       "texte": "Tuiles du Poste source [tuiles 16×16 px]",
        "ou": "entrees/prologue/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "prologue.graphismes.decors_et_objets_du_poste_source_transformateurs_i",
        "qui": "toi",
-       "texte": "Décors et objets du Poste source (transformateurs, isolateurs, pancarte « Danger de mort »)",
+       "texte": "Décors et objets du Poste source (transformateurs, isolateurs, pancarte « Danger de mort ») [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/prologue/images/deco/<nom>.png"
       },
       {
        "id": "prologue.graphismes.icone_de_la_piece_batterie_de_demarrage",
        "qui": "toi",
-       "texte": "Icône de la pièce : batterie de démarrage",
+       "texte": "Icône de la pièce : batterie de démarrage [16×16 px]",
        "ou": "entrees/prologue/images/icones/piece.png"
       },
       {
        "id": "prologue.graphismes.interface_finale_cadres_jauges_telephone_icones_de",
        "qui": "toi",
-       "texte": "Interface finale : cadres, jauges, icônes des 11 éléments",
+       "texte": "Interface finale : cadres, jauges, icônes des 11 éléments [cadre 32×32 (bord 4 px), jauge 48×8, éléments 8×8]",
        "ou": "entrees/commun/images/interface/ (cadre.png, jauge_atb.png, element_<id>.png)"
       },
       {
        "id": "prologue.graphismes.portrait_de_spam_un_telephone",
        "qui": "toi",
-       "texte": "Portrait de Spam : un simple téléphone (une image)",
+       "texte": "Portrait de Spam : un simple téléphone (une image) [96 px de haut]",
        "ou": "entrees/prologue/images/portraits/pnj.spam/neutre.png"
       },
       {
        "id": "prologue.graphismes.1_ou_2_pnj",
        "qui": "toi",
-       "texte": "1 ou 2 PNJ",
+       "texte": "1 ou 2 PNJ [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/prologue/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -416,32 +416,32 @@
       {
        "id": "ch1_centrale.graphismes.tuiles_de_la_centrale_cote_gele_cote_brulant",
        "qui": "toi",
-       "texte": "Tuiles de la centrale (côté gelé, côté brûlant)",
+       "texte": "Tuiles de la centrale (côté gelé, côté brûlant) [tuiles 16×16 px]",
        "ou": "entrees/ch1_centrale/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "ch1_centrale.graphismes.decors_et_objets_chaudiere_tuyaux_calorifuges_grou",
        "qui": "toi",
-       "texte": "Décors et objets (chaudière, tuyaux calorifugés, groupe froid)",
+       "texte": "Décors et objets (chaudière, tuyaux calorifugés, groupe froid) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/ch1_centrale/images/deco/<nom>.png"
       },
       {
        "id": "ch1_centrale.graphismes.3_ennemis",
        "qui": "toi",
-       "texte": "3 ennemis",
+       "texte": "3 ennemis [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/ch1_centrale/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "ch1_centrale.graphismes.icone_de_la_piece_regulateur_thermique",
        "qui": "toi",
-       "texte": "Icône de la pièce : régulateur thermique",
+       "texte": "Icône de la pièce : régulateur thermique [16×16 px]",
        "ou": "entrees/ch1_centrale/images/icones/piece.png"
       },
       {
        "id": "ch1_centrale.graphismes.pnj_du_chapitre",
        "qui": "toi",
-       "texte": "PNJ du chapitre",
+       "texte": "PNJ du chapitre [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/ch1_centrale/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -623,32 +623,32 @@
       {
        "id": "ch2_fontaine.graphismes.tuiles_de_la_place_inondee_et_du_chateau_d_eau",
        "qui": "toi",
-       "texte": "Tuiles de la place inondée et du château d'eau",
+       "texte": "Tuiles de la place inondée et du château d'eau [tuiles 16×16 px]",
        "ou": "entrees/ch2_fontaine/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "ch2_fontaine.graphismes.decors_et_objets_fontaine_wallace_pompe_vannes",
        "qui": "toi",
-       "texte": "Décors et objets (fontaine Wallace, pompe, vannes)",
+       "texte": "Décors et objets (fontaine Wallace, pompe, vannes) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/ch2_fontaine/images/deco/<nom>.png"
       },
       {
        "id": "ch2_fontaine.graphismes.3_ennemis",
        "qui": "toi",
-       "texte": "3 ennemis",
+       "texte": "3 ennemis [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/ch2_fontaine/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "ch2_fontaine.graphismes.icone_de_la_piece_reservoir",
        "qui": "toi",
-       "texte": "Icône de la pièce : réservoir",
+       "texte": "Icône de la pièce : réservoir [16×16 px]",
        "ou": "entrees/ch2_fontaine/images/icones/piece.png"
       },
       {
        "id": "ch2_fontaine.graphismes.pnj_du_chapitre",
        "qui": "toi",
-       "texte": "PNJ du chapitre",
+       "texte": "PNJ du chapitre [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/ch2_fontaine/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -842,32 +842,32 @@
       {
        "id": "ch3_tranchee.graphismes.tuiles_de_la_tranchee_et_de_la_rue_en_travaux",
        "qui": "toi",
-       "texte": "Tuiles de la tranchée et de la rue en travaux",
+       "texte": "Tuiles de la tranchée et de la rue en travaux [tuiles 16×16 px]",
        "ou": "entrees/ch3_tranchee/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "ch3_tranchee.graphismes.decors_et_objets_barrieres_heras_cones_mini_pelle_",
        "qui": "toi",
-       "texte": "Décors et objets (barrières Heras, cônes, mini-pelle, grillage avertisseur)",
+       "texte": "Décors et objets (barrières Heras, cônes, mini-pelle, grillage avertisseur) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/ch3_tranchee/images/deco/<nom>.png"
       },
       {
        "id": "ch3_tranchee.graphismes.3_ennemis",
        "qui": "toi",
-       "texte": "3 ennemis",
+       "texte": "3 ennemis [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/ch3_tranchee/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "ch3_tranchee.graphismes.icone_de_la_piece_plaque_de_coque",
        "qui": "toi",
-       "texte": "Icône de la pièce : plaque de coque",
+       "texte": "Icône de la pièce : plaque de coque [16×16 px]",
        "ou": "entrees/ch3_tranchee/images/icones/piece.png"
       },
       {
        "id": "ch3_tranchee.graphismes.pnj_du_chapitre",
        "qui": "toi",
-       "texte": "PNJ du chapitre",
+       "texte": "PNJ du chapitre [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/ch3_tranchee/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -1073,32 +1073,32 @@
       {
        "id": "ch4_bassin.graphismes.tuiles_de_l_usine_et_du_bassin",
        "qui": "toi",
-       "texte": "Tuiles de l'usine et du bassin",
+       "texte": "Tuiles de l'usine et du bassin [tuiles 16×16 px]",
        "ou": "entrees/ch4_bassin/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "ch4_bassin.graphismes.decors_et_objets_cuves_pictogrammes_douche_de_secu",
        "qui": "toi",
-       "texte": "Décors et objets (cuves, pictogrammes, douche de sécurité)",
+       "texte": "Décors et objets (cuves, pictogrammes, douche de sécurité) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/ch4_bassin/images/deco/<nom>.png"
       },
       {
        "id": "ch4_bassin.graphismes.3_ennemis",
        "qui": "toi",
-       "texte": "3 ennemis",
+       "texte": "3 ennemis [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/ch4_bassin/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "ch4_bassin.graphismes.icone_de_la_piece_reacteur",
        "qui": "toi",
-       "texte": "Icône de la pièce : réacteur",
+       "texte": "Icône de la pièce : réacteur [16×16 px]",
        "ou": "entrees/ch4_bassin/images/icones/piece.png"
       },
       {
        "id": "ch4_bassin.graphismes.pnj_du_chapitre",
        "qui": "toi",
-       "texte": "PNJ du chapitre",
+       "texte": "PNJ du chapitre [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/ch4_bassin/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -1316,32 +1316,32 @@
       {
        "id": "ch5_bureaux.graphismes.tuiles_des_bureaux_open_space_annees_80",
        "qui": "toi",
-       "texte": "Tuiles des bureaux (open space années 80)",
+       "texte": "Tuiles des bureaux (open space années 80) [tuiles 16×16 px]",
        "ou": "entrees/ch5_bureaux/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "ch5_bureaux.graphismes.decors_et_objets_tables_a_dessin_traceurs_plans",
        "qui": "toi",
-       "texte": "Décors et objets (tables à dessin, traceurs, plans)",
+       "texte": "Décors et objets (tables à dessin, traceurs, plans) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/ch5_bureaux/images/deco/<nom>.png"
       },
       {
        "id": "ch5_bureaux.graphismes.3_ennemis",
        "qui": "toi",
-       "texte": "3 ennemis",
+       "texte": "3 ennemis [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/ch5_bureaux/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "ch5_bureaux.graphismes.icone_de_la_piece_ordinateur_de_navigation",
        "qui": "toi",
-       "texte": "Icône de la pièce : ordinateur de navigation",
+       "texte": "Icône de la pièce : ordinateur de navigation [16×16 px]",
        "ou": "entrees/ch5_bureaux/images/icones/piece.png"
       },
       {
        "id": "ch5_bureaux.graphismes.pnj_du_chapitre",
        "qui": "toi",
-       "texte": "PNJ du chapitre",
+       "texte": "PNJ du chapitre [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/ch5_bureaux/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -1571,38 +1571,38 @@
       {
        "id": "libre_datacenter.graphismes.portrait_d_olivier",
        "qui": "toi",
-       "texte": "Portrait d'Olivier",
+       "texte": "Portrait d'Olivier [96 px de haut, largeur libre (≈ 64–80)]",
        "ou": "entrees/libre_datacenter/images/portraits/perso.olivier/<emotion>.png"
       },
       {
        "id": "libre_datacenter.graphismes.tuiles_du_datacenter",
        "qui": "toi",
-       "texte": "Tuiles du datacenter",
+       "texte": "Tuiles du datacenter [tuiles 16×16 px]",
        "ou": "entrees/libre_datacenter/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "libre_datacenter.graphismes.decors_et_objets_baies_cables_pylone",
        "qui": "toi",
-       "texte": "Décors et objets (baies, câbles, pylône)",
+       "texte": "Décors et objets (baies, câbles, pylône) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/libre_datacenter/images/deco/<nom>.png"
       },
       {
        "id": "libre_datacenter.graphismes.3_ennemis",
        "qui": "toi",
-       "texte": "3 ennemis",
+       "texte": "3 ennemis [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/libre_datacenter/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "libre_datacenter.graphismes.icone_de_la_piece_antenne",
        "qui": "toi",
-       "texte": "Icône de la pièce : antenne",
+       "texte": "Icône de la pièce : antenne [16×16 px]",
        "ou": "entrees/libre_datacenter/images/icones/piece.png"
       },
       {
        "id": "libre_datacenter.graphismes.pnj_du_monde",
        "qui": "toi",
-       "texte": "PNJ du monde",
+       "texte": "PNJ du monde [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/libre_datacenter/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -1849,32 +1849,32 @@
       {
        "id": "libre_detente_gaz.graphismes.tuiles_du_poste_de_detente_et_du_quartier_evacue",
        "qui": "toi",
-       "texte": "Tuiles du poste de détente et du quartier évacué",
+       "texte": "Tuiles du poste de détente et du quartier évacué [tuiles 16×16 px]",
        "ou": "entrees/libre_detente_gaz/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "libre_detente_gaz.graphismes.decors_et_objets_tuyaux_jaunes_vannes_panneaux_ate",
        "qui": "toi",
-       "texte": "Décors et objets (tuyaux jaunes, vannes, panneaux ATEX)",
+       "texte": "Décors et objets (tuyaux jaunes, vannes, panneaux ATEX) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/libre_detente_gaz/images/deco/<nom>.png"
       },
       {
        "id": "libre_detente_gaz.graphismes.3_ennemis",
        "qui": "toi",
-       "texte": "3 ennemis",
+       "texte": "3 ennemis [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/libre_detente_gaz/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "libre_detente_gaz.graphismes.icone_de_la_piece_propulseur",
        "qui": "toi",
-       "texte": "Icône de la pièce : propulseur",
+       "texte": "Icône de la pièce : propulseur [16×16 px]",
        "ou": "entrees/libre_detente_gaz/images/icones/piece.png"
       },
       {
        "id": "libre_detente_gaz.graphismes.pnj_du_monde",
        "qui": "toi",
-       "texte": "PNJ du monde",
+       "texte": "PNJ du monde [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/libre_detente_gaz/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -2128,32 +2128,32 @@
       {
        "id": "libre_egouts.graphismes.tuiles_des_egouts_galerie_propre_chemin_boueux",
        "qui": "toi",
-       "texte": "Tuiles des égouts (galerie propre, chemin boueux)",
+       "texte": "Tuiles des égouts (galerie propre, chemin boueux) [tuiles 16×16 px]",
        "ou": "entrees/libre_egouts/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "libre_egouts.graphismes.decors_et_objets_bouchon_de_graisse_echelons_wagon",
        "qui": "toi",
-       "texte": "Décors et objets (bouchon de graisse, échelons, wagon-vanne)",
+       "texte": "Décors et objets (bouchon de graisse, échelons, wagon-vanne) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/libre_egouts/images/deco/<nom>.png"
       },
       {
        "id": "libre_egouts.graphismes.3_ennemis",
        "qui": "toi",
-       "texte": "3 ennemis",
+       "texte": "3 ennemis [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/libre_egouts/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "libre_egouts.graphismes.icone_de_la_piece_train_d_atterrissage",
        "qui": "toi",
-       "texte": "Icône de la pièce : train d'atterrissage",
+       "texte": "Icône de la pièce : train d'atterrissage [16×16 px]",
        "ou": "entrees/libre_egouts/images/icones/piece.png"
       },
       {
        "id": "libre_egouts.graphismes.pnj_du_monde",
        "qui": "toi",
-       "texte": "PNJ du monde",
+       "texte": "PNJ du monde [≈ 16×32 px dans une case 32×48]",
        "ou": "entrees/libre_egouts/images/sprites/pnj.<nom>/debout/face/01.png"
       }
      ]
@@ -2303,7 +2303,7 @@
       {
        "id": "finale.donnees.le_maire_3_phases_sbires_arretes_municipaux",
        "qui": "claude",
-       "texte": "Le Maire : 3 phases, sbires, arrêtés municipaux",
+       "texte": "Le Maire : 3 phases, sbires, arrêtés municipaux [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png"
       },
       {
@@ -2324,63 +2324,57 @@
       {
        "id": "finale.graphismes.tuiles_de_l_hotel_de_ville",
        "qui": "toi",
-       "texte": "Tuiles de l'Hôtel de Ville",
+       "texte": "Tuiles de l'Hôtel de Ville [tuiles 16×16 px]",
        "ou": "entrees/finale/images/tuiles/sol.png + murs.png"
       },
       {
        "id": "finale.graphismes.decors_salle_du_conseil_escalier_d_honneur_mariann",
        "qui": "toi",
-       "texte": "Décors (salle du conseil, escalier d'honneur, Marianne)",
+       "texte": "Décors (salle du conseil, escalier d'honneur, Marianne) [multiples de 16 px (16×16, 16×32, 32×32…)]",
        "ou": "entrees/finale/images/deco/<nom>.png"
       },
       {
        "id": "finale.graphismes.3_ennemis_agents_municipaux",
        "qui": "toi",
-       "texte": "3 ennemis (agents municipaux)",
+       "texte": "3 ennemis (agents municipaux) [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png",
        "note": "La liste pose par pose apparaît ici dès que les ennemis existent dans data/ennemis.json."
       },
       {
        "id": "finale.graphismes.le_maire_ses_sbires",
        "qui": "toi",
-       "texte": "Le Maire, ses sbires",
+       "texte": "Le Maire, ses sbires [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png"
       },
       {
        "id": "finale.graphismes.le_mecha_maire",
        "qui": "toi",
-       "texte": "Le mécha-Maire",
+       "texte": "Le mécha-Maire [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png"
       },
       {
        "id": "finale.graphismes.l_ia_derriere_le_maire",
        "qui": "toi",
-       "texte": "L'IA derrière le Maire",
+       "texte": "L'IA derrière le Maire [16 à 32 px (boss jusqu'à 64 et plus)]",
        "ou": "entrees/finale/images/sprites/ennemi.<nom>/<pose>/cote/01.png"
       },
       {
        "id": "finale.graphismes.le_vaisseau_assemble_et_ses_versions_incompletes",
        "qui": "toi",
-       "texte": "Le vaisseau assemblé (et ses versions incomplètes)",
+       "texte": "Le vaisseau assemblé (et ses versions incomplètes) [384×216 px]",
        "ou": "entrees/finale/images/fins/vaisseau_<nombre_de_pieces>.png"
       },
       {
        "id": "finale.graphismes.images_fixes_des_3_fins_3_a_4_par_fin",
        "qui": "toi",
-       "texte": "Images fixes des 3 fins (3 à 4 par fin)",
+       "texte": "Images fixes des 3 fins (3 à 4 par fin) [384×216 px]",
        "ou": "entrees/finale/images/fins/fin<N>_<numero>.png"
       },
       {
        "id": "finale.graphismes.portrait_du_maire",
        "qui": "toi",
-       "texte": "Portrait du Maire",
+       "texte": "Portrait du Maire [96 px de haut, largeur libre (≈ 64–80)]",
        "ou": "entrees/finale/images/portraits/ennemi.maire/<emotion>.png"
-      },
-      {
-       "id": "finale.graphismes.portrait_ou_icone_de_spam",
-       "qui": "toi",
-       "texte": "Portrait ou icône de Spam",
-       "ou": "entrees/commun/images/portraits/perso.spam/<emotion>.png"
       }
      ]
     },

@@ -20,7 +20,7 @@ Ce que tu ne fournis pas reste `a_concevoir` (carré de couleur, texte provisoir
 
 Nomme les choses avec des mots simples sans accents ni espaces (`chef_equipe`, pas « Chef d'équipe ») : ça devient l'ID.
 ## Sprites (liste officielle : `data/sprites.json`, `poses`)
-`<id>` = `perso.red`, `ennemi.xxx`, `pnj.xxx`. Persos : 16×32 environ, case 32×48.
+`<id>` = `perso.red`, `ennemi.xxx`, `pnj.xxx`. Persos : 16×32 environ, case 32×48. Toutes les dimensions : `GDD.md` §14.
 **Avec directions** : un sous-dossier `face`, `cote` (regard vers la **gauche**), `dos`. La droite = le côté retourné, ne la dessine pas.
 **Sans direction** : les images directement dans le dossier de la pose (vue de face).
 

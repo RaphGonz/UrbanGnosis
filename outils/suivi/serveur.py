@@ -112,8 +112,8 @@ def calculer():
             recrue = ch.get("recrue")
             if recrue in persos:
                 n = nom(textes, persos[recrue], recrue.split(".")[1].replace("_", " ").title())
-                generees.append(grille_sprites(e["id"], recrue, f"Sprites de {n}", list(poses.values()), directions, sprites))
-                generees.append(grille_portraits(e["id"], recrue, f"Portraits de {n}", sprites))
+                generees.append(grille_sprites(e["id"], recrue, f"Sprites de {n} [≈ 16×32 px dans une case 32×48]", list(poses.values()), directions, sprites))
+                generees.append(grille_portraits(e["id"], recrue, f"Portraits de {n} [96 px de haut]", sprites))
             # Techs progressives (balance.json, rangs_techs) : la recrue arrive avec tous les rangs déjà obtenus
             # et gagne celui de la fin de l'étape ; l'équipe déjà recrutée gagne seulement ce dernier.
             if ch.get("groupe") in ("prologue", "fixe", "libre"):
