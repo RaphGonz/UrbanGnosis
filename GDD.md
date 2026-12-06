@@ -174,7 +174,7 @@ Red est la référence : tous ses multiplicateurs valent 1,0.
 | Jaunathan | Gaz | 6 | DPS explosif / risque-tout | tout pète | 108 | 27 | 19 | 16 | 5 | 11 |
 | Brunehilde | Boue | 9 | DPS sur la durée / corrompeur | lente mais ça monte | 144 | 30 | 11 | 13 | 10 | 8 |
 
-Stats au monde 0. Violette (Thermique) a deux modes, Froid et Chaud. Dans les deux modes, elle bat Travaux et elle est faible au Gaz. Le mode change la couleur, l'icône et le type de ses techs. Les techs explosives de Jaunathan lui coûtent 10 % de ses PV.
+Stats au monde 0. Violette (Thermique) a deux modes, Froid et Chaud. Dans les deux modes, elle bat Travaux et elle est faible au Gaz. Le mode change la couleur, l'icône et le type de ses techs. Une seule planche de sprites : le changement de mode se voit par des particules et une lumière de la couleur du type (`feedback.json`, `type_change`). Les techs explosives de Jaunathan lui coûtent 10 % de ses PV.
 
 ### 6.1 Personnalités (ennéagramme)
 Le « mensonge sur soi » donne le défaut du perso. La fin de son monde lui montre que ce mensonge est faux. Le héros et le Maire sont tous les deux des 1 : le Maire est le héros qui a mal tourné.
@@ -254,19 +254,19 @@ Les combats rapportent seulement des billets (aussi les coffres et les boss). Il
 
 | Objet | Effet | Prix |
 |---|---|---|
-| Petit soin | +30 % PV max | 10 |
-| Grand soin | +60 % PV max | 25 |
-| Soin total | +100 % PV max | 60 |
-| Petite magie | +30 % PT max | 15 |
-| Grande magie | +60 % PT max | 35 |
-| Magie totale | +100 % PT max | 80 |
-| Réveil | retire KO ; +25 % PV max | 30 |
-| Réveil total | retire KO ; +100 % PV max | 90 |
+| Petit soin | +30 % PV max | 5 |
+| Grand soin | +60 % PV max | 10 |
+| Soin total | +100 % PV max | 20 |
+| Petite magie | +30 % PT max | 5 |
+| Grande magie | +60 % PT max | 10 |
+| Magie totale | +100 % PT max | 20 |
+| Réveil | retire KO ; +25 % PV max | 10 |
+| Réveil total | retire KO ; +100 % PV max | 20 |
 | Potion d'ignorance | applique Ignoré (100 %) | non vendu |
 
 Inventaire : 9 par objet. Environ 150 billets par monde.
 
-> À COMPLÉTER — Les prix sont trop bas : le jeu doit être difficile. Quel prix pour chaque potion, et quel stock dans chaque distributeur ?
+Prix provisoires (5 / 10 / 20 par taille), réglés par Raphael en jouant. Stock : dans les données de chaque chapitre.
 
 ## 10. Mondes et rencontres
 
@@ -381,7 +381,7 @@ Dimensions des images, en pixels, à la taille du jeu (pas agrandies) :
 |---|---|
 | Tuile | 16×16 |
 | Perso, PNJ | ≈ 16×32 dessiné, dans une case de planche 32×48 (marge pour les poses d'action) |
-| Ennemi | 16 à 32 ; boss 64 et plus |
+| Ennemi | 16 à 32 ; boss 64 et plus. Ennemis et boss : 2 poses, `pret` (idle, en boucle) et `attaque`, de face et de dos |
 | Décor, objet de carte | multiples de 16 (16×16, 16×32, 32×32…) ; coffre 16×16 |
 | Portrait de dialogue | 96 de haut, largeur libre (≈ 64–80), regard vers la droite ; Spam (téléphone) : 96 de haut |
 | Cadre de fenêtre | 32×32, bord de 4 (étiré en 9 morceaux) |

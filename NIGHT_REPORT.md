@@ -1,3 +1,9 @@
+# Décisions de Raphael — 6 décembre 2026 (direction artistique)
+- **Prix des potions** : 5 / 10 / 20 (petit, grand, total ; réveil 10, réveil total 20). Provisoires, `a_regler`.
+- **Boss** (attaque, durée) : Raphael règle par ses tests. Pas Claude.
+- **Violette** : une seule planche. Changement de mode = particules + lumière de la couleur du type (`feedback.json`, `type_change` ; `vue_combat.gd`, `_changement_type`).
+- **Ennemis et boss** : poses `pret` (idle) et `attaque`, de face et de dos. Le suivi demande ces 4 dossiers ; sans pose de côté, `Visuel` prend le dos si la cible est plus haut, la face sinon.
+
 # Décisions de Raphael — 5 décembre 2026 (suite)
 - **Jalon A validé**, code gelé le 5 décembre 2026.
 - **Rosie saine** : la roue des types suffit, pas de menu de choix.
@@ -47,7 +53,7 @@ Demandes du jour intégrées : **hub** entre deux chapitres (discuter, recruter 
 3. **Arrêtés du Maire** : ce sont des statuts de portée combat posés par ses techs. Leur durée se compte en tours du Maire. D'accord ?
 4. **Manette** : les boutons par défaut marchent ; seul le clavier se change dans Options → Touches.
 5. **Nombres JSON** lus en `float` par Godot : le code convertit là où il faut (inchangé).
-6. Toujours en attente (J7) : attaque des boss, cible de durée des boss, prix des potions, taille des sprites, palette (`couleur_rgb` des éléments est provisoire).
+6. Toujours en attente (J7) : taille des sprites, palette (`couleur_rgb` des éléments est provisoire).
 
 ## Reste pour toi (V)
 - Lire `MODE_EMPLOI.md`, jouer le chapitre de test (F5 → Nouvelle partie → carrefour → Lieu de test ; F1 pour le debug).

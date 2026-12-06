@@ -66,7 +66,7 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 - [x] (V) Cible de durée des boss : 120–180 s ou 70–110 s ? → réglée boss par boss
 - [x] (V) Rosie saine : roue des types autour d'elle au début du combat (règle `choisir_type_debut`)
 - [x] (V) Arrêtés du Maire : durée en tours du Maire. Raphael les définit ; programmés le moment venu
-- [ ] (V) Prix des potions (le jeu doit être difficile)
+- [x] (V) Prix des potions : 5 / 10 / 20, provisoires
 - [x] (V) Format des cartes : fichier texte (grille de symboles) ou Tiled (.tmj) ? → scènes Godot (.tscn) peintes dans l'éditeur, avec marqueurs
 
 ---

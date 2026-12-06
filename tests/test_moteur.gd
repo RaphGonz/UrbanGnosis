@@ -411,7 +411,7 @@ func test_economie() -> void:
 		assert_eq(Economie.acheter(r, e, "objet.petit_soin"), "")
 	assert_eq(Economie.acheter(r, e, "objet.petit_soin"), "plein")
 	assert_eq(Economie.acheter(r, e, "objet.potion_ignore"), "non_vendu")
-	assert_eq(e.billets, 910)
+	assert_eq(e.billets, 1000 - 9 * int(r.obtenir("objet.petit_soin").prix))
 
 
 func test_sauvegarde_aller_retour() -> void:

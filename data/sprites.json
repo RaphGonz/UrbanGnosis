@@ -1,5 +1,5 @@
 {
-  "note": "Poses : 'directions' = dessinée de face, de côté (regard à gauche) et de dos ; la droite est le côté retourné. Une planche par perso (pipeline_sprite.py). Portraits : une image par émotion (pipeline_portrait.py).",
+  "note": "Poses : 'directions' = dessinée de face, de côté (regard à gauche) et de dos ; la droite est le côté retourné. Une planche par perso (pipeline_sprite.py). Ennemis et boss : poses pret et attaque, de face et de dos seulement (suivi/plan.json, poses_ennemi). Portraits : une image par émotion (pipeline_portrait.py).",
   "directions": [
     "face",
     "cote",

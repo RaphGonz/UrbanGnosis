@@ -543,6 +543,7 @@ func _jouer(e: Dictionary) -> void:
 				vis[cible].couleur = _couleur_element(e.nouveau)
 				vis[cible].queue_redraw()
 				_texte(cible, Interface.nom(e.nouveau), vis[cible].couleur)
+				_changement_type(cible, vis[cible].couleur, rt)
 		"attaque_preparee", "charge_debut":
 			_texte(acteur, t("texte.ui.prepare"), Color(1, 0.5, 0.3))
 			_aura(acteur, true)
@@ -686,6 +687,32 @@ func _flash(u: Unite) -> void:
 	await get_tree().process_frame
 	if is_instance_valid(v) and not u.est_ko():
 		v.modulate = Color.WHITE
+
+
+## Changement de type (modes de Violette) : une seule planche, donc particules et lumière de la couleur du type.
+func _changement_type(u: Unite, couleur: Color, rt: Dictionary) -> void:
+	var v: Visuel = vis[u]
+	var s := float(rt.get("duree_ms", 400)) / 1000.0
+	var p := CPUParticles2D.new()
+	p.one_shot = true
+	p.amount = int(rt.get("particules", 16))
+	p.lifetime = s
+	p.explosiveness = 1.0
+	p.position = Vector2(0, -v.taille / 2)
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = v.largeur / 2
+	p.direction = Vector2.UP
+	p.spread = 180.0
+	p.gravity = Vector2.ZERO
+	p.initial_velocity_min = 20.0
+	p.initial_velocity_max = 40.0
+	p.color = couleur
+	v.add_child(p)
+	p.emitting = true
+	p.finished.connect(p.queue_free)
+	var tw := create_tween()
+	tw.tween_property(v, "modulate", Color(couleur.r * 2, couleur.g * 2, couleur.b * 2), s / 4)
+	tw.tween_property(v, "modulate", Color.WHITE, s * 3 / 4)
 
 
 func _flash_ecran() -> void:

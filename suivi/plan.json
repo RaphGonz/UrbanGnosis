@@ -4,16 +4,11 @@
   "communs_dans": "prologue",
   "poses_ennemi": [
    "pret",
-   "attaque",
-   "coup_recu",
-   "defaite"
+   "attaque"
   ],
   "poses_boss": [
    "pret",
-   "attaque",
-   "tech_offensive",
-   "coup_recu",
-   "defaite"
+   "attaque"
   ]
  },
  "etapes": [
@@ -88,23 +83,23 @@
       {
        "id": "commun.decisions.prix_potions",
        "qui": "toi",
-       "texte": "Prix des potions (le jeu doit être difficile)",
+       "texte": "Prix des potions : 5 / 10 / 20 (petit, grand, total), provisoires",
        "ou": "data/objets.json (prix) — ou dis-le à Claude"
       },
       {
        "id": "commun.decisions.boss",
        "qui": "toi",
-       "texte": "Attaque des boss et durée d'un combat de boss (tu juges avec le simulateur)"
+       "texte": "Attaque et durée des boss : tu règles par tes tests"
       },
       {
        "id": "commun.decisions.violette_teintes",
        "qui": "toi",
-       "texte": "Violette : 2 planches de sprites (froid, chaud) ou une seule recolorée par le jeu ?"
+       "texte": "Violette : une seule planche ; le changement de mode = particules et lumière"
       },
       {
        "id": "commun.decisions.ennemis_carte",
        "qui": "toi",
-       "texte": "Ennemis visibles sur la carte : pose « pret » de côté suffit, ou une pose « debout » en plus ?"
+       "texte": "Ennemis et boss : pret (idle) et attaque, de face et de dos ; rien d'autre"
       }
      ]
     },

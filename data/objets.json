@@ -5,7 +5,7 @@
       "id": "objet.petit_soin",
       "nom": "texte.objet.petit_soin",
       "ciblage": "allie",
-      "prix": 10,
+      "prix": 5,
       "prix_statut": "a_regler",
       "effets": [
         {
@@ -19,7 +19,7 @@
       "id": "objet.grand_soin",
       "nom": "texte.objet.grand_soin",
       "ciblage": "allie",
-      "prix": 25,
+      "prix": 10,
       "prix_statut": "a_regler",
       "effets": [
         {
@@ -33,7 +33,7 @@
       "id": "objet.soin_total",
       "nom": "texte.objet.soin_total",
       "ciblage": "allie",
-      "prix": 60,
+      "prix": 20,
       "prix_statut": "a_regler",
       "effets": [
         {
@@ -47,7 +47,7 @@
       "id": "objet.petite_magie",
       "nom": "texte.objet.petite_magie",
       "ciblage": "allie",
-      "prix": 15,
+      "prix": 5,
       "prix_statut": "a_regler",
       "effets": [
         {
@@ -61,7 +61,7 @@
       "id": "objet.grande_magie",
       "nom": "texte.objet.grande_magie",
       "ciblage": "allie",
-      "prix": 35,
+      "prix": 10,
       "prix_statut": "a_regler",
       "effets": [
         {
@@ -75,7 +75,7 @@
       "id": "objet.magie_totale",
       "nom": "texte.objet.magie_totale",
       "ciblage": "allie",
-      "prix": 80,
+      "prix": 20,
       "prix_statut": "a_regler",
       "effets": [
         {
@@ -89,7 +89,7 @@
       "id": "objet.reveil",
       "nom": "texte.objet.reveil",
       "ciblage": "allie_ko",
-      "prix": 30,
+      "prix": 10,
       "prix_statut": "a_regler",
       "effets": [
         {
@@ -107,7 +107,7 @@
       "id": "objet.reveil_total",
       "nom": "texte.objet.reveil_total",
       "ciblage": "allie_ko",
-      "prix": 90,
+      "prix": 20,
       "prix_statut": "a_regler",
       "effets": [
         {

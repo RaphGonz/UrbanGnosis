@@ -215,6 +215,18 @@
       "visuel": "icone_et_teinte"
     },
     {
+      "evenement": "type_change",
+      "canaux": [
+        "visuel"
+      ],
+      "duree_ms": 400,
+      "priorite": 4,
+      "passable": false,
+      "visuel": "particules_et_lumiere",
+      "particules": 16,
+      "statut": "a_regler"
+    },
+    {
       "evenement": "ennemi_ko",
       "canaux": [
         "arret_image",

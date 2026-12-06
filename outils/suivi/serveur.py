@@ -145,17 +145,10 @@ def calculer():
                 if x.get("chapitre") != ch["id"]:
                     continue
                 boss = x["id"] == ch.get("boss")
-                liste = [poses[p] | {"directions": False} for p in gen.get("poses_boss" if boss else "poses_ennemi", []) if p in poses]
+                liste = [poses[p] for p in gen.get("poses_boss" if boss else "poses_ennemi", []) if p in poses]
                 n = nom(textes, x, x["id"].split(".")[1].replace("_", " "))
-                g = grille_sprites(e["id"], x["id"], ("Boss : " if boss else "Ennemi : ") + n, liste, [], sprites)
-                for l in g["lignes"]:  # ennemis : dessinés de côté seulement
-                    for c in l["cellules"]:
-                        c["dir"] = "cote"
-                        c["chemin"] = c["chemin"].replace("/01.png", "/cote/01.png")
-                        dossier = RACINE / c["chemin"].rsplit("/", 1)[0]
-                        if c["etat"] == "a_faire" and a_des(dossier, IMAGES):
-                            c["etat"] = "livre"
-                g["colonnes"] = ["cote"]
+                # ennemis : de face et de dos seulement (toutes les dispositions du combat)
+                g = grille_sprites(e["id"], x["id"], ("Boss : " if boss else "Ennemi : ") + n, liste, ["face", "dos"], sprites)
                 generees.append(g)
             sons = []
             if ch.get("musique"):

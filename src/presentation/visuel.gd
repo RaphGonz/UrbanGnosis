@@ -9,6 +9,7 @@ var couleur := Color.WHITE
 var taille := 16.0     ## hauteur
 var largeur := 16.0
 var direction := "face"  ## face, cote ou dos (data/sprites.json, directions)
+var _vers_haut := false  ## sans pose de côté (ennemis : face et dos), on choisit selon le haut ou le bas
 var vers_droite := false
 var pose_actuelle := ""
 var _anim: AnimatedSprite2D = null
@@ -91,7 +92,7 @@ func jouer(p_pose: String) -> void:
 	pose_actuelle = p_pose
 	if _anim == null:
 		return
-	for nom in [p_pose + "_" + direction, p_pose, p_pose + "_cote", p_pose + "_face", p_pose + "_dos"]:
+	for nom in [p_pose + "_" + direction, p_pose, p_pose + "_cote", p_pose + ("_dos" if _vers_haut else "_face"), p_pose + "_face", p_pose + "_dos"]:
 		if _anim.sprite_frames.has_animation(nom):
 			_anim.flip_h = vers_droite and nom.ends_with("_cote")
 			if _anim.animation != nom or not _anim.is_playing():
@@ -103,6 +104,7 @@ func jouer(p_pose: String) -> void:
 func orienter(v: Vector2) -> void:
 	if v.length() < 0.01:
 		return
+	_vers_haut = v.y < 0
 	if absf(v.x) >= absf(v.y):
 		direction = "cote"
 		vers_droite = v.x > 0
