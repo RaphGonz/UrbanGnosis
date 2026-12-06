@@ -167,7 +167,7 @@ def calculer():
                     sons.append(tache_audio(e["id"], s["id"], audio, f"Bruit : {s.get('evenement', s['id']).replace('_', ' ')}", "commun"))
             if sons:
                 generees.append({"type": "liste", "titre": "Musiques et bruits (liste de data/audio.json)", "taches": sons})
-        # Tout se coche à la main ; un fichier détecté (livre, integre) coche tout seul.
+        # Tout se coche à la main ; un fichier détecté (livre, integre) coche tout seul, sauf si décoché à la main.
         for s in sections + generees:
             if s["type"] == "liste":
                 for t in s["taches"]:
@@ -176,13 +176,17 @@ def calculer():
                         f = RACINE / ou  # un seul fichier attendu : déposé = coché
                         if f.parent.is_dir() and any(p.stem == f.stem for p in f.parent.iterdir()):
                             t["etat"] = "livre"
-                    if t.get("etat") in (None, "a_faire"):
+                    if coches.get(t["id"]) is False:
+                        t["etat"] = "a_faire"
+                    elif t.get("etat") in (None, "a_faire"):
                         t["etat"] = "fait" if coches.get(t["id"]) else "a_faire"
             else:
                 for l in s["lignes"]:
                     for c in l["cellules"]:
                         c["id"] = f"{s['id']}.{l['pose']}.{c['dir'] or 'unique'}"
-                        if c["etat"] == "a_faire" and coches.get(c["id"]):
+                        if coches.get(c["id"]) is False:
+                            c["etat"] = "a_faire"
+                        elif c["etat"] == "a_faire" and coches.get(c["id"]):
                             c["etat"] = "fait"
         # chaque liste calculée va après la section écrite à la main du même domaine
         apres = {"grille": "Graphismes", "Musiques": "Audio", "Techs": "Données"}
@@ -224,10 +228,7 @@ class Page(BaseHTTPRequestHandler):
         q = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         with VERROU:
             coches = lire(COCHES, {})
-            if q.get("fait"):
-                coches[q["id"]] = True
-            else:
-                coches.pop(q["id"], None)
+            coches[q["id"]] = bool(q.get("fait"))  # False = décoché à la main, même si un fichier est détecté
             COCHES.write_text(json.dumps(dict(sorted(coches.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         self._envoyer(200, "{}")
 

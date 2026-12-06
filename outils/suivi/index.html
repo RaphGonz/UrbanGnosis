@@ -227,11 +227,10 @@ function afficher() {
   $("#page").innerHTML = h
   $("#page").scrollTop = 0
 }
-// Tout se coche à la main. Un fichier détecté (livré, dans le jeu) coche la case tout seul : elle est alors verrouillée.
+// Tout se coche à la main. Un fichier détecté (livré, dans le jeu) coche la case tout seul ; on peut quand même la décocher.
 function caseacocher(t) {
-  const auto = t.etat === "livre" || t.etat === "integre"
   const info = t.etat === "livre" ? "fichier déposé dans entrees/" : t.etat === "integre" ? "dans le jeu" : ""
-  return `<input type="checkbox" data-id="${esc(t.id)}" ${fait(t.etat) ? "checked" : ""} ${auto ? "disabled" : ""} title="${info}">`
+  return `<input type="checkbox" data-id="${esc(t.id)}" ${fait(t.etat) ? "checked" : ""} title="${info}">`
 }
 function cellule(c, span, vide = "") {
   const mot = c.etat === "livre" ? "déposé" : c.etat === "integre" ? "en jeu" : vide
