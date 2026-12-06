@@ -38,7 +38,7 @@
       {
        "id": "commun.a_faire.police_et_cadres_de_l_interface_style_classique_ch",
        "qui": "toi",
-       "texte": "Police et cadres de l'interface (style classique Chrono Trigger, à étudier)"
+       "texte": "Police et cadres de l'interface → Pixel Operator 8, cadre original à 80 % d'opacité (GDD §17)"
       },
       {
        "id": "commun.a_faire.place_du_telephone_a_l_ecran_les_sms_donnent_souve",
@@ -224,6 +224,12 @@
        "qui": "toi",
        "texte": "Interface finale : cadres, jauges, icônes des 11 éléments [cadre 32×32 (bord 4 px), jauge 48×8, éléments 8×8]",
        "ou": "entrees/commun/images/interface/ (cadre.png, jauge_atb.png, element_<id>.png)"
+      },
+      {
+       "id": "prologue.graphismes.ecran_titre",
+       "qui": "toi",
+       "texte": "Image de l'écran titre [384×216 px, plein écran] (GDD §17)",
+       "ou": "entrees/commun/images/interface/titre.png"
       },
       {
        "id": "prologue.graphismes.portrait_de_spam_un_telephone",
