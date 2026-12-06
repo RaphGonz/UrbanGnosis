@@ -41,7 +41,7 @@ godot --headless -s addons/gut/gut_cmdln.gd -gexit      # tests du moteur
 godot --headless -s outils/simuler_combat.gd -- 1000    # simulation (--chapitre <id>, --mondes <n>)
 godot --headless res://tests/fumee/test_fumee.tscn      # jeu complet sans écran : hub → chapitre de test → boss → hub
 godot res://tests/fumee/captures.tscn -- <dossier>      # captures d'écran (fenêtre)
-python outils/nettoyer_midi.py dump/<dossier> --mode dorien   # stems MIDI Suno → 8 voix SNES + points de boucle (--tonique Bb, --boucle 4:32)
+python .claude/skills/midi-snes-chrono/scripts/nettoyer_midi.py dump/<dossier> --mode dorien   # skill midi-snes-chrono : stems MIDI Suno → 8 voix SNES + boucle
 python outils/suivi/serveur.py --verifier             # fiche de suivi (SUIVI.bat) : suivi/plan.json + coches.json
 godot --headless --export-release "Windows" build/UrbanGnosis.exe
 ```
@@ -60,7 +60,7 @@ Les nombres JSON arrivent en `float` dans Godot : caster en `int` là où il fau
 - **Réplique ou SMS** : `data/dialogues/<perso>.json`, état `normal`, `progres` ou `sain`.
 - **Carte** : Raphael la peint dans l'éditeur : `cartes/<chapitre>.tscn`, copie de `cartes/modele.tscn` (racine `Carte`, champ `chapitre`). Tuiles et déco libres. Les points de jeu sont des marqueurs instanciés depuis `src/presentation/carte/marqueurs/` (`depart`, `combat`, `coffre`, `porte`, `pnj`, `distributeur`, `sauvegarde`, `activable`, `cable`, `embranchement`, `dialogue` = zone invisible qui lance une `scene.*`), champ `cible` = un ID. Le validateur lit les `.tscn`.
 - **Arrêté municipal** : un statut `portee: "combat"` dans `data/statuts.json`, listé dans `arretes_municipaux` du Maire.
-- **Scène ou PNJ** : `data/scenes.json`. **Son, musique** : `data/audio.json`. Musique Suno : stems MIDI dans `dump/<dossier>/` → `outils/nettoyer_midi.py` (réglages : `outils/nettoyer_midi.json`) → `dump/<dossier>/propre/` (.mid 8 pistes, .json boucle, rapport.md). **Sprite** : `data/sprites.json`.
+- **Scène ou PNJ** : `data/scenes.json`. **Son, musique** : `data/audio.json`. Musique Suno : stems MIDI dans `dump/<dossier>/` → skill `midi-snes-chrono` (`.claude/skills/midi-snes-chrono/`) → `dump/<dossier>/propre/` (.mid 8 pistes, .json boucle, rapport.md). **Sprite** : `data/sprites.json`.
 - **Effet visuel spécial** : `vfx/<tech>.json`. Sinon, l'effet par défaut vient du code (couleur = type, forme = zone).
 
 ## Quand toucher au code des règles

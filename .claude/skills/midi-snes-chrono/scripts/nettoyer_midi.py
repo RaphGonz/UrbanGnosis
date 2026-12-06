@@ -2,14 +2,14 @@
 """Nettoie les stems MIDI de Suno et les réduit à 8 voix façon SNES (Chrono Trigger).
 
 Usage :
-    python outils/nettoyer_midi.py dump/test_recording --mode dorien
-    python outils/nettoyer_midi.py dump/x --mode lydien --tonique F --boucle 4:32
+    python .claude/skills/midi-snes-chrono/scripts/nettoyer_midi.py dump/test_recording --mode dorien
+    python .claude/skills/midi-snes-chrono/scripts/nettoyer_midi.py dump/x --mode lydien --tonique F --boucle 4:32
 
 Entrée : un dossier de stems « ... (Bass).mid », « ... (Vocals).mid »...
 Sortie : <dossier>/propre/<dossier>.mid (8 pistes), <dossier>.json (points de boucle), rapport.md.
 Étapes : quantification, notes fantômes, octaves, fausses notes (mode), accords alignés sur la basse,
 une note à la fois par voix, boucle à un nombre exact de mesures, allongement si trop court.
-Réglages (voix, instruments, registres, seuils) : outils/nettoyer_midi.json.
+Réglages (voix, instruments, registres, seuils) : scripts/nettoyer_midi.json (à côté du script).
 Dépendance : pip install mido
 """
 import argparse, collections, json, math, statistics
@@ -18,7 +18,7 @@ import sys
 import mido
 sys.stdout.reconfigure(encoding="utf-8")
 
-RACINE = Path(__file__).resolve().parent.parent
+
 TPB, MESURE = 480, 1920
 NOMS = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
 DEGRE_IONIEN = {"ionien": 0, "dorien": 2, "phrygien": 4, "lydien": 5, "mixolydien": 7, "eolien": 9}
@@ -270,7 +270,7 @@ def main():
     ap.add_argument("--mode", default="dorien")
     ap.add_argument("--tonique", help="ex. Bb ; sinon détectée")
     ap.add_argument("--boucle", help="DEBUT:LONGUEUR en mesures (0 = première mesure) ; sinon choisie")
-    ap.add_argument("--config", default=str(RACINE / "outils" / "nettoyer_midi.json"))
+    ap.add_argument("--config", default=str(Path(__file__).with_suffix(".json")))
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
     dossier = Path(a.dossier)
