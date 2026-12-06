@@ -177,7 +177,9 @@ func interagir() -> void:
 			if visuel:
 				visuel.modulate = Color(0.5, 0.5, 0.5)
 		"pnj":
-			var reps: Array = r.obtenir(cible).repliques
+			var reps: Array = r.obtenir(cible).get("repliques", [])
+			if reps.is_empty():
+				return
 			await Interface.dire([{qui = cible, texte = reps[_replique % reps.size()]}])
 			_replique += 1
 		"distributeur":

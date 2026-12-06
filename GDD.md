@@ -332,7 +332,6 @@ Variables à régler en premier : attaque des boss, PV des archétypes, croissan
 - **Durées maximales** : entrée 16 ms ; transition 300 ms ; fin de combat 500 ms ; tech 2000 ms la première fois, puis 1000 ms.
 - **Confort** : vitesse ×1 ou ×2, curseur mémorisé, fuite par maintien de 1000 ms (pas contre un boss), textes passables ligne par ligne, pause partout.
 - **Hiérarchie des sons** : ko_allie > defaite > boss_vaincu > tech_apprise > critique > faiblesse_touchee > coup_boss > degats_infliges > statut_applique > billets_gagnes > menu > ambiance.
-- **Objectif visible** : le téléphone montre le dernier SMS de Spam.
 - **Premières minutes** : premier SMS avant 30 s, premier combat avant 90 s, tutoriel dans les 3 combats du prologue.
 - **Lisibilité** : faiblesse affichée après son premier coup, bestiaire automatique, une silhouette par archétype, barre de PV ennemie sans chiffres.
 - **Récompenses** : 1 s pour un combat normal, 3 s pour un boss, 4 s pour la scène boss → pièce → tech. Le total de billets est comparé à un objet réel absurde.
@@ -418,7 +417,7 @@ Théories de réserve : maladie de peau, pays lointain, jour de carnaval, gothiq
 > À COMPLÉTER
 
 - Quelle police et quels cadres ?
-- Téléphone : position à décider. Les SMS de Spam donnent souvent lieu à des dialogues, comme les autres.
+- Téléphone : décidé, pas de téléphone à l'écran ni de menu SMS. Un SMS de Spam est une réplique dans la boîte de dialogue ; son portrait est un téléphone.
 - Quel écran titre et quels menus d'options ?
 
 ## 18. Plateformes et planning

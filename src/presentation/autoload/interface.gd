@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Autoload : dialogues, téléphone (SMS de Spam), notifications, menus, écrans plein écran.
+## Autoload : dialogues (dont les SMS de Spam), notifications, menus, écrans plein écran.
 ## Toutes les chaînes viennent de data/textes/fr.json (texte.ui.*).
 
 signal suite
@@ -8,8 +8,6 @@ var _dialogue := PanelContainer.new()
 var _qui := Label.new()
 var _portraits := {gauche = TextureRect.new(), droite = TextureRect.new()}
 var _texte := Label.new()
-var _telephone := PanelContainer.new()
-var _sms := Label.new()
 var _notes := VBoxContainer.new()
 var _plein := ColorRect.new()
 var _plein_texte := Label.new()
@@ -55,15 +53,6 @@ func _ready() -> void:
 		p.visible = false
 		add_child(p)
 
-	_telephone.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_telephone.offset_left = -170
-	_telephone.offset_right = -6
-	_telephone.offset_top = 6
-	_sms.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_sms.custom_minimum_size.x = 156
-	_telephone.add_child(_sms)
-	_telephone.visible = false
-	add_child(_telephone)
 
 	_notes.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_notes.position = Vector2(6, 6)
@@ -144,21 +133,6 @@ func jouer_scene(id: String) -> void:
 	var r := Donnees.registre
 	if r.contient(id):
 		await dire(r.obtenir(id).lignes)
-
-
-# --- Téléphone
-
-func sms(texte_id: String) -> void:
-	_telephone.visible = true
-	_sms.text = t("texte.ui.sms_de") + "\n" + t(texte_id)
-	Audio.evenement("sms_recu")
-	var tw := create_tween()
-	tw.tween_property(_telephone, "modulate", Color(1.5, 1.5, 1.5), 0.1)
-	tw.tween_property(_telephone, "modulate", Color.WHITE, 0.3)
-
-
-func cacher_telephone(cache: bool) -> void:
-	_telephone.visible = not cache and _sms.text != ""
 
 
 # --- Notifications

@@ -201,7 +201,6 @@ func _cacher_carte(cacher: bool) -> void:
 	for n in _caches:
 		if is_instance_valid(n):
 			n.visible = not cacher
-	Interface.cacher_telephone(cacher)
 
 
 func gagner() -> void:

@@ -120,7 +120,7 @@ workspace "Urban Gnosis" "Architecture data-driven. Source de vérité : data/. 
             carte = component "Scènes de carte" "Déplacement, collisions, caméra, équipe qui suit à la queue leu leu, PNJ, coffres, câbles, embranchements, zones de dialogue." "Godot"
             hub = component "Hub" "Scène entre deux chapitres : discuter, recruter les partenaires, choisir le chapitre (carrefour)." "Godot"
             scene_combat = component "Scène de combat" "Combat sur la carte sans transition, positions fixes, menus Attaque / Tech / Objet." "Godot"
-            interface = component "Interface" "Menus, aperçu des actions, jauges, téléphone (dernier SMS = objectif), bestiaire." "Godot"
+            interface = component "Interface" "Menus, aperçu des actions, jauges, bestiaire." "Godot"
             retours = component "Système de retours" "Lit feedback.json : relie chaque événement à ses retours." "Godot" {
                 tags "Feedback"
                 properties {
@@ -153,7 +153,7 @@ workspace "Urban Gnosis" "Architecture data-driven. Source de vérité : data/. 
             }
             vfx = component "Effets visuels par le code" "Particules, shaders, flashs, secousses. Couleur = type, forme = zone. vfx/*.json peut surcharger." "Godot"
             audio = component "Audio" "Musiques (normal, boss, PV bas), bruitages, ambiance jamais muette." "Godot"
-            dialogues = component "Dialogues et SMS" "Répliques normal / progrès / sain, SMS de Spam." "Godot"
+            dialogues = component "Dialogues et SMS" "Répliques normal / progrès / sain, SMS de Spam (affichés comme des répliques)." "Godot"
             }
 
             sauvegarde = container "Sauvegarde" "État de partie seulement : IDs + valeurs. Numéro de version. Jamais de copie de définition." "JSON, user://"

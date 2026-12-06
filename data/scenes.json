@@ -28,6 +28,10 @@
   ],
   "pnj": [
     {
+      "id": "pnj.spam",
+      "nom": "texte.pnj.spam"
+    },
+    {
       "id": "pnj.test_passant",
       "nom": "texte.pnj.test_passant",
       "chapitre": "chapitre.test",

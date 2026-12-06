@@ -1,6 +1,6 @@
 {
-  "perso": "spam",
-  "note": "SMS de Spam. 'indice_secret' : ironique, jamais une consigne claire.",
+  "perso": "pnj.spam",
+  "note": "SMS de Spam : affichés comme un dialogue normal (locuteur pnj.spam, portrait = un téléphone). 'indice_secret' : ironique, jamais une consigne claire.",
   "sms": [
     {
       "id": "sms.ch2.indice_1",

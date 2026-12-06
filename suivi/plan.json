@@ -48,7 +48,7 @@
       {
        "id": "commun.a_faire.place_du_telephone_a_l_ecran_les_sms_donnent_souve",
        "qui": "toi",
-       "texte": "Place du téléphone à l'écran (les SMS donnent souvent des dialogues normaux)"
+       "texte": "Téléphone → pas de menu SMS : les SMS de Spam sont des dialogues normaux, portrait = un téléphone"
       },
       {
        "id": "commun.a_faire.fiche_de_style_suno_commune_instruments_tempo_dure",
@@ -227,8 +227,14 @@
       {
        "id": "prologue.graphismes.interface_finale_cadres_jauges_telephone_icones_de",
        "qui": "toi",
-       "texte": "Interface finale : cadres, jauges, téléphone, icônes des 11 éléments",
-       "ou": "entrees/commun/images/interface/ (cadre.png, jauge_atb.png, telephone.png, element_<id>.png)"
+       "texte": "Interface finale : cadres, jauges, icônes des 11 éléments",
+       "ou": "entrees/commun/images/interface/ (cadre.png, jauge_atb.png, element_<id>.png)"
+      },
+      {
+       "id": "prologue.graphismes.portrait_de_spam_un_telephone",
+       "qui": "toi",
+       "texte": "Portrait de Spam : un simple téléphone (une image)",
+       "ou": "entrees/prologue/images/portraits/pnj.spam/neutre.png"
       },
       {
        "id": "prologue.graphismes.1_ou_2_pnj",

@@ -69,7 +69,6 @@ func sauvegarder(marqueur := "") -> void:
 func retour_titre() -> void:
 	get_tree().paused = false
 	etat = null
-	Interface.cacher_telephone(true)
 	get_tree().change_scene_to_file(SCENE_TITRE)
 
 
@@ -207,7 +206,8 @@ func _sur_evenement(e: Dictionary) -> void:
 			etat.occurrences[cle] = int(etat.occurrences.get(cle, 0)) + 1
 			if Declencheurs.correspond(s.declencheur, e, etat.occurrences[cle]):
 				etat.sms_recus.append(s.id)
-				Interface.sms(s.texte)
+				Audio.evenement("sms_recu")
+				Interface.dire.call_deferred([{qui = spam.perso, texte = s.texte}])
 	var scenes: Variant = r().table("scenes.json")
 	if scenes != null:
 		for sc in scenes.get("scenes", []):

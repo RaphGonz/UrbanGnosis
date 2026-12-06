@@ -179,7 +179,7 @@ Le moteur de règles a besoin de ces valeurs. Elles sont « À DÉCIDER » dans 
 - [x] (V) Palette → couleurs de base pures, rouge = (1,0,0), bleu = (0,0,1)… (`data/elements.json`)
 - [x] (V) Style des tuiles de la ville → pixel art réaliste
 - [ ] (V) Police et cadres de l'interface (style classique Chrono Trigger, à étudier)
-- [ ] (V) Place du téléphone à l'écran (les SMS donnent souvent des dialogues normaux)
+- [x] (V) Téléphone → pas de menu SMS : les SMS de Spam sont des dialogues normaux, portrait = un téléphone
 - [ ] (V) Fiche de style Suno commune : instruments, tempo, durée des boucles (classique, époque Chrono Trigger)
 - [ ] (V) Prompt d'image type pour les poses d'un personnage
 - [ ] (V) Essai du pipeline sprite sur 1 pose de Red
@@ -231,7 +231,8 @@ Red seul (tutoriel). Pièce : batterie de démarrage. Boss : la batterie elle-m�
 - [ ] (V) 2 ennemis (repos, attaque, coup reçu)
 - [ ] (V) Boss : la batterie
 - [ ] (V) Icône de la pièce : batterie de démarrage
-- [ ] (V) Interface finale : cadres, jauges, téléphone, icônes des 11 éléments
+- [ ] (V) Interface finale : cadres, jauges, icônes des 11 éléments
+- [ ] (V) Portrait de Spam : un simple téléphone (une image)
 - [ ] (V) 1 ou 2 PNJ
 
 ### Audio
