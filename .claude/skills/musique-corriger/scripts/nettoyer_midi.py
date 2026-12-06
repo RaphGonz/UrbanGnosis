@@ -2,8 +2,8 @@
 """Nettoie les stems MIDI de Suno et les réduit à 8 voix façon SNES (Chrono Trigger).
 
 Usage :
-    python .claude/skills/midi-snes-chrono/scripts/nettoyer_midi.py dump/test_recording --mode dorien
-    python .claude/skills/midi-snes-chrono/scripts/nettoyer_midi.py dump/x --mode lydien --tonique F --boucle 4:32
+    python .claude/skills/musique-corriger/scripts/nettoyer_midi.py dump/test_recording --mode dorien
+    python .claude/skills/musique-corriger/scripts/nettoyer_midi.py dump/x --mode lydien --tonique F --boucle 4:32
 
 Entrée : un dossier de stems « ... (Bass).mid », « ... (Vocals).mid »...
 Sortie : <dossier>/propre/<dossier>.mid (8 pistes), <dossier>.json (points de boucle), rapport.md.

@@ -1,5 +1,5 @@
 {
-  "_doc": "Réglages de .claude/skills/midi-snes-chrono/scripts/nettoyer_midi.py. 8 voix comme la puce SPC700 : une piste = une voix = une note à la fois. Programmes General MIDI proches des samples de Chrono Trigger. sources : stem Suno (nom entre parenthèses dans le fichier) + programmes GM à garder dans ce stem.",
+  "_doc": "Réglages de .claude/skills/musique-corriger/scripts/nettoyer_midi.py. 8 voix comme la puce SPC700 : une piste = une voix = une note à la fois. Programmes General MIDI proches des samples de Chrono Trigger. sources : stem Suno (nom entre parenthèses dans le fichier) + programmes GM à garder dans ce stem.",
   "modes": {
     "ionien": [0, 2, 4, 5, 7, 9, 11],
     "dorien": [0, 2, 3, 5, 7, 9, 10],
