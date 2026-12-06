@@ -435,7 +435,7 @@ Toutes les chaînes viennent de `data/textes/fr.json` (`texte.ui.*`). Tailles de
 - **Touches** : haut, bas, gauche, droite, valider, annuler, menu, vitesse ×2. Clavier (flèches ou ZQSD/WASD) et manette ; seul le clavier se change dans Options → Touches.
 - **Combat** : par héros, une ligne nom, PV, PT et jauge ATB. Menu Attaque / Tech / Objet / Mode (si le perso en a) / Attendre ; le curseur se souvient du dernier choix. Ennemis : barre de PV sans chiffres, aperçu de la cible et de la zone. Refus affichés en texte (« Pas assez de PT », « Interdit en ce moment »). Roue des types autour de Rosie saine au début du combat.
 - **Hub** : parler à un partenaire, l'emmener ou le laisser ; carrefour « Où aller ? » ; distributeur (achat de potions).
-- **Notifications** : courtes, en surimpression (sauvegarde faite, nouvelle tech, billets gagnés).
+- **Notifications** : courtes, en surimpression (sauvegarde faite, billets ou objets reçus, recrue, achat refusé, vitesse ×2).
 
 > À COMPLÉTER
 
