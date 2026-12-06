@@ -1,0 +1,46 @@
+{
+  "_doc": "Réglages de outils/nettoyer_midi.py. 8 voix comme la puce SPC700 : une piste = une voix = une note à la fois. Programmes General MIDI proches des samples de Chrono Trigger. sources : stem Suno (nom entre parenthèses dans le fichier) + programmes GM à garder dans ce stem.",
+  "modes": {
+    "ionien": [0, 2, 4, 5, 7, 9, 11],
+    "dorien": [0, 2, 3, 5, 7, 9, 10],
+    "phrygien": [0, 1, 3, 5, 7, 8, 10],
+    "lydien": [0, 2, 4, 6, 7, 9, 11],
+    "mixolydien": [0, 2, 4, 5, 7, 9, 10],
+    "eolien": [0, 2, 3, 5, 7, 8, 10]
+  },
+  "grille": {
+    "decalage_max": 40,
+    "triolet_si_ecart_droit": 30,
+    "triolet_tolerance": 15
+  },
+  "fantomes": {
+    "duree_min": 60,
+    "velocite_rel_min": 0.35,
+    "velocite_min_batterie": 25
+  },
+  "chromatisme_garde_duree_max": 120,
+  "alignement_basse": 120,
+  "boucle": {
+    "longueurs": [32, 16, 8],
+    "duree_min_s": 50,
+    "bonus_debut_phrase": 0.1
+  },
+  "voix": [
+    {"nom": "Mélodie", "instrument": "Flûte", "programme": 73, "canal": 0, "volume": 100, "echo": 50,
+     "role": "haut", "registre": [55, 88], "sources": [{"stem": "Vocals", "programmes": [80]}]},
+    {"nom": "Contre-chant", "instrument": "Cordes", "programme": 48, "canal": 1, "volume": 80, "echo": 40,
+     "role": "haut", "registre": [55, 81], "sources": [{"stem": "Woodwinds", "programmes": [80]}]},
+    {"nom": "Arpège", "instrument": "Harpe", "programme": 46, "canal": 2, "volume": 85, "echo": 60,
+     "role": "haut", "registre": [55, 84], "sources": [{"stem": "Keyboard", "programmes": [11]}]},
+    {"nom": "Accord haut", "instrument": "Piano", "programme": 0, "canal": 3, "volume": 70, "echo": 30,
+     "role": "accord", "rang": 0, "registre": [52, 79], "sources": [{"stem": "Keyboard", "programmes": [4]}]},
+    {"nom": "Accord bas", "instrument": "Choeur", "programme": 52, "canal": 4, "volume": 65, "echo": 30,
+     "role": "accord", "rang": 1, "registre": [52, 79], "sources": [{"stem": "Keyboard", "programmes": [4]}]},
+    {"nom": "Basse", "instrument": "Basse fretless", "programme": 35, "canal": 5, "volume": 100, "echo": 0,
+     "role": "bas", "registre": [28, 52], "sources": [{"stem": "Bass", "programmes": [35]}]},
+    {"nom": "Batterie", "instrument": "Grosse caisse + caisse claire", "programme": 0, "canal": 9, "volume": 95, "echo": 0,
+     "role": "batterie", "notes": [38, 36, 39, 40, 35], "sources": [{"stem": "Drums", "programmes": [0]}]},
+    {"nom": "Percussions", "instrument": "Charleston + tambourin", "programme": 0, "canal": 9, "volume": 75, "echo": 0,
+     "role": "batterie", "notes": [49, 57, 46, 42, 44, 54, 37], "sources": [{"stem": "Drums", "programmes": [0]}, {"stem": "Percussion", "programmes": [0]}]}
+  ]
+}
