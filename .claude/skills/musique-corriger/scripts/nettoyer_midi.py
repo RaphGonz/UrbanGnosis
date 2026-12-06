@@ -153,6 +153,19 @@ def corriger_sauts(voix, notes):
     return notes
 
 
+def notes_confirmees(dossier, decal):
+    """(case de double croche, classe de hauteur) jouées par au moins 2 stems : notes voulues par Suno."""
+    vu = collections.defaultdict(set)
+    for f in dossier.glob("*.mid"):
+        for t in mido.MidiFile(f).tracks:
+            t0 = 0
+            for x in t:
+                t0 += x.time
+                if x.type == "note_on" and x.velocity > 0 and x.channel != 9:
+                    vu[(round((t0 + decal) / 120), x.note % 12)].add(f.name)
+    return {k for k, stems in vu.items() if len(stems) >= 2}
+
+
 def corriger_gamme(voix, notes, gamme, tonique, basse):
     def triade(t):
         b = next((n[2] for n in reversed(basse) if n[0] <= t), None)
@@ -164,6 +177,9 @@ def corriger_gamme(voix, notes, gamme, tonique, basse):
 
     for i, (t, d, p, v) in enumerate(notes):
         if p % 12 in gamme:
+            continue
+        if any((t // 120 + k, p % 12) in CONFIRMEES for k in (-1, 0, 1)):
+            STATS[voix["nom"]]["hors mode gardé (plusieurs stems)"] += 1
             continue
         av = notes[i - 1][2] if i else None
         ap = notes[i + 1][2] if i + 1 < len(notes) else None
@@ -278,12 +294,12 @@ def couper(notes, debut, fin):
 
 
 def main():
-    global ALIGN, GARDE, BATTERIE, NOM_BASSE, NOM_MELODIE
+    global ALIGN, GARDE, BATTERIE, NOM_BASSE, NOM_MELODIE, CONFIRMEES
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dossier")
     ap.add_argument("--mode", default="dorien")
     ap.add_argument("--tonique", help="ex. Bb ; sinon détectée")
-    ap.add_argument("--boucle", help="DEBUT:LONGUEUR en mesures (0 = première mesure) ; sinon choisie")
+    ap.add_argument("--boucle", help="morceau (tout le morceau Suno, défaut du JSON) | auto (meilleure boucle de 32/16/8 mesures) | DEBUT:LONGUEUR en mesures")
     ap.add_argument("--config", default=str(Path(__file__).with_suffix(".json")))
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
@@ -297,6 +313,7 @@ def main():
     bpm = tempo_median(dossier)
     onsets = [n[0] for v in cfg["voix"] for s in v["sources"] for pi in lire_stem(dossier, s["stem"], s["programmes"], v["role"] == "batterie") for n in pi]
     decal = decalage_global(onsets, cfg["grille"]["decalage_max"])
+    CONFIRMEES = notes_confirmees(dossier, decal)
     brut = {v["nom"]: preparer(v, dossier, cfg, decal) for v in cfg["voix"]}
 
     gamme_rel = cfg["modes"][a.mode]
@@ -317,8 +334,11 @@ def main():
         final[v["nom"]] = monophonie(v["nom"], ns)
 
     nb = math.ceil(max(t + d for ns in final.values() for t, d, _, _ in ns) / MESURE)
-    if a.boucle:
-        s, L = map(int, a.boucle.split(":"))
+    choix = a.boucle or cfg["boucle"]["defaut"]
+    if choix == "morceau":
+        s, L, sc, top = 0, nb, None, []
+    elif choix != "auto":
+        s, L = map(int, choix.split(":"))
         sc, top = None, []
     else:
         s, L, sc, top = choisir_boucle(final, nb, cfg["boucle"])
@@ -411,8 +431,8 @@ def main():
          f"- Décalage global des attaques : {decal:+d} ticks (Suno joue en avance).",
          f"- Tonalité : {mode_txt}. Meilleurs candidats : " + ", ".join(f"{NOMS[t]} ({sc_:.2f})" for sc_, t in scores),
          f"- Boucle : mesures {origine} → {origine + L} du morceau Suno ({L} mesures) ; dans le fichier : {point(s)['secondes']:.3f} s → {point(s + L)['secondes']:.3f} s"
-         + (" (intro gardée)" if s else " (intro retirée : le fichier entier est la boucle)")
-         + (f", score de raccord {sc}" if sc is not None else " (imposée)") + (", allongée A A'" if allonge else ""),
+         + (" (intro gardée)" if s else " (intro retirée : le fichier entier est la boucle)" if origine else " (le fichier entier est la boucle)")
+         + (f", score de raccord {sc}" if sc is not None else " (morceau entier)" if choix == "morceau" else " (imposée)") + (", allongée A A'" if allonge else ""),
          f"- Candidats (score, -début) : {top}" if top else "",
          f"- Raccord fin → début : {menee or 'basse inchangée'}", "", "## Voix", ""]
     for i, v in enumerate(cfg["voix"], 1):

@@ -21,6 +21,7 @@
   "chromatisme_garde_duree_max": 120,
   "alignement_basse": 120,
   "boucle": {
+    "defaut": "morceau",
     "longueurs": [32, 16, 8],
     "duree_min_s": 50,
     "bonus_debut_phrase": 0.03,
