@@ -29,6 +29,7 @@ func _ready() -> void:
 	_plein.add_child(_plein_texte)
 	add_child(_plein)
 
+	_dialogue.theme_type_variation = &"CadreDialogue"
 	_dialogue.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_dialogue.offset_top = -70
 	_dialogue.offset_left = 8
