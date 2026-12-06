@@ -337,6 +337,12 @@ def main():
         final[NOM_BASSE][-1] = (derniere[0], derniere[1], q, derniere[3])
         menee = f"dernière note de basse {nom(derniere[2])} → {nom(q)} (degré sous {NOMS[premiere[2] % 12]})"
 
+    # Sans intro : le fichier commence au début de la boucle, pour boucler tel quel dans n'importe quel lecteur.
+    origine = s
+    if not cfg["boucle"]["garder_intro"]:
+        final = {k: [(t - deb, d, p, v) for t, d, p, v in ns if t >= deb] for k, ns in final.items()}
+        fin, deb, s = fin - deb, 0, 0
+
     # Trop court : A A' (reprise, mélodie à l'octave si le registre le permet).
     sec_mesure = 4 * 60 / bpm
     allonge = False
@@ -404,7 +410,8 @@ def main():
          f"- Tempo : {bpm} BPM constant (médiane de la carte de tempo Suno). Mesure 4/4.",
          f"- Décalage global des attaques : {decal:+d} ticks (Suno joue en avance).",
          f"- Tonalité : {mode_txt}. Meilleurs candidats : " + ", ".join(f"{NOMS[t]} ({sc_:.2f})" for sc_, t in scores),
-         f"- Boucle : mesures {s} → {s + L} ({L} mesures, {point(s)['secondes']:.3f} s → {point(s + L)['secondes']:.3f} s)"
+         f"- Boucle : mesures {origine} → {origine + L} du morceau Suno ({L} mesures) ; dans le fichier : {point(s)['secondes']:.3f} s → {point(s + L)['secondes']:.3f} s"
+         + (" (intro gardée)" if s else " (intro retirée : le fichier entier est la boucle)")
          + (f", score de raccord {sc}" if sc is not None else " (imposée)") + (", allongée A A'" if allonge else ""),
          f"- Candidats (score, -début) : {top}" if top else "",
          f"- Raccord fin → début : {menee or 'basse inchangée'}", "", "## Voix", ""]

@@ -60,7 +60,7 @@ Palette par monde (voir `analyse-musique-chrono-trigger.md` §6–7) : changer `
 7. **Fausses notes** : une note hors gamme passe au voisin à un demi-ton qui est dans la gamme. Choix : d'abord celui qui est dans la triade construite sur la basse du moment ; sinon dans la direction de la note suivante ; sinon vers le bas. Gardée si chromatisme voulu : durée ≤ double croche, entre deux notes à un demi-ton, même direction.
 8. **Accords** : nettoyés par les seuils de fantômes ; chaque attaque à ≤ 1 double croche d'une attaque de basse est recalée sur la basse.
 9. **Une note à la fois** : chaque note est coupée à l'attaque suivante de sa voix.
-10. **Boucle** : longueurs essayées 32, puis 16, puis 8 mesures. Pour un début `s` et une fin `e = s + L`, le raccord est bon si la mesure `e-1` ressemble à `s-1` (ce qui précède le début dans l'original) et si `e` ressemble à `s`. Ressemblance de deux mesures = 0,5 × cosinus des hauteurs (pondérées par la durée, basse × 2) + 0,3 × cosinus du rythme de batterie (16 cases) + 0,2 × présence comparable de la mélodie. Score = moyenne des deux, + 0,03 si `s` commence une phrase (multiple de `phrase_mesures` = 2). On garde le meilleur. Les mesures avant `s` deviennent une intro jouée une fois.
+10. **Boucle** : longueurs essayées 32, puis 16, puis 8 mesures. Pour un début `s` et une fin `e = s + L`, le raccord est bon si la mesure `e-1` ressemble à `s-1` (ce qui précède le début dans l'original) et si `e` ressemble à `s`. Ressemblance de deux mesures = 0,5 × cosinus des hauteurs (pondérées par la durée, basse × 2) + 0,3 × cosinus du rythme de batterie (16 cases) + 0,2 × présence comparable de la mélodie. Score = moyenne des deux, + 0,03 si `s` commence une phrase (multiple de `phrase_mesures` = 2). On garde le meilleur. Les mesures avant `s` sont retirées : le fichier commence au début de la boucle et boucle tel quel dans n'importe quel lecteur (`garder_intro: true` pour les garder comme intro jouée une fois ; le lecteur reprendrait alors à la mesure 0, souvent vide chez Suno).
     Ne pas se fier seulement à `e ≈ s` : sur test_recording, ce critère choisissait 4→36, où la mélodie revenait en milieu de phrase après 4 mesures sans mélodie. Le critère `e-1 ≈ s-1` donne 6→38, où la mesure 37 reprend presque exactement la mesure 5.
 11. **Point de boucle** : les notes sont coupées à `s` et à `s+L` ; rien ne sonne à travers.
 12. **Raccord** : si la dernière note de basse de la boucle est la même que la première, elle descend au degré de la gamme juste en dessous (ex. Ab avant Bb), pour mener au début.
@@ -90,7 +90,7 @@ Toujours dans un nouveau fichier numéroté (`01_`, `02_`…) ; ne jamais écras
 
 ## 8. Godot 4
 Durée d'une mesure 4/4 = 240 / BPM s. Le JSON donne début et fin en mesures, temps, ticks, secondes et échantillons à 44,1 kHz.
-- OGG : `loop = true`, `loop_offset` = secondes du début (durée de l'intro). Le fichier rendu doit s'arrêter exactement à la fin de boucle.
+- OGG : `loop = true`, `loop_offset` = 0 (ou la durée de l'intro si `garder_intro`). Le fichier rendu doit s'arrêter exactement à la fin de boucle.
 - WAV : `loop_mode = Forward`, `loop_begin` / `loop_end` en échantillons.
 - Rendu audio : fait par l'utilisateur (DAW, chipsynth SFC…). Écho ou release qui dépasse : replier la queue au début du fichier, ou rendre deux passages et garder le second.
 

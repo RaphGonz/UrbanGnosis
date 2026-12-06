@@ -24,7 +24,8 @@
     "longueurs": [32, 16, 8],
     "duree_min_s": 50,
     "bonus_debut_phrase": 0.03,
-    "phrase_mesures": 2
+    "phrase_mesures": 2,
+    "garder_intro": false
   },
   "voix": [
     {"nom": "Mélodie", "instrument": "Flûte", "programme": 73, "canal": 0, "volume": 100, "echo": 50,
